@@ -1,9 +1,0 @@
-Project structure:
-https://developer.android.com/build/android-build-structure
-
-Compose UI:
-https://developer.android.com/develop/ui/compose/components
-
-Icon catalog:
-https://fonts.google.com/icons?icon.set=Material+Symbols&icon.style=Rounded
-
