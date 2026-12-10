@@ -27,7 +27,7 @@ import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
 
 
-interface MenuPage {
+internal interface MenuPage {
     val label: String
     val icon: ImageVector
     val iconSelected: ImageVector

@@ -87,6 +87,7 @@ CREATE TABLE places (
 
 CREATE TABLE items (
 	id_item int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	place_id int REFERENCES places (id_place) NOT NULL,
 	i_name text NOT NULL,
 	i_desc text,
 	disclaimer text,
@@ -104,8 +105,8 @@ CREATE TABLE categories (
 
 CREATE TABLE category_items (
 	id_catitem int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-	category_id int REFERENCES categories (id_category),
-	item_id int REFERENCES items (id_item)
+	category_id int REFERENCES categories (id_category) NOT NULL,
+	item_id int REFERENCES items (id_item) NOT NULL
 );
 
 -- (NULL, New, Popular, Limited)
@@ -196,4 +197,3 @@ CREATE TABLE order_traits (
 	trait_id int REFERENCES trait_items (id_menu_itm) NOT NULL,
 	amount int NOT NULL
 );
-

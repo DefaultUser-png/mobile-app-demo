@@ -11,7 +11,7 @@ BEGIN
 	INSERT INTO images VALUES
 	(DEFAULT, 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images'
 	);
-	
+
 
 	INSERT INTO places VALUES (
 	DEFAULT,
@@ -55,6 +55,7 @@ BEGIN
 	-- Garlic
 	INSERT INTO items VALUES (
 	DEFAULT,
+	places_len,
 	'Garlic Dip',
 	'A rich and creamy garlic dip, perfect for any snack.',
 	NULL,
@@ -64,12 +65,13 @@ BEGIN
 	false
 	);
 
-	INSERT INTO category_items VALUES (DEFAULT, categories_len+13);
+	INSERT INTO category_items VALUES (DEFAULT, categories_len+13, items_len+1);
 
 
 	-- CocaCola
 	INSERT INTO items VALUES (
 	DEFAULT,
+	places_len,
 	'Coca cola 330 ml',
 	NULL,
 	NULL,
@@ -79,12 +81,13 @@ BEGIN
 	false
 	);
 
-	INSERT INTO category_items VALUES (DEFAULT, categories_len+14);
+	INSERT INTO category_items VALUES (DEFAULT, categories_len+14, items_len+2);
 
 
 	-- Pizza
 	INSERT INTO items VALUES (
 	DEFAULT,
+	places_len,
 	'Pepperoni Pizza XL',
 	'Mozzarella, pepperoni, tomato sauce',
 	NULL,
@@ -95,9 +98,9 @@ BEGIN
 	);
 
 	INSERT INTO category_items VALUES
-	(DEFAULT,categories_len+1, items_len+1),
-	(DEFAULT,categories_len+2, items_len+1),
-	(DEFAULT,categories_len+11, items_len+1);
+	(DEFAULT, categories_len+1, items_len+3),
+	(DEFAULT, categories_len+2, items_len+3),
+	(DEFAULT, categories_len+11, items_len+3);
 
 
 
@@ -175,4 +178,3 @@ BEGIN
 	NULL
 	);
 END $$;
-

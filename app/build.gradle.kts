@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "com.example.doordashtwo"
     compileSdk {
-        version = release(37)
+        version = preview("37.2")
     }
 
     defaultConfig {
@@ -50,8 +50,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.ui)
 
-    // Imagine using test libraries
     testImplementation(libs.junit)
+    testImplementation(libs.json)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

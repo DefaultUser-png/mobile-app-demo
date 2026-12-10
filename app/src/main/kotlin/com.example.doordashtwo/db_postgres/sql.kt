@@ -8,7 +8,7 @@ import java.io.File
 
 object DbPostgres {
     private val dataSource: HikariDataSource by lazy {
-        val bufferedReader: BufferedReader = File("dbconfig.json").bufferedReader()
+        val bufferedReader: BufferedReader = File("src/main/kotlin/com.example.doordashtwo/db_postgres/dbconfig.json").bufferedReader()
         val inputString = bufferedReader.use { it.readText() }
         val dbConfig = JSONObject( inputString )
 
