@@ -1,6 +1,5 @@
-package com.example.doordashtwo
+package com.example.doordashtwo.navmenu
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Badge
@@ -27,25 +26,22 @@ import com.example.doordashtwo.ui.icons.ic_search
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
 
-// Replace with Composable?
-data class NavItem(
-    val label: String,
-    val page: @Composable (modifier: Modifier) -> Unit,
-    val icon: ImageVector,
-    val iconSelected: ImageVector,
-    val notifs: Byte = 0
-)
+
+interface MenuPage {
+    val label: String
+    val icon: ImageVector
+    val iconSelected: ImageVector
+    val notifs: Byte
+
+    @Composable
+    fun PageContent(modifier: Modifier = Modifier)
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(showBackground = true)
 @Composable
 fun MainScreen() {
-    val navItemList: List<NavItem> = listOf(
-        NavItem("Home", ::PageHome, ic_home, ic_home_fill),
-        NavItem("Search", ::PageSearch, ic_search, ic_search),
-        NavItem("Orders", ::PageOrders, ic_shopping_bag, ic_shopping_bag_fill),
-        NavItem("Profile", ::PageProfile, ic_account_circle, ic_account_circle_fill)
-    )
+    val navItemList: List<MenuPage> = listOf(PageHome(), PageSearch(), PageOrders(), PageProfile())
     var selectedIndex by remember { mutableIntStateOf(0) }
 
     Scaffold(
@@ -71,5 +67,5 @@ fun MainScreen() {
                 }
             }
         }
-    ) { innerPadding -> navItemList[selectedIndex].page(Modifier.padding(innerPadding)) }
+    ) { innerPadding -> navItemList[selectedIndex].PageContent(Modifier.padding(innerPadding)) }
 }

@@ -49,6 +49,8 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.ui)
+
+    // Imagine using test libraries
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
@@ -56,4 +58,24 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // PostgreSQL JDBC Driver (PgJDBC)
+    implementation(libs.postgresql)
+
+    // HikariCP
+    implementation(libs.hikaricp)
+
+    // Exposed ORM
+    implementation(libs.exposed.core)
+    implementation(libs.exposed.dao)
+    implementation(libs.exposed.jdbc)
+    implementation(libs.exposed.java.time)
+    implementation(libs.exposed.json)  // for JSONB
+
+    // Flyway
+    implementation(libs.flyway.core)
+    implementation(libs.flyway.database.postgresql)
+
+    // Serialization for JSONB
+    implementation(libs.kotlinx.serialization.json)
 }
