@@ -47,6 +47,20 @@ INSERT INTO cities VALUES
 (DEFAULT, 'Vilņus'),
 (DEFAULT, 'Tallin');
 
+INSERT INTO service_types VALUES
+(DEFAULT, 'Delivery'),
+(DEFAULT, 'Pickup'),
+(DEFAULT, 'Scheduled delivery'),
+(DEFAULT, 'Scheduled pickup');
+
+INSERT INTO food_tags VALUES
+(DEFAULT, 'Fast-food'),
+(DEFAULT, 'Pizza'),
+(DEFAULT, 'Burgers'),
+(DEFAULT, 'Kebab'),
+(DEFAULT, 'Dessert');
+
+
 INSERT INTO item_tags VALUES
 (DEFAULT, NULL),
 (DEFAULT, 'New'),

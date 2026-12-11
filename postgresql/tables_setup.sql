@@ -18,8 +18,6 @@ CREATE TABLE images (
 	img_path text
 );
 
-
-
 CREATE TABLE roles (
 	id_role int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	i_name text
@@ -61,6 +59,16 @@ CREATE TABLE cities (
 	i_name text NOT NULL
 );
 
+CREATE TABLE service_types (
+	id_service int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	i_name text NOT NULL
+);
+
+CREATE TABLE food_tags (
+	id_tag int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	i_name text NOT NULL
+);
+
 CREATE TABLE places (
 	id_place int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	i_name text NOT NULL,
@@ -71,7 +79,6 @@ CREATE TABLE places (
 	email text NOT NULL,
 	website text NOT NULL,
 	phone text NOT NULL,
-	services text NOT NULL, -- Maybe make a separate table?
 	reg_code bigint NOT NULL,
 	time_open decimal(4, 2) NOT NULL,
 	time_closed decimal(4, 2) NOT NULL,
@@ -82,8 +89,24 @@ CREATE TABLE places (
 	manager_id int REFERENCES users (id_user) NOT NULL
 );
 
+CREATE TABLE place_services (
+	id_entry int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	place_id int REFERENCES places (id_place) NOT NULL,
+	service_id int REFERENCES service_types (id_service) NOT NULL
+);
+
+CREATE TABLE place_tags (
+	id_entry int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	place_id int REFERENCES places (id_place) NOT NULL,
+	tag_id int REFERENCES food_tags (id_tag) NOT NULL
+);
 
 
+-- (NULL, New, Popular, Limited)
+CREATE TABLE item_tags (
+	id_tag int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	i_name text
+);
 
 CREATE TABLE items (
 	id_item int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -91,6 +114,7 @@ CREATE TABLE items (
 	i_name text NOT NULL,
 	i_desc text,
 	disclaimer text,
+	tag int REFERENCES item_tags (id_tag) NOT NULL,
 	image_id int REFERENCES images (id_image) NOT NULL,
 	price decimal(19, 2) NOT NULL,
 	discount int,
@@ -103,18 +127,11 @@ CREATE TABLE categories (
 	i_name text NOT NULL
 );
 
-CREATE TABLE category_items (
-	id_catitem int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+CREATE TABLE category_entries (
+	id_entry int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	category_id int REFERENCES categories (id_category) NOT NULL,
 	item_id int REFERENCES items (id_item) NOT NULL
 );
-
--- (NULL, New, Popular, Limited)
-CREATE TABLE item_tags (
-	id_tag int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-	i_name text
-);
-
 
 
 
@@ -127,10 +144,10 @@ CREATE TABLE bonus_menus (
 	multiple bool NOT NULL
 );
 
-CREATE TABLE bonus_items (
-	id_menu_itm int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+CREATE TABLE bonus_entries (
+	id_entry int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	item_id int REFERENCES items (id_item) NOT NULL,
-	menu_id int REFERENCES bonus_menus (id_menu) NOT NULL
+	for_menu_id int REFERENCES bonus_menus (id_menu) NOT NULL
 );
 
 -- Additional items from menu (drinks, sauces)
@@ -143,6 +160,7 @@ CREATE TABLE bonuses (
 
 
 
+
 CREATE TABLE trait_menus (
 	id_menu int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	i_desc text NOT NULL,
@@ -150,11 +168,12 @@ CREATE TABLE trait_menus (
 	multiple bool NOT NULL
 );
 
-CREATE TABLE trait_items (
-	id_menu_itm int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+CREATE TABLE trait_entries (
+	id_entry int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	i_name text NOT NULL,
+	i_desc text,
 	price decimal(19, 2) NOT NULL,
-	trait_menu_id int REFERENCES trait_menus (id_menu) NOT NULL,
+	for_menu_id int REFERENCES trait_menus (id_menu) NOT NULL,
 	unlisted bool NOT NULL
 );
 
@@ -173,7 +192,6 @@ CREATE TABLE order_status (
 	i_name text NOT NULL
 );
 
--- Bonus items are logged independently in the same table
 CREATE TABLE orders (
 	id_order int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	client_id int REFERENCES users (id_user) NOT NULL,
@@ -183,17 +201,13 @@ CREATE TABLE orders (
 	date_end date
 );
 
-CREATE TABLE order_items (
-	id_oitem int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+-- Bonus items are treated just like normal items
+CREATE TABLE order_entries (
+	id_entry int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	order_id int REFERENCES orders (id_order) NOT NULL,
-	item_id int REFERENCES items (id_item) NOT NULL,
-	amount int NOT NULL,
-	note TEXT
-);
-
-CREATE TABLE order_traits (
-	id_oitem int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-	order_id int REFERENCES orders (id_order) NOT NULL,
-	trait_id int REFERENCES trait_items (id_menu_itm) NOT NULL,
-	amount int NOT NULL
+	i_name text NOT NULL,
+	price decimal(19, 2) NOT NULL,
+	discount int,
+	amount int,
+	note text -- Traits are added to user notes
 );
