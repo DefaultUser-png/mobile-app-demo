@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.doordashtwo.ui.icons.ic_alternate_email
 import com.example.doordashtwo.ui.icons.ic_password
-import com.example.doordashtwo.ui.theme.ThemeMain
+import com.example.doordashtwo.ui.theme.AppTheme
 
 class ActLogin : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,7 +27,7 @@ class ActLogin : ComponentActivity() {
     @Preview(showBackground = true)
     @Composable
     fun Content() {
-        ThemeMain {
+        AppTheme() {
             Column {
                 TextField(
                     state = rememberTextFieldState(),

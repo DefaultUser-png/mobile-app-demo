@@ -4,16 +4,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.modifier.ModifierLocalProvider
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.example.doordashtwo.ui.icons.ic_home
 import com.example.doordashtwo.ui.icons.ic_home_fill
+import kotlin.reflect.KClass
 
-class PageHome(
-    override val label: String = "Home",
-    override val icon: ImageVector = ic_home,
-    override val iconSelected: ImageVector = ic_home_fill,
-    override val notifs: Byte = 0
-) : MenuPage {
-
+class PageHome: MenuPage (
+    "Home",
+    ic_home,
+    ic_home_fill,
+    0
+) {
     @Composable
     override fun PageContent(modifier: Modifier) {
         Text("Test")

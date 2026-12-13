@@ -24,12 +24,12 @@ import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
 import java.sql.Date
 
-class PageOrders(
-    override val label: String = "Orders",
-    override val icon: ImageVector = ic_shopping_bag,
-    override val iconSelected: ImageVector = ic_shopping_bag_fill,
-    override val notifs: Byte = 0
-) : MenuPage {
+class PageOrders: MenuPage(
+    "Orders",
+    ic_shopping_bag,
+    ic_shopping_bag_fill,
+    0
+) {
 
     data class MatchOrderItem(
         val name: String,

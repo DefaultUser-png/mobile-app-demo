@@ -59,22 +59,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
-    // PostgreSQL JDBC Driver (PgJDBC)
+    implementation(libs.dataframe.jdbc)
     implementation(libs.postgresql)
-
-    // HikariCP
-    implementation(libs.hikaricp)
-
-    // Exposed ORM
-    implementation(libs.exposed.core)
-    implementation(libs.exposed.dao)
-    implementation(libs.exposed.jdbc)
-    implementation(libs.exposed.java.time)
-    implementation(libs.exposed.json)  // for JSONB
-
-    // Flyway
-    implementation(libs.flyway.core)
-    implementation(libs.flyway.database.postgresql)
 
     // Serialization for JSONB
     implementation(libs.kotlinx.serialization.json)

@@ -5,13 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.doordashtwo.navmenu.MainScreen
-import com.example.doordashtwo.ui.theme.ThemeMain
+import com.example.doordashtwo.ui.theme.AppTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            ThemeMain() {
+            AppTheme() {
                 MainScreen()
 
             }

@@ -32,12 +32,12 @@ import com.example.test.ic_chevron_right
 import com.example.test.ic_logout
 
 
-class PageProfile(
-    override val label: String = "Profile",
-    override val icon: ImageVector = ic_account_circle,
-    override val iconSelected: ImageVector = ic_account_circle_fill,
-    override val notifs: Byte = 0
-) : MenuPage {
+class PageProfile: MenuPage(
+    label = "Profile",
+    icon = ic_account_circle,
+    iconSelected = ic_account_circle_fill,
+    notifs = 0
+) {
 
     @Composable
     override fun PageContent(modifier: Modifier) {

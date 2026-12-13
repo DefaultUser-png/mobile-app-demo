@@ -25,16 +25,18 @@ import com.example.doordashtwo.ui.icons.ic_home_fill
 import com.example.doordashtwo.ui.icons.ic_search
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
+import com.example.doordashtwo.ui.theme.AppTheme
 
 
-internal interface MenuPage {
-    val label: String
-    val icon: ImageVector
-    val iconSelected: ImageVector
-    val notifs: Byte
-
+open class MenuPage (
+    val label: String = "",
+    val icon: ImageVector,
+    val iconSelected: ImageVector,
+    val notifs: Byte = 0
+    ) {
     @Composable
-    fun PageContent(modifier: Modifier = Modifier)
+    open fun PageContent(modifier: Modifier = Modifier) {
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,30 +44,31 @@ internal interface MenuPage {
 @Composable
 fun MainScreen() {
     val navItemList: List<MenuPage> = listOf(PageHome(), PageSearch(), PageOrders(), PageProfile())
-    var selectedIndex by remember { mutableIntStateOf(0) }
-
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        bottomBar = {
-            NavigationBar {
-                navItemList.forEachIndexed { index, navItem ->
-                    NavigationBarItem(
-                        selected =  selectedIndex == index,
-                        onClick = { selectedIndex = index },
-                        icon = {
-                            BadgedBox(
-                                badge = { if(navItem.notifs>0) Badge(){ Text(text = navItem.notifs.toString()) }
-                            }) {
-                                Icon(
-                                    imageVector = if(selectedIndex == index) navItem.iconSelected else navItem.icon,
-                                    contentDescription = "Icon"
-                                )
-                            }
-                        },
-                        label = { Text(text = navItem.label) }
-                    )
+    var selectedIndex by remember { mutableIntStateOf(1) }
+    AppTheme() {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            bottomBar = {
+                NavigationBar {
+                    navItemList.forEachIndexed { index, navItem ->
+                        NavigationBarItem(
+                            selected =  selectedIndex == index,
+                            onClick = { selectedIndex = index },
+                            icon = {
+                                BadgedBox(
+                                    badge = { if(navItem.notifs>0) Badge(){ Text(text = navItem.notifs.toString()) }
+                                    }) {
+                                    Icon(
+                                        imageVector = if(selectedIndex == index) navItem.iconSelected else navItem.icon,
+                                        contentDescription = "Icon"
+                                    )
+                                }
+                            },
+                            label = { Text(text = navItem.label) }
+                        )
+                    }
                 }
             }
-        }
-    ) { innerPadding -> navItemList[selectedIndex].PageContent(Modifier.padding(innerPadding)) }
+        ) { innerPadding -> navItemList[selectedIndex].PageContent(Modifier.padding(innerPadding)) }
+    }
 }

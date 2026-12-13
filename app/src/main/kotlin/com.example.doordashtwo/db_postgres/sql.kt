@@ -1,52 +1,49 @@
 package com.example.doordashtwo.db_postgres
 
-import com.zaxxer.hikari.HikariConfig
-import com.zaxxer.hikari.HikariDataSource
+import kotlinx.serialization.json.Json
+import org.jetbrains.kotlinx.dataframe.AnyFrame
+import org.jetbrains.kotlinx.dataframe.DataFrame
+import org.jetbrains.kotlinx.dataframe.io.DbConnectionConfig
+import org.jetbrains.kotlinx.dataframe.io.readSqlQuery
 import org.json.JSONObject
+import org.postgresql.jdbc.PgResultSet
 import java.io.BufferedReader
 import java.io.File
+import java.sql.Connection
+import java.sql.DriverManager
+import java.sql.PreparedStatement
+import java.sql.ResultSet
+
 
 object DbPostgres {
-    private val dataSource: HikariDataSource by lazy {
-        val bufferedReader: BufferedReader = File("src/main/kotlin/com.example.doordashtwo/db_postgres/dbconfig.json").bufferedReader()
+    private val connection: Connection by lazy {
+        val bufferedReader: BufferedReader =
+            File("src/main/kotlin/com.example.doordashtwo/db_postgres/dbconfig.json").bufferedReader()
         val inputString = bufferedReader.use { it.readText() }
-        val dbConfig = JSONObject( inputString )
+        val inputJson = JSONObject(inputString)
 
-        val config = HikariConfig().apply {
-            jdbcUrl = buildString {
-                val host = dbConfig["DB_HOST"]
-                val port = dbConfig["DB_PORT"]
-                val db   = dbConfig["DB_NAME"]
-                append("jdbc:postgresql://$host:$port/$db")
-                append("?sslmode=prefer")           // prefer SSL if available
-                append("&currentSchema=public")     // default schema
-                append("&ApplicationName=MyKotlinApp")  // app name for pg_stat_activity
-            }
-            driverClassName = "org.postgresql.Driver"
-            username = dbConfig["USR_NAME"] as String?
-            password = dbConfig["USR_PASS"] as String?
+        val host = inputJson["DB_HOST"]
+        val port = inputJson["DB_PORT"]
+        val db = inputJson["DB_NAME"]
 
-            // Pool configuration
-            minimumIdle = 2
-            maximumPoolSize = 10
-            idleTimeout = 300_000
-            connectionTimeout = 30_000
-            maxLifetime = 1_800_000
-            poolName = "PG-Pool"
-            connectionTestQuery = "SELECT 1"
-
-            // PostgreSQL-specific optimizations
-            addDataSourceProperty("prepareThreshold", "5")       // prepared statement threshold
-            addDataSourceProperty("preparedStatementCacheQueries", "256")
-            addDataSourceProperty("cachePrepStmts", "true")
-        }
-        HikariDataSource(config)
+        DriverManager.getConnection(
+            "jdbc:postgresql://$host:$port/$db" +
+                    "?sslmode=prefer" +               // prefer SSL if available
+                    "&currentSchema=public" +         // default schema
+                    "&ApplicationName=MyKotlinApp",  // app name for pg_stat_activity
+            inputJson["USR_NAME"] as String,
+            inputJson["USR_PASS"] as String
+        )
     }
 
-    fun <T> use(block: (java.sql.Connection) -> T): T =
-        dataSource.connection.use(block)
-
-    val ds get() = dataSource  // for Exposed
-
-    fun close() { if (!dataSource.isClosed) dataSource.close() }
+    // 01:14 // December 13th, 2026
+    // YOU CAN'T RUN POSTGRES FUNCTIONS WITHOUT QUERYING A SELECT.
+    // God be damned if "No selects in code" also meant "functions/procedures don't cut it".
+    // I'm NOT abstracting this any further by learning REST API's or doing a server app.
+    fun fetchOrders(keyword: String): String? {
+        val query: PreparedStatement = connection.prepareStatement("SELECT get_search('$keyword')")
+        val result: PgResultSet = query.executeQuery() as PgResultSet
+        result.next()
+        return result.getString(1)
+    }
 }

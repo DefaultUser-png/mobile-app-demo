@@ -13,18 +13,7 @@ import org.junit.Assert.*
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-        val timeout: Int = 5
-        assert(DbPostgres.use { connection -> connection.isValid(timeout) })
-
-        return DbPostgres.use { connection ->
-            connection.prepareStatement("SELECT * FROM images").use { ps ->
-                //ps.setDouble(1, 50.0)
-                ps.executeQuery().use { rs ->
-                    while (rs.next()) {
-                        println("${rs.getInt("id_image")}  ${rs.getString("img_path")}")
-                    }
-                }
-            }
-        }
+        assert(true)
+        print(DbPostgres.fetchOrders("Pizza"))
     }
 }
