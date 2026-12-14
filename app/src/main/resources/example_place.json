@@ -1,0 +1,113 @@
+{
+  "name": "Domino's Pizza Deglava",
+  "legal_name": "D-Pizza LV, SIA",
+  "business_reg_name": "Register of Enterprisesof Republic of Latvia (Latvijas Republikas Uzņēmumu reģistrs)",
+  "address": "Augusta Deglava iela, 100, Rīga",
+  "billing_address": "Daugavgrīvas iela 60 - 28, Rīga, LV-1007",
+  "email": "info@dominospizza.lv",
+  "website": "media.dpminospizza.lv/allergens_info/Alerg%C4%93ni.pdf",
+  "phone": "+37122402862",
+  "reg_code": 402033665061,
+  "time_open": 11.00,
+  "time_closed": 22.45,
+  "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images",
+  "currency": "Eur",
+  "services": [
+    1,
+    2
+  ],
+  "items": [
+    {
+      "id": 1,
+      "name": "Garlic Dip",
+      "price": 60,
+      "discount": null,
+      "tag_id": 1,
+      "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images"
+    },
+    {
+      "id": 2,
+      "name": "Coca cola 330 ml",
+      "price": 220,
+      "discount": null,
+      "tag_id": 1,
+      "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images"
+    },
+    {
+      "id": 3,
+      "name": "Pepperoni Pizza XL",
+      "price": 2075,
+      "discount": 30,
+      "tag_id": 2,
+      "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Most popular",
+      "item_id": [
+        3
+      ]
+    },
+    {
+      "name": "⭐PIZZAS OF THE MONTH",
+      "item_id": [
+        3
+      ]
+    },
+    {
+      "name": "NEW!",
+      "item_id": null
+    },
+    {
+      "name": "Limited time offer",
+      "item_id": null
+    },
+    {
+      "name": "Special combos",
+      "item_id": null
+    },
+    {
+      "name": "⭐ YOUR SEASONAL PICKS!",
+      "item_id": null
+    },
+    {
+      "name": "⭐NEW! COMBO",
+      "item_id": null
+    },
+    {
+      "name": "Pizzas S",
+      "item_id": null
+    },
+    {
+      "name": "Pizzas M",
+      "item_id": null
+    },
+    {
+      "name": "Pizzas L",
+      "item_id": null
+    },
+    {
+      "name": "Pizzas XL",
+      "item_id": [
+        3
+      ]
+    },
+    {
+      "name": "Sides and desserts",
+      "item_id": null
+    },
+    {
+      "name": "Sauces",
+      "item_id": [
+        1
+      ]
+    },
+    {
+      "name": "Drinks",
+      "item_id": [
+        2
+      ]
+    }
+  ]
+}

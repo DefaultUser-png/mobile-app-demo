@@ -6,6 +6,8 @@ GRANT ALL ON SCHEMA public TO postgres;
 GRANT ALL ON SCHEMA public TO public;
 COMMENT ON SCHEMA public IS 'standard public schema';
 
+CREATE EXTENSION pg_trgm;
+
 
 
 -- How do we save images?
@@ -114,7 +116,7 @@ CREATE TABLE items (
 	i_name text NOT NULL,
 	i_desc text,
 	disclaimer text,
-	tag int REFERENCES item_tags (id_tag) NOT NULL,
+	tag_id int REFERENCES item_tags (id_tag) NOT NULL,
 	image_id int REFERENCES images (id_image) NOT NULL,
 	price decimal(19, 2) NOT NULL,
 	discount int,

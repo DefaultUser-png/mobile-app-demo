@@ -1,0 +1,30 @@
+{
+  "name": "Cheeseburger large meal",
+  "desc": "Meal includes: burger, large fries and a refreshing drink 0,5 l",
+  "disclaimer": null,
+  "price": 4.20,
+  "discount": null,
+  "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flazamia.com%2Fwp-content%2Fuploads%2F2023%2F01%2FHesburger-logo-768x768.png&f=1&nofb=1&ipt=10d13a8ee708dcab8ea8a2dbc4752b0a3a55e9edac78b5831c79ec5215dd35a9&ipo=images",
+  "bonuses": null,
+  "traits": [
+    {
+      "desc": "Choose large drink",
+      "required": true,
+      "multiple": false,
+      "options": [
+        {
+          "name": "Neptunas sparkling bottled water",
+          "price": 0.00
+        },
+        {
+          "name": "Sprite 500 ml",
+          "price": 0.00
+        },
+        {
+          "name": "Coca Cola 500 ml",
+          "price": 0.00
+        }
+      ]
+    }
+  ]
+}

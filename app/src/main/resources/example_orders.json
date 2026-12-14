@@ -1,0 +1,36 @@
+[
+  {
+    "deliverer_id": 1,
+    "deliverer_name": "d10f7",
+    "deliverer_surname": "f332c03",
+    "status_id": 1,
+    "date_init": "2026-12-09",
+    "date_end": null,
+    "items": [
+      {
+        "name": "Cheeseburger large meal",
+        "price": 4.20,
+        "discount": 10,
+        "amount": 2,
+        "note": "Sprite 500 ml"
+      }
+    ]
+  },
+  {
+    "deliverer_id": 1,
+    "deliverer_name": "d10f7",
+    "deliverer_surname": "f332c03",
+    "status_id": 1,
+    "date_init": "2026-12-10",
+    "date_end": null,
+    "items": [
+      {
+        "name": "Cheeseburger",
+        "price": 1.50,
+        "discount": null,
+        "amount": 2,
+        "note": "No cucumbers"
+      }
+    ]
+  }
+]

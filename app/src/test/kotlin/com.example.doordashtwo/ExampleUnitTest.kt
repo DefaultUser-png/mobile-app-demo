@@ -4,6 +4,7 @@ import com.example.doordashtwo.db_postgres.DbPostgres
 import org.junit.Test
 
 import org.junit.Assert.*
+import kotlin.concurrent.thread
 
 /**
  * Example local unit test, which will execute on the development machine (host).
@@ -13,7 +14,8 @@ import org.junit.Assert.*
 class ExampleUnitTest {
     @Test
     fun addition_isCorrect() {
-        assert(true)
-        print(DbPostgres.fetchOrders("Pizza"))
+        assert(DbPostgres.isValid())
+        println(DbPostgres.fetchOrders("Pizza"))
+        println(DbPostgres.fetchOrders("cheze"))
     }
 }

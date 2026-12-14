@@ -9,6 +9,7 @@ BEGIN
 				i_name,
 				price,
 				discount,
+				tag_id,
 				place_id,
 				image_id
 			FROM items
@@ -57,8 +58,9 @@ BEGIN
 				SELECT json_agg(json_build_object(
 					'id', id_item,
 					'name', i_name,
-					'price', price,
+					'price', round(price * 100),
 					'discount', discount,
+					'tag_id', tag_id,
 					'image', (
 						SELECT img_path FROM images
 						WHERE images.id_image = _items_srtd.image_id
