@@ -51,7 +51,7 @@ object DbPostgres {
     }
 
     // Functions are more appropriate since we only fetch a single string and don't perform any modifications
-    fun fetchOrders(keyword: String): String {
+    fun fetchSearch(keyword: String): String {
         if(connection == null) return ""
         // Why are we screaming
         val query: PreparedStatement = connection!!.prepareCall("SELECT get_search('$keyword')")
