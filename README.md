@@ -4,12 +4,11 @@ A food delivery prototype that features item searching, browsing, ordering and a
 <img src="Preview.png" alt="Preview" style="width:50%; height:auto;">
 
 ---
-# !!READ!!
-Since the prototype and documentation isn't finished, we will be working on it up until **Decemeber 21th**. In the meanwhile, you can start preparing the environment and read already finished documents.
-- [x] PPS (it does miss 2.2 usecase something something, but thats not a huge deal)
+# Progress
+- [x] PPS
 - [ ] PPA (4.1 must be rewritten)
-- [ ] PKV
-- [ ] TST (._.xd)
+- [ ] PKV (minor tweaks)
+- [ ] TST (nothing)
 - [x] SDK
 - [ ] Prototype (missing 2-3 screens and some minor improvements)
 ---
