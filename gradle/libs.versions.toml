@@ -1,5 +1,6 @@
 [versions]
 agp = "9.5.3"
+coilCompose = "2.7.0"
 coreKtx = "1.19.1"
 dataframeJdbc = "1.0.0"
 exposedCore = "1.6.1"
@@ -22,6 +23,7 @@ material3 = "1.5.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
 dataframe-jdbc = { module = "org.jetbrains.kotlinx:dataframe-jdbc", version.ref = "dataframeJdbc" }
 exposed-core = { module = "org.jetbrains.exposed:exposed-core", version.ref = "exposedCore" }
 exposed-dao = { module = "org.jetbrains.exposed:exposed-dao", version.ref = "exposedCore" }

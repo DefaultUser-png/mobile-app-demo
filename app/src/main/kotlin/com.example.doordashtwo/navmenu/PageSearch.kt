@@ -2,18 +2,24 @@ package com.example.doordashtwo.navmenu
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -32,11 +38,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.example.doordashtwo.R
 import com.example.doordashtwo.db_postgres.DbPostgres
 import com.example.doordashtwo.ui.icons.ic_moped_package
@@ -45,19 +54,12 @@ import com.example.doordashtwo.ui.icons.ic_search
 import com.example.doordashtwo.ui.icons.ic_star_fill
 import com.example.doordashtwo.ui.icons.ic_tune
 import com.example.doordashtwo.ui.theme.AppTheme
-import org.jetbrains.kotlinx.dataframe.api.div
 import org.json.JSONArray
 import org.json.JSONObject
 import java.lang.Math.ceilDiv
-import java.math.BigDecimal
-import java.math.MathContext
-import java.math.RoundingMode
 import java.net.URL
-import java.text.DecimalFormat
 import kotlin.Int
 import kotlin.String
-import kotlin.math.max
-import kotlin.math.round
 
 class PageSearch: MenuPage (
     "Search",
@@ -80,6 +82,9 @@ class PageSearch: MenuPage (
     currency representation. I've wasted my entire day trying to setup a server and I failed. My teammates didn't
     prepare anything in 11 days. My ignorance left me with nothing but a hurt ego and hand-crafted scat.
         Fuck this. Manual Int to Decimal string conversion.
+
+        02:11 // 15.12.2026
+        I should've just vibecoded all this
     */
     fun formatDec(integer: Int, digits: Int = 2): String {
         val output: String = integer.toString().padStart(digits + 1, '0')
@@ -93,8 +98,7 @@ class PageSearch: MenuPage (
         val price: Int,
         val discount: Byte,
         val tagId: Byte,
-        val imageLink: String,
-        val imageBitmap: ImageBitmap?
+        val imageLink: String
     )
 
     data class MatchPlace (
@@ -102,7 +106,6 @@ class PageSearch: MenuPage (
         val name: String,
         val address: String,
         val imageLink: String,
-        val imageBitmap: ImageBitmap?,
         val currency: String,
         val estCost: Int,
         val estTimeMin: Int,
@@ -114,21 +117,22 @@ class PageSearch: MenuPage (
 
     enum class FoodLabel(val text: String, val color: Color) {
         NONE("", Color.Transparent),
+        POPULAR("Popular", Color.Yellow),
         NEW("New", Color.Yellow),
-        LIMITED("Limited", Color.Yellow),
-        POPULAR("Popular", Color.Yellow)
+        LIMITED("Limited", Color.Yellow)
+
     }
 
     fun getResults(list: SnapshotStateList<MatchPlace>) {
         list.clear()
         val json: String
         if (DbPostgres.isValid()) {
-            json = DbPostgres.fetchOrders("Pepper")
+            json = DbPostgres.fetchSearch("Pepper")
         } else {
             val url: URL = javaClass.getResource("/example_search.json") ?: URL("")
             json = url.readText()
         }
-        val placesArr: JSONArray = JSONArray(json)
+        val placesArr = JSONArray(json)
         (0 until placesArr.length()).forEach { x ->
             val placeStr: JSONObject = placesArr.getJSONObject(x)
 
@@ -144,8 +148,7 @@ class PageSearch: MenuPage (
                         price = itemStr.getInt("price"),
                         discount = itemStr.optInt("discount", 0).toByte(),
                         tagId = itemStr.getInt("tag_id").toByte(),
-                        imageLink = itemStr.getString("image"),
-                        imageBitmap = null,
+                        imageLink = itemStr.getString("image")
                     )
                 )
             }
@@ -156,7 +159,6 @@ class PageSearch: MenuPage (
                     name = placeStr.getString("name"),
                     address = placeStr.getString("address"),
                     imageLink = placeStr.getString("image"),
-                    imageBitmap = null,
                     currency = placeStr.getString("currency"),
                     estCost = 399,
                     estTimeMin = 30,
@@ -172,22 +174,19 @@ class PageSearch: MenuPage (
 
 
     fun placeholderPlace(): MatchPlace {
-        val item: MatchItem = MatchItem(
+        val item = MatchItem(
             id = 1,
             name = "Food",
             price = 2075,
             discount = 30,
             tagId = FoodLabel.NEW.ordinal.toByte(),
-            imageLink = "",
-            imageBitmap = null,
-
+            imageLink = "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images"
         )
         return MatchPlace(
             id = 1,
             name = "Restaurant",
             address = "Address",
-            imageLink = "",
-            imageBitmap = null,
+            imageLink ="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images",
             currency = "Eur",
             estCost = 399,
             estTimeMin = 30,
@@ -205,7 +204,6 @@ class PageSearch: MenuPage (
     @Preview(showBackground = true)
     @Composable
     fun SearchScreen(modifier: Modifier = Modifier) {
-        //val placesState = remember { places.toMutableStateList() }
         val places = remember { mutableStateListOf(placeholderPlace()) }
 
         AppTheme() {
@@ -213,7 +211,7 @@ class PageSearch: MenuPage (
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(8.dp)
+                        .padding(horizontal = 18.dp, vertical = 12.dp)
                 ) {
                     TextField(
                         modifier = Modifier
@@ -245,7 +243,7 @@ class PageSearch: MenuPage (
                             items(1) {
                                 Text(
                                     modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
-                                    text = "86 results",
+                                    text = "${places.size} result" + (if(places.size>1) "s" else ""),
                                     style = MaterialTheme.typography.headlineSmall
                                 )
                             }
@@ -263,27 +261,56 @@ class PageSearch: MenuPage (
     @Composable
     fun CompPlace(place: MatchPlace = placeholderPlace()) {
         Column() {
-            Row(modifier=Modifier.padding(bottom=8.dp)) {
-                if (place.imageBitmap == null) {
-                    Image(
-                        //bitmap = match.logo,
-                        painter = painterResource(R.drawable.logo_hesburger),
-                        contentDescription = null,
+            Row(
+                modifier = Modifier.padding(bottom=8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (place.imageLink.isNotEmpty()) {
+                    AsyncImage(
                         modifier = Modifier
                             .size(64.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(4.dp)),
+                        model = place.imageLink,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop
+
                     )
                 }
                 Column(modifier=Modifier.padding(start=8.dp)) {
-                    Text(place.name)
-                    Row() {
-
-                        Icon(imageVector = ic_moped_package, contentDescription = null)
-                        Text(formatDec(place.estCost) + place.currency)
-                        Icon(imageVector = ic_schedule, contentDescription = null)
-                        Text(place.estTimeMin.toString() + "-" + place.estTimeMax.toString() + "min")
-                        Icon(imageVector = ic_star_fill, contentDescription = null)
-                        Text(formatDec(place.estStars, 1) + "(${place.estRates})")
+                    Text(
+                        text = place.name,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            modifier = Modifier.size(16.dp),
+                            imageVector = ic_moped_package,
+                            contentDescription = null
+                        )
+                        Text(
+                            modifier = Modifier.padding(start=4.dp, end=8.dp),
+                            text = formatDec(place.estCost) + " " + place.currency,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Icon(
+                            modifier = Modifier.size(16.dp),
+                            imageVector = ic_schedule,
+                            contentDescription = null
+                        )
+                        Text(
+                            modifier = Modifier.padding(start=4.dp, end=8.dp),
+                            text = place.estTimeMin.toString() + "-" + place.estTimeMax.toString() + " min",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Icon(
+                            modifier = Modifier.size(16.dp),
+                            imageVector = ic_star_fill,
+                            contentDescription = null
+                        )
+                        Text(
+                            text = formatDec(place.estStars, 1) + " (${place.estRates})",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
                     }
                 }
             }
@@ -297,18 +324,25 @@ class PageSearch: MenuPage (
 
     @Composable
     fun CompItem(item: MatchItem, currency: String) {
-        Column (modifier = Modifier.padding(bottom=24.dp, end=12.dp)) {
-            if (item.imageBitmap == null) {
+        Column(
+            modifier = Modifier
+                .padding(bottom=24.dp, end=12.dp)
+                .width(136.dp)
+        ) {
+            if (item.imageLink.isNotEmpty()) {
                 Box() {
-                    Image(
+                    AsyncImage(
                         modifier = Modifier
-                            .size(144.dp)
+                            .size(136.dp)
                             .clip(RoundedCornerShape(8.dp)),
-                        //bitmap = match.image,
-                        painter = painterResource(R.drawable.logo_hesburger),
+                        model = item.imageLink,
                         contentDescription = null,
+                        contentScale = ContentScale.Crop
                     )
-                    Column(modifier = Modifier.padding(start=4.dp, top=4.dp)) {
+                    Column(
+                        modifier = Modifier.padding(start=4.dp, top=4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
                         if(item.tagId > 0)
                             CompItemTag(
                                 FoodLabel.entries[item.tagId.toInt()].text,
@@ -322,27 +356,36 @@ class PageSearch: MenuPage (
                 }
             }
             Text(
-                text = item.name
+                modifier = Modifier.padding(top=4.dp),
+                text = item.name,
+                style = MaterialTheme.typography.labelLarge,
+                softWrap = true,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
             if(item.discount != 0.toByte()) {
                 Row() {
                     val multiBy: Int = 100-item.discount
                     Text(
                         modifier = Modifier.padding(end=4.dp),
-                        text = formatDec(ceilDiv(item.price * multiBy, 100)) + currency,
-                        style = MaterialTheme.typography.labelLarge,
+                        text = formatDec(ceilDiv(item.price * multiBy, 100)) + " " + currency,
+                        style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.error
                     )
                     Text(
-                        modifier = Modifier.padding(top=2.dp),
                         text = formatDec(item.price) + currency,
-                        style = TextStyle(textDecoration = TextDecoration.LineThrough),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            textDecoration = TextDecoration.LineThrough
+                        ),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                 }
             } else {
-                Text(formatDec(item.price) + currency)
+                Text(
+                    text = formatDec(item.price) + currency,
+                    style = MaterialTheme.typography.labelMedium
+                )
             }
 
         }
@@ -358,8 +401,8 @@ class PageSearch: MenuPage (
             Text(
                 text = text,
                 color = colorText,
-                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                style = MaterialTheme.typography.labelLarge
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                style = MaterialTheme.typography.labelMedium
             )
         }
     }

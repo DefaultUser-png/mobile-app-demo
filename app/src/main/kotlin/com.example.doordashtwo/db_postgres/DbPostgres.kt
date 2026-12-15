@@ -1,18 +1,12 @@
 package com.example.doordashtwo.db_postgres
 
-import android.system.ErrnoException
 import android.util.Log
-import org.json.JSONException
 import org.json.JSONObject
-import org.postgresql.jdbc.PgResultSet
-import java.io.BufferedReader
-import java.io.File
-import java.io.IOException
 import java.net.URL
 import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.PreparedStatement
-import java.sql.SQLException
+import java.sql.ResultSet
 
 
 object DbPostgres {
@@ -46,17 +40,28 @@ object DbPostgres {
         return connection?.isValid(4) ?: false
     }
 
-    fun test() {
-
-    }
-
     // Functions are more appropriate since we only fetch a single string and don't perform any modifications
-    fun fetchSearch(keyword: String): String {
+    private fun execFunc(function: String): String {
         if(connection == null) return ""
         // Why are we screaming
-        val query: PreparedStatement = connection!!.prepareCall("SELECT get_search('$keyword')")
-        val result: PgResultSet = query.executeQuery() as PgResultSet
-        result.next()
+        val query: PreparedStatement = connection!!.prepareCall("SELECT $function")
+        val result: ResultSet = query.executeQuery(); result.next()
         return result.getString(1) ?: ""
+    }
+
+    fun fetchSearch(keyword: String): String {
+        return execFunc("get_search('$keyword')")
+    }
+
+    fun fetchItem(id: Int): String {
+        return execFunc("get_item($id)")
+    }
+
+    fun fetchPlace(id: Int): String {
+        return execFunc("get_place($id)")
+    }
+
+    fun fetchOrders(userId: Int): String {
+        return execFunc("get_orders($userId)")
     }
 }

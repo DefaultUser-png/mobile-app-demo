@@ -63,8 +63,8 @@ INSERT INTO food_tags VALUES
 
 INSERT INTO item_tags VALUES
 (DEFAULT, NULL),
-(DEFAULT, 'New'),
 (DEFAULT, 'Popular'),
+(DEFAULT, 'New'),
 (DEFAULT, 'Limited');
 
 INSERT INTO order_status VALUES

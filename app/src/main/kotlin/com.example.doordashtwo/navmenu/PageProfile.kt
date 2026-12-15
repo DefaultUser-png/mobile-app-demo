@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -59,11 +60,13 @@ class PageProfile: MenuPage(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(16.dp)) {
+                        .padding(horizontal = 20.dp, vertical = 12.dp)
+                ) {
                     Box(modifier = Modifier.fillMaxWidth()) {
                         Text(
                             modifier = Modifier.align(Alignment.CenterStart),
-                            text = "My Profile"
+                            text = "My Profile",
+                            style = MaterialTheme.typography.headlineSmall
                         );
                         IconButton(
                             modifier = Modifier.align(Alignment.CenterEnd),
@@ -79,7 +82,7 @@ class PageProfile: MenuPage(
                     Text(
                         modifier = Modifier.padding(bottom=4.dp),
                         text = "Account",
-                        style = MaterialTheme.typography.bodyLarge
+                        style = MaterialTheme.typography.bodyLargeEmphasized
                     )
                     BtnItem("My addresses", ic_location_on, "2 addresses")
                     BtnItem("Payment", ic_credit_card, "")
@@ -92,7 +95,7 @@ class PageProfile: MenuPage(
                     Text(
                         modifier = Modifier.padding(bottom=4.dp),
                         text = "Settings",
-                        style = MaterialTheme.typography.bodyLarge
+                        style = MaterialTheme.typography.bodyLargeEmphasized
                     )
                     BtnItem("Notifications", ic_notifications, "")
                     BtnItem("Language", ic_language, "English")
@@ -106,7 +109,7 @@ class PageProfile: MenuPage(
     @Composable
     fun AccountBadge() {
         Row(
-            modifier = Modifier.padding(start=8.dp, top=10.dp, bottom=20.dp),
+            modifier = Modifier.padding(start=12.dp, top=22.dp, bottom=28.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
@@ -129,12 +132,12 @@ class PageProfile: MenuPage(
                 )
                 Text(
                     text = "test@gmail.com",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = "+000 000 00 000",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -152,7 +155,7 @@ class PageProfile: MenuPage(
                 disabledContainerColor = Color.Transparent,
                 disabledContentColor = color
             ),
-            contentPadding = PaddingValues(vertical = 12.dp, horizontal = 2.dp)
+            contentPadding = PaddingValues(vertical = 16.dp, horizontal = 2.dp)
         ) {
             Box(
                 modifier = Modifier.fillMaxWidth(),
@@ -160,13 +163,13 @@ class PageProfile: MenuPage(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        modifier = Modifier.padding(horizontal = 6.dp),
+                        modifier = Modifier.padding(start = 2.dp, end = 10.dp),
                         imageVector = icon,
                         contentDescription = null
                     );
                     Text(
                         text = text,
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyLarge
                     )
                 }
                 if (hint != null) {
@@ -176,7 +179,7 @@ class PageProfile: MenuPage(
                     ) {
                         if (hint.isNotEmpty()) Text(
                             text = hint,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Icon(

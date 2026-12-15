@@ -1,15 +1,17 @@
 # Food Delivery demo app
 A food delivery prototype that features item searching, browsing, ordering and a menu. Built on Jetpack Compose framework using PostgreSQL for item storage.
 
+<img src="Preview.png" alt="Preview" style="width:50%; height:auto;">
+
 ---
 # !!READ!!
-Since the prototype and documentation isn't finished, we will be working on it up until **Decemeber 21th**. In the meanwhile, you can start preparing the environment for testing and examine finished documents.
+Since the prototype and documentation isn't finished, we will be working on it up until **Decemeber 21th**. In the meanwhile, you can start preparing the environment and read already finished documents.
 - [x] PPS (it does miss 2.2 usecase something something, but thats not a huge deal)
-- [ ] PPA (4. needs to be rewritten from scratch)
+- [ ] PPA (4.1 must be rewritten)
 - [ ] PKV
 - [ ] TST (._.xd)
 - [x] SDK
-- [ ] Prototype (missing 2-3 screens, image loading and some minor improvements)
+- [ ] Prototype (missing 2-3 screens and some minor improvements)
 ---
 
 ## Building
@@ -21,9 +23,9 @@ Recommended setup:
 * Gradle build system (comes with Android Studio)
 
 ## PostgreSQL database
-The source code does not come with a database. One must be setup using `*.sql` files found in `/postgres` folder.
+The source code does not come with a database. One must be setup using `*.sql` files found in `/postgress` folder.
 > [!NOTE]
-> A database is NOT required to run the application. Edit JSON files at `app/src/main/resources/` to change menu items.
+> A database is NOT required to run the application. Edit `example_*.json` files at `app/src/main/resources/` to change placeholder items.
 
 The application connects to the Postgres database using a config file from: `app/src/main/resources/dbconfig.json`. A config must be made manually using the following template:
 ```

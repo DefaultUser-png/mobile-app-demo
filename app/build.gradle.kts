@@ -64,4 +64,7 @@ dependencies {
 
     // Serialization for JSONB
     implementation(libs.kotlinx.serialization.json)
+
+    // Coil
+    implementation(libs.coil.compose)
 }

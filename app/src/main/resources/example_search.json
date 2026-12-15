@@ -11,7 +11,7 @@
         "name": "Pepperoni Pizza XL",
         "price": 2075,
         "discount": 30,
-        "tag_id": 2,
+        "tag_id": 1,
         "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images"
       },
       {
@@ -19,7 +19,7 @@
         "name": "Garlic Dip",
         "price": 60,
         "discount": null,
-        "tag_id": 1,
+        "tag_id": 0,
         "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images"
       },
       {
@@ -27,7 +27,7 @@
         "name": "Coca cola 330 ml",
         "price": 220,
         "discount": null,
-        "tag_id": 1,
+        "tag_id": 0,
         "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images"
       }
     ]
@@ -44,7 +44,7 @@
         "name": "Cheeseburger",
         "price": 150,
         "discount": null,
-        "tag_id": 2,
+        "tag_id": 1,
         "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flazamia.com%2Fwp-content%2Fuploads%2F2023%2F01%2FHesburger-logo-768x768.png&f=1&nofb=1&ipt=10d13a8ee708dcab8ea8a2dbc4752b0a3a55e9edac78b5831c79ec5215dd35a9&ipo=images"
       },
       {
@@ -52,8 +52,1000 @@
         "name": "Cheeseburger large meal",
         "price": 420,
         "discount": null,
-        "tag_id": 2,
+        "tag_id": 1,
         "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flazamia.com%2Fwp-content%2Fuploads%2F2023%2F01%2FHesburger-logo-768x768.png&f=1&nofb=1&ipt=10d13a8ee708dcab8ea8a2dbc4752b0a3a55e9edac78b5831c79ec5215dd35a9&ipo=images"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "McDonald’s Vecrīga",
+    "address": "Z.A.Meierovica bulvāris 18, Rīga",
+    "image": "https://imageproxy.wolt.com/assets/67332fc3355e20019c75a99b",
+    "currency": "Eur",
+    "items": [
+      {
+        "id": 6,
+        "name": "4=5 Čīzburgeri",
+        "price": 800,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/640f26970278fc08ed73264d/8768352c-d7d4-11f1-9444-ca5412133002_wlt_5205.jpg"
+      },
+      {
+        "id": 7,
+        "name": "McChicken",
+        "price": 376,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/640f26970278fc08ed73264d/8835af66-d7d4-11f1-88a5-fa8a17156e88_wlt_5208.jpg"
+      },
+      {
+        "id": 8,
+        "name": "McPops X Big Mac",
+        "price": 664,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/640f26970278fc08ed73264d/876e47f0-d7d4-11f1-9444-ca5412133002_wlt_5236.jpg"
+      },
+      {
+        "id": 9,
+        "name": "Dubultais Big Tasty lielais komplekts",
+        "price": 1455,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ae95fc2221c1b000b538937/5a77bf3e-f014-11ed-9571-ca084272231c_wlt_2718.jpg"
+      },
+      {
+        "id": 10,
+        "name": "Pikantie siera kumosiņi 4 gab.",
+        "price": 315,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ae95fc2221c1b000b538937/5a85c048-f014-11ed-9571-ca084272231c_wlt_2706.jpg"
+      },
+      {
+        "id": 11,
+        "name": "Pikantie siera kumosiņi 6 gab.",
+        "price": 440,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ae95fc2221c1b000b538937/5a8478fa-f014-11ed-9571-ca084272231c_wlt_2707.jpg"
+      },
+      {
+        "id": 12,
+        "name": "Uzkodu vraps ar medus sinepju mērci",
+        "price": 460,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ae95fc2221c1b000b538937/d1127d8a-bd4a-11f1-a554-5ee37c10e4d3_wlt_2728n.jpg"
+      },
+      {
+        "id": 13,
+        "name": "Uzkodu kaste XL",
+        "price": 1940,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ab62b822e0080000b97f3ed/c8420220-ca60-11f1-837e-8adacf4556cb_wlt_2832n26.jpg"
+      },
+      {
+        "id": 14,
+        "name": "Kraukšķīgās vistas gabaliņi 3 gab.",
+        "price": 500,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ae95fc2221c1b000b538937/d113dcb6-bd4a-11f1-a554-5ee37c10e4d3_wlt_2837n.jpg"
+      },
+      {
+        "id": 15,
+        "name": "Kraukšķīgās vistas gabaliņi 5 gab.",
+        "price": 800,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ae95fc2221c1b000b538937/d11588ae-bd4a-11f1-a554-5ee37c10e4d3_wlt_2838n.jpg"
+      },
+      {
+        "id": 16,
+        "name": "McToast ar bekonu un sieru",
+        "price": 165,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ab91c4195197c000bce5811/ce0ee704-89d4-11f0-8058-2e81fd987d5b_wlt_7404mct.jpg"
+      },
+      {
+        "id": 17,
+        "name": "McToast ar dubulto sieru",
+        "price": 125,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ab91c4195197c000bce5811/ce104036-89d4-11f0-8058-2e81fd987d5b_wlt_7471mct.jpg"
+      },
+      {
+        "id": 18,
+        "name": "Chicken McNuggets 4 gab.",
+        "price": 235,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ae95fc2221c1b000b538937/59dccb50-f014-11ed-b74b-ca084272231c_wlt_2176.jpg"
+      },
+      {
+        "id": 19,
+        "name": "Chicken McNuggets 6 gab. + 1 mērce",
+        "price": 470,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5ae95fc2221c1b000b538937/59de53f8-f014-11ed-b74b-ca084272231c_wlt_2177.jpg"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Burger King Akropole",
+    "address": "Latgales iela 257, Rīga",
+    "image": "https://imageproxy.wolt.com/assets/6732147e14bedd29f201d2d0",
+    "currency": "Eur",
+    "items": [
+      {
+        "id": 20,
+        "name": "American Whopper® komplekts",
+        "price": 1235,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6aeca767c82b63012ede6734"
+      },
+      {
+        "id": 21,
+        "name": "Chili Cheese Whopper® komplekts",
+        "price": 1235,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6aeca7d9f267508964148ff4"
+      },
+      {
+        "id": 22,
+        "name": "Chili Cheeseburger komplekts",
+        "price": 735,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6ac5e145b6edba93a4455860"
+      },
+      {
+        "id": 23,
+        "name": "Long Cheeseburger",
+        "price": 1105,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/69a9b460e2de7f22b84e8588"
+      },
+      {
+        "id": 24,
+        "name": "Long Bacon King™ komplekts",
+        "price": 1095,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6076da7c808e0e2c57237253/dc93e384-7d96-11ee-8e2c-120557b8358b_wolt_bacon_king.png"
+      },
+      {
+        "id": 25,
+        "name": "Long Chili Cheese Beef™ komplekts",
+        "price": 965,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/61cad812001a9ff3f5a6de3a/1c242bcc-00c6-11f0-93bb-da68742a1fc2_long_chili_cheese_beef_meal_wolt_1000x563_tb.png"
+      },
+      {
+        "id": 26,
+        "name": "Bacon King™ komplekts",
+        "price": 1275,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6374cda2bd1765233cf9f702/1b26ee7e-5b8d-11ee-a748-1eae6c4d614f_1_bacon_king_meal__1__photoroom.png"
+      },
+      {
+        "id": 27,
+        "name": "Whopper® komplekts",
+        "price": 980,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6374cda2bd1765233cf9f702/35e09738-5b8d-11ee-b662-66388693d873_2_whopper_meal__1__photoroom.png"
+      },
+      {
+        "id": 28,
+        "name": "Whopper® ar sieru komplekts",
+        "price": 1050,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6374cda2bd1765233cf9f702/4372bf52-5b8d-11ee-8f64-0e42c44110e1_3_whopper_w_cheese_meal__1__photoroom.png"
+      },
+      {
+        "id": 29,
+        "name": "Dubultais Whopper® komplekts",
+        "price": 1215,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6374cda2bd1765233cf9f702/4e0175e4-5b8d-11ee-b99f-4ea6997839fd_4_double_whopper_meal__1__photoroom.png"
+      },
+      {
+        "id": 30,
+        "name": "Big King® komplekts",
+        "price": 865,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6374cda2bd1765233cf9f702/eab86a14-5b8d-11ee-8212-0e42c44110e1_13_big_king_meal__1__photoroom.png"
+      },
+      {
+        "id": 31,
+        "name": "Čīzburgers komplekts",
+        "price": 505,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6374cda2bd1765233cf9f702/08e184a8-5b8e-11ee-a8ec-26927cf1f687_15_cheeseburger_meal__1__photoroom.png"
+      },
+      {
+        "id": 32,
+        "name": "Hamburgers komplekts",
+        "price": 470,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6374cda2bd1765233cf9f702/1cdf12ae-5b8e-11ee-a4bf-322ea68b50a2_17_hamburger_meal_photoroom.png"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Pica Lulū Imanta",
+    "address": "Kurzemes prospekts 21, Rīga",
+    "image": "https://imageproxy.wolt.com/assets/673208facc36c63296339b85",
+    "currency": "Eur",
+    "items": [
+      {
+        "id": 33,
+        "name": "Roķīgais Lulū",
+        "price": 1899,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6afd95765c56c44276e16236"
+      },
+      {
+        "id": 34,
+        "name": "Labākā doma pasaulē",
+        "price": 1599,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6a0eb56265ce8a5df492ae65"
+      },
+      {
+        "id": 35,
+        "name": "Olulū pica",
+        "price": 1599,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6a0eb49965ce8a5df492ae0f"
+      },
+      {
+        "id": 36,
+        "name": "Dubult-Pepperoni pica",
+        "price": 1899,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/69f3027ac3fcff4d1cf2ddda"
+      },
+      {
+        "id": 37,
+        "name": "Gaļas tornado",
+        "price": 1899,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/682ec0827957faa8599d0092"
+      },
+      {
+        "id": 38,
+        "name": "Pīrādziņ' pica",
+        "price": 1449,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/67bd82b63b60946f71c9d822"
+      },
+      {
+        "id": 39,
+        "name": "Pepperoni pica",
+        "price": 1599,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/69f1f4a4fe9dd4335f74d498"
+      },
+      {
+        "id": 40,
+        "name": "Desu pica",
+        "price": 1249,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/61a35be72fce5d5d0013a7a2/d7d149b0-52ad-11ec-8a88-828d09910c2b_desu_pica.jpeg"
+      },
+      {
+        "id": 41,
+        "name": "Siera pica",
+        "price": 1249,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/61a35be72fce5d5d0013a7a2/090bec68-52b0-11ec-af2b-fe0b0bf2cb53_siera_pica.jpeg"
+      },
+      {
+        "id": 42,
+        "name": "Laša pica",
+        "price": 1899,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/67bd82d17d14106f0111512c"
+      },
+      {
+        "id": 43,
+        "name": "Hono-Lulū pica",
+        "price": 1249,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/61a35be72fce5d5d0013a7a2/f33f7970-60e3-11ed-b88e-ce79fdb03136_ffe.jpeg"
+      },
+      {
+        "id": 44,
+        "name": "Jalapeno pica",
+        "price": 1449,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/61a35be72fce5d5d0013a7a2/54bb5ab8-52b0-11ec-91f6-06dc913c831c_jalapeno_pica.jpeg"
+      },
+      {
+        "id": 45,
+        "name": "Kebaba pica",
+        "price": 1599,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/67bd82fe3b60946f71c9d887"
+      },
+      {
+        "id": 46,
+        "name": "BBQ Liellopa pica",
+        "price": 1599,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/61a35be72fce5d5d0013a7a2/fd7885de-52ad-11ec-8c23-0e0413e57992_bbq_liellopa_pica.jpeg"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "KFC Riga Plaza",
+    "address": "Mūkusalas iela 71, Rīga",
+    "image": "https://imageproxy.wolt.com/assets/6732144e6ae1534f68dfba3e",
+    "currency": "Eur",
+    "items": [
+      {
+        "id": 47,
+        "name": "Fall Flavor Bucket kombo",
+        "price": 2620,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5f5a019b8982ecd3eafd4eb0/d4b316ae-b262-11f1-865e-6a2b2fc93345_lv_20fall_20flavor_20bucket_20combo_20wolt.jpg"
+      },
+      {
+        "id": 48,
+        "name": "Crunchy Season kombo",
+        "price": 1175,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5f5a019b8982ecd3eafd4eb0/d4b46b9e-b262-11f1-865e-6a2b2fc93345_crunchy_20season_20combo_20wolt.jpg"
+      },
+      {
+        "id": 49,
+        "name": "Minionu saldējums",
+        "price": 290,
+        "discount": 50,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5b0bbd177b1c0f000ba47c51/11625bd2-687b-11f1-9088-ea4a3188d93a_wolt_20minions_20ice_20cream.jpg"
+      },
+      {
+        "id": 50,
+        "name": "Kentucky Gold Wrapper tortilija",
+        "price": 735,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6ae14ac-28a9-11ef-8616-2681b63bfc51_kg_20wrapper.png"
+      },
+      {
+        "id": 51,
+        "name": "Boxmaster tortilja",
+        "price": 715,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6af467e-28a9-11ef-8616-2681b63bfc51_boxmaster.jpg"
+      },
+      {
+        "id": 52,
+        "name": "Doom Fillet",
+        "price": 700,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/603e4a7ccf32c369e60619c1/c9124730-ea38-11f1-b66f-b670ebfe0ac5_wolt_20doom_20burger.jpg"
+      },
+      {
+        "id": 53,
+        "name": "Doom Zinger",
+        "price": 700,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/603e4a7ccf32c369e60619c1/c9124730-ea38-11f1-b66f-b670ebfe0ac5_wolt_20doom_20burger.jpg"
+      },
+      {
+        "id": 54,
+        "name": "Kentucky Gold Grander burgers",
+        "price": 695,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6b24e00-28a9-11ef-8616-2681b63bfc51_kg_20grander.png"
+      },
+      {
+        "id": 55,
+        "name": "Grander Texas burgers",
+        "price": 695,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/37485b6c-86ff-11ef-80cb-ced0d579cdd7_wolt_20grander_20texas_20burger.jpg"
+      },
+      {
+        "id": 56,
+        "name": "Kraukšķīgais hotdogs",
+        "price": 560,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5f48a7c651b1802b8fedc68e/ac50bf3a-9472-11f1-ab2a-825121060e66_crispyhotdog.jpg"
+      },
+      {
+        "id": 57,
+        "name": "Twister tortilija",
+        "price": 570,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6b5f99c-28a9-11ef-8616-2681b63bfc51_twister_20or.jpg"
+      },
+      {
+        "id": 58,
+        "name": "Kentucky Gold Twister tortilja",
+        "price": 570,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6b44f48-28a9-11ef-8616-2681b63bfc51_kg_20twister.png"
+      },
+      {
+        "id": 59,
+        "name": "Coleslaw burgers",
+        "price": 520,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6b882a2-28a9-11ef-8616-2681b63bfc51_coleslaw_20burger_20bolt.jpg"
+      },
+      {
+        "id": 60,
+        "name": "Fillet burgers",
+        "price": 440,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5b0bbd177b1c0f000ba47c51/9081aa9a-86fe-11ef-8326-3655c4fe01ee_fillet_20burger.jpg"
+      },
+      {
+        "id": 61,
+        "name": "Zinger burgers",
+        "price": 440,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5b0bbd177b1c0f000ba47c51/9081aa9a-86fe-11ef-8326-3655c4fe01ee_fillet_20burger.jpg"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Extra Pizza Imanta",
+    "address": "Kurzemes prospekts 133, Rīga",
+    "image": "https://imageproxy.wolt.com/assets/67332fdc40111921ceedb5e9",
+    "currency": "Eur",
+    "items": [
+      {
+        "id": 87,
+        "name": "Pica Greece 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/d4e0a98a-a803-11eb-aaf3-5eef6903f9a4_w_ekstrapizza_167.jpeg"
+      },
+      {
+        "id": 88,
+        "name": "Pica Marinated mushrooms 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/0e5c86ac-a804-11eb-9b34-eac69ba1c6a5_w_ekstrapizza_029.jpeg"
+      },
+      {
+        "id": 89,
+        "name": "Pica Gourmets 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/386ec86a-a804-11eb-844c-eac69ba1c6a5_w_ekstrapizza_062.jpeg"
+      },
+      {
+        "id": 90,
+        "name": "Pica Provincia 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/695b1ae6-a804-11eb-9449-c2bcde600217_w_ekstrapizza_025.jpeg"
+      },
+      {
+        "id": 91,
+        "name": "Pica Studentu 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/f79ab9c4-a804-11eb-8949-eafd85159de4_w_ekstrapizza_033.jpeg"
+      },
+      {
+        "id": 92,
+        "name": "Pica Milano 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/384ff196-a805-11eb-8d5c-c26277a05175_w_ekstrapizza_132.jpeg"
+      },
+      {
+        "id": 93,
+        "name": "Pica Tornado 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/cdf9d224-a806-11eb-a52e-921c72355098_w_ekstrapizza_103.jpeg"
+      },
+      {
+        "id": 94,
+        "name": "Pica Italiano 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/f276807a-a806-11eb-b55c-cedb1c3120ce_w_ekstrapizza_021.jpeg"
+      },
+      {
+        "id": 95,
+        "name": "Pica Pepperoni 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/72f46b40-a807-11eb-8520-0a31e076a6e2_w_ekstrapizza_115.jpeg"
+      },
+      {
+        "id": 96,
+        "name": "Pica Hawai 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/6151a862-a807-11eb-88a7-0a31e076a6e2_w_ekstrapizza_003.jpeg"
+      },
+      {
+        "id": 97,
+        "name": "Pica Tuna 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/a542f080-a807-11eb-86a1-164c222ef9f6_w_ekstrapizza_142.jpeg"
+      },
+      {
+        "id": 98,
+        "name": "Pica Kebabs 32cm",
+        "price": 2199,
+        "discount": 25,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/124354cc-a808-11eb-8c38-b2236a20ccad_w_ekstrapizza_074.jpeg"
+      },
+      {
+        "id": 99,
+        "name": "Pica 4 Seasons 32cm",
+        "price": 2299,
+        "discount": 24,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5cdd0eab4ba74ea61ef8eb94/31a1dd20-a808-11eb-badd-164c222ef9f6_w_ekstrapizza_089.jpeg"
+      },
+      {
+        "id": 100,
+        "name": "Pica Burgers 32cm",
+        "price": 2299,
+        "discount": 24,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/68a2db8a3384436860685261"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Abra Bar",
+    "address": "Audēju iela 16, Rīga",
+    "image": "https://imageproxy.wolt.com/assets/673311ea7efe5f133dd6485d",
+    "currency": "Eur",
+    "items": [
+      {
+        "id": 101,
+        "name": "El Clasico",
+        "price": 900,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699da70a14f2a96f9776c94a"
+      },
+      {
+        "id": 102,
+        "name": "Mini Smash",
+        "price": 900,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699da65f3eb3341f036f41ba"
+      },
+      {
+        "id": 103,
+        "name": "Vistas Burgers",
+        "price": 900,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699da5ec3eb3341f036f4189"
+      },
+      {
+        "id": 104,
+        "name": "Veģetārais Burgers",
+        "price": 1100,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699da6b014f2a96f9776c931"
+      },
+      {
+        "id": 105,
+        "name": "American",
+        "price": 1465,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699da5ff3eb3341f036f4192"
+      },
+      {
+        "id": 106,
+        "name": "Smash",
+        "price": 1500,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699da6c814f2a96f9776c936"
+      },
+      {
+        "id": 107,
+        "name": "Big BBQ",
+        "price": 1450,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699c5caaea4a83292eeeabab"
+      },
+      {
+        "id": 108,
+        "name": "Sweet Chilli Chicken",
+        "price": 1350,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699c5cbaea4a83292eeeabb3"
+      },
+      {
+        "id": 109,
+        "name": "Frī",
+        "price": 450,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699c5ce514f2a96f977680ff"
+      },
+      {
+        "id": 110,
+        "name": "Dirty Fries ar bekonu",
+        "price": 1300,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699da6f614f2a96f9776c943"
+      },
+      {
+        "id": 111,
+        "name": "Dirty Fries ar vistu",
+        "price": 1300,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699da5983eb3341f036f4080"
+      },
+      {
+        "id": 112,
+        "name": "Vistas nageti",
+        "price": 550,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699c5d60ea4a83292eeeabd6"
+      },
+      {
+        "id": 113,
+        "name": "Siera bumbas",
+        "price": 550,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699da60fea4a83292eeef835"
+      },
+      {
+        "id": 114,
+        "name": "Vistas bumbiņas",
+        "price": 700,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699c5dae14f2a96f97768139"
+      },
+      {
+        "id": 115,
+        "name": "Mocarellas siera nūjiņas",
+        "price": 700,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/699c5e3aea4a83292eeeac08"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Kebab King Imanta",
+    "address": "Kurzemes prospekts 133, Rīga",
+    "image": "https://imageproxy.wolt.com/assets/69df903e0a27c28a2471bc73",
+    "currency": "Eur",
+    "items": [
+      {
+        "id": 116,
+        "name": "Vistas kebabs lavašā",
+        "price": 750,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6560bf2ffc799ab24a436ed0/1df92f12-9c20-11ee-8b3a-e2798138806a_chicken_kebab.jpg"
+      },
+      {
+        "id": 117,
+        "name": "Vistas kebaba komplekts",
+        "price": 1250,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6560bf2ffc799ab24a436ed0/8c313e5c-9c20-11ee-a000-76b180117c6a_chicken_kebab_combo.jpg"
+      },
+      {
+        "id": 118,
+        "name": "Liellopa kebabs lavašā",
+        "price": 750,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6560bf2ffc799ab24a436ed0/35426b16-9c20-11ee-88be-be4f2135d5a5_beef_kebab.jpg"
+      },
+      {
+        "id": 119,
+        "name": "Liellopa kebaba komplekts",
+        "price": 1290,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6560bf2ffc799ab24a436ed0/a0966520-9c20-11ee-b17f-06a509595e5d_beef_kebab_combo.jpg"
+      },
+      {
+        "id": 120,
+        "name": "Mix kebabs lavašā",
+        "price": 590,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6560bf2ffc799ab24a436ed0/4cea3f32-9c20-11ee-8a9a-d27c53c32b3f_chicken_kebab.jpg"
+      },
+      {
+        "id": 121,
+        "name": "Mix kebaba komplekts",
+        "price": 1250,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6560bf2ffc799ab24a436ed0/b6079d66-9c20-11ee-b472-aef5cff73a5a_chicken_kebab_combo.jpg"
+      },
+      {
+        "id": 122,
+        "name": "Pita kebab",
+        "price": 790,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/68526eac8baf0fa6c39a494d"
+      },
+      {
+        "id": 123,
+        "name": "Pita kebab komplekts",
+        "price": 1290,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/684c318369a28580b8e4fa3a"
+      },
+      {
+        "id": 124,
+        "name": "Načo kebabi",
+        "price": 1050,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6560bf2ffc799ab24a436ed0/6929a188-9540-11ee-9682-7ab0a970de24_nachoes_sandwich.jpg"
+      },
+      {
+        "id": 125,
+        "name": "Kraukšķīgās vistas filejas kebabi",
+        "price": 1050,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/6560bf2ffc799ab24a436ed0/8e7777d0-9540-11ee-921f-9205e8333375_crunchy_fillate_wrap.jpg"
+      },
+      {
+        "id": 126,
+        "name": "Meksikāņu doner kebabs lavašā",
+        "price": 1050,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/66ce02bc8d0a144caf38c638"
+      },
+      {
+        "id": 127,
+        "name": "Gemuse doner kebab",
+        "price": 950,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/66cf4cc78d0a144caf38cda5"
+      },
+      {
+        "id": 128,
+        "name": "Minsk torpedo kebab",
+        "price": 1050,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/66ce042d2e3582090cc00bf0"
+      },
+      {
+        "id": 129,
+        "name": "Gemuse pita kebabs maltīte",
+        "price": 1490,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/66cf4e43dca54069a7469b0b"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "KFC Krasta",
+    "address": "Krasta iela 83, Rīga",
+    "image": "https://imageproxy.wolt.com/assets/6732144e6ae1534f68dfba3e",
+    "currency": "Eur",
+    "items": [
+      {
+        "id": 130,
+        "name": "Kentucky Gold Wrapper tortilija",
+        "price": 735,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6ae14ac-28a9-11ef-8616-2681b63bfc51_kg_20wrapper.png"
+      },
+      {
+        "id": 131,
+        "name": "Boxmaster tortilja",
+        "price": 715,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6af467e-28a9-11ef-8616-2681b63bfc51_boxmaster.jpg"
+      },
+      {
+        "id": 132,
+        "name": "Kentucky Gold Grander burgers",
+        "price": 695,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6b24e00-28a9-11ef-8616-2681b63bfc51_kg_20grander.png"
+      },
+      {
+        "id": 133,
+        "name": "Grander Texas burgers",
+        "price": 695,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/37485b6c-86ff-11ef-80cb-ced0d579cdd7_wolt_20grander_20texas_20burger.jpg"
+      },
+      {
+        "id": 134,
+        "name": "Kraukšķīgais hotdogs",
+        "price": 560,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5f48a7c651b1802b8fedc68e/ac50bf3a-9472-11f1-ab2a-825121060e66_crispyhotdog.jpg"
+      },
+      {
+        "id": 135,
+        "name": "Twister tortilija",
+        "price": 570,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6b5f99c-28a9-11ef-8616-2681b63bfc51_twister_20or.jpg"
+      },
+      {
+        "id": 136,
+        "name": "Coleslaw burgers",
+        "price": 520,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6b882a2-28a9-11ef-8616-2681b63bfc51_coleslaw_20burger_20bolt.jpg"
+      },
+      {
+        "id": 137,
+        "name": "Fillet burgers",
+        "price": 440,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5b0bbd177b1c0f000ba47c51/9081aa9a-86fe-11ef-8326-3655c4fe01ee_fillet_20burger.jpg"
+      },
+      {
+        "id": 138,
+        "name": "Zinger burgers",
+        "price": 440,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5b0bbd177b1c0f000ba47c51/9081aa9a-86fe-11ef-8326-3655c4fe01ee_fillet_20burger.jpg"
+      },
+      {
+        "id": 139,
+        "name": "KFC Nuggets 6 gb. + 1 mērcīte",
+        "price": 430,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6732144e6ae1534f68dfba3e"
+      },
+      {
+        "id": 140,
+        "name": "5 Asie spārniņi",
+        "price": 655,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6732144e6ae1534f68dfba3e"
+      },
+      {
+        "id": 141,
+        "name": "3 vistas filejas",
+        "price": 480,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6732144e6ae1534f68dfba3e"
+      },
+      {
+        "id": 142,
+        "name": "Lielie kartupeļi frī",
+        "price": 345,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6732144e6ae1534f68dfba3e"
+      },
+      {
+        "id": 143,
+        "name": "Kartupeļu plācenītis",
+        "price": 115,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6732144e6ae1534f68dfba3e"
+      },
+      {
+        "id": 144,
+        "name": "Coca Cola 500 ml",
+        "price": 345,
+        "discount": null,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/assets/6732144e6ae1534f68dfba3e"
+      },
+      {
+        "id": 145,
+        "name": "Minionu saldējums",
+        "price": 290,
+        "discount": 50,
+        "tag_id": 1,
+        "image": "https://imageproxy.wolt.com/menu/menu-images/5b0bbd177b1c0f000ba47c51/11625bd2-687b-11f1-9088-ea4a3188d93a_wolt_20minions_20ice_20cream.jpg"
       }
     ]
   }
