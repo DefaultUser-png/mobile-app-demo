@@ -67,4 +67,8 @@ dependencies {
 
     // Coil
     implementation(libs.coil.compose)
+
+    // Coroutines
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.android)
 }

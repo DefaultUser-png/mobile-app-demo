@@ -3,6 +3,7 @@ package com.example.doordashtwo
 import com.example.doordashtwo.db_postgres.DbPostgres
 import org.json.JSONArray
 import org.junit.Test
+import java.lang.Thread.sleep
 
 class DbUnitTest {
     fun getFirstItemName(keyword: String) {
@@ -21,7 +22,9 @@ class DbUnitTest {
     @Test
     fun test_connection() {
         // This test does actually connect to the database, unlike the app
+        DbPostgres.connect()
         assert(DbPostgres.isValid())
+        assert(DbPostgres.fetchSearch("Burger").isNotEmpty())
         getFirstItemName("Piza")
         getFirstItemName("Cheze")
         getFirstItemName("Gavric")

@@ -1,6 +1,5 @@
 package com.example.doordashtwo.db_postgres
 
-import android.util.Log
 import org.json.JSONObject
 import java.net.URL
 import java.sql.Connection
@@ -8,32 +7,30 @@ import java.sql.DriverManager
 import java.sql.PreparedStatement
 import java.sql.ResultSet
 
-
+/*
+    ALL functions defined in this class BLOCK their thread!!!
+    Running any of them on the main thread outside unit tests will CRASH
+    the application!
+ */
 object DbPostgres {
     private var connection: Connection? = null
 
-    init { connect() }
-
     fun connect() {
-        try {
-            val url: URL = javaClass.getResource("/dbconfig.json") ?: URL("")
-            val dbConfig: JSONObject = JSONObject(url.readText())
+        val url: URL = javaClass.getResource("/dbconfig2.json") ?: URL("")
+        val dbConfig: JSONObject = JSONObject(url.readText())
 
-            val host: String = dbConfig.optString("DB_HOST", "")
-            val port: String = dbConfig.optString("DB_PORT", "")
-            val db: String = dbConfig.optString("DB_NAME", "")
+        val host: String = dbConfig.optString("DB_HOST", "")
+        val port: String = dbConfig.optString("DB_PORT", "")
+        val db: String = dbConfig.optString("DB_NAME", "")
 
-            connection = DriverManager.getConnection(
-                "jdbc:postgresql://$host:$port/$db" +
-                        "?sslmode=prefer" +               // prefer SSL if available
-                        "&currentSchema=public" +         // default schema
-                        "&ApplicationName=MyKotlinApp",  // app name for pg_stat_activity
-                dbConfig.optString("USR_NAME", ""),
-                dbConfig.optString("USR_PASS", "")
-            )
-        } catch (e: Exception) {
-            e.message?.let { Log.e("DbPostgres",it) }
-        }
+        connection = DriverManager.getConnection(
+            "jdbc:postgresql://$host:$port/$db" +
+                    "?sslmode=prefer" +               // prefer SSL if available
+                    "&currentSchema=public" +         // default schema
+                    "&ApplicationName=MyKotlinApp",  // app name for pg_stat_activity
+            dbConfig.optString("USR_NAME", ""),
+            dbConfig.optString("USR_PASS", "")
+        )
     }
 
     fun isValid(): Boolean {

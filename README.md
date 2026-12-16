@@ -1,5 +1,5 @@
 # Food Delivery demo app
-A food delivery prototype that features item searching, browsing, ordering and a menu. Built on Jetpack Compose framework using PostgreSQL for item storage.
+A CRUD Android application prototype for food delivery. Features item searching, browsing and ordering mockup. Built on Jetpack Compose framework using PostgreSQL for item storage.
 
 <img src="Preview.png" alt="Preview" style="width:50%; height:auto;">
 
@@ -13,6 +13,30 @@ A food delivery prototype that features item searching, browsing, ordering and a
 - [ ] Prototype (missing 2-3 screens and some minor improvements)
 ---
 
+## Project structure
+```
+├── app/									-- Subproject directory
+│   ├── build.gradle.kts				-- Subproject-level build file
+│   └── src/								-- Subproject source files
+│       ├── main/
+│       │   ├── AndroidManifest.xml		-- Android application metadata
+│       │   ├── keepRules/
+│       │   ├── kotlin/					-- Kotlin source code
+│       │   ├── res/					-- Android resource files (.xml, .webp, ...)
+│       │   └── resources/ 				-- JSON config files (physically cannot put them in /res for some reason)
+│       └── test/ 						-- Unit tests
+├── build.gradle.kts					-- Root build file with dependecnies
+├── gradle/								-- Gradle executable and configs
+├── gradle.properties					-- Gradle execution configuration
+├── gradlew								-- Gradle wrapper (Windows)
+├── gradlew.bat							-- Gradle wrapper (linux, Mac)
+├── postgresql/							-- Sql scripts for database reproduction
+├── Preview.png
+├── README.md
+└── settings.gradle.kts					-- Global build settings
+```
+Android Studio build structure documentation can be found [here](https://developer.android.com/build/android-build-structure)
+
 ## Building
 Minimal setup (in theory):
 * Gradle build system
@@ -22,10 +46,6 @@ Recommended setup:
 * Gradle build system (comes with Android Studio)
 
 ## PostgreSQL database
-The source code does not come with a database. One must be setup using `*.sql` files found in `/postgress` folder.
-> [!NOTE]
-> A database is NOT required to run the application. Edit `example_*.json` files at `app/src/main/resources/` to change placeholder items.
-
 The application connects to the Postgres database using a config file from: `app/src/main/resources/dbconfig.json`. A config must be made manually using the following template:
 ```
 {
@@ -37,5 +57,13 @@ The application connects to the Postgres database using a config file from: `app
 }
 ```
 PostgreSQL connection can be tested using a unit test found at `app/src/test/kotlin/com.example.doordashtwo`.
+
+> [!NOTE]
+> If connection fails, the application uses placeholder data instead. Edit `example_*.json` files at `app/src/main/resources/` to change placeholder items.
+
+## A complete config file to the hosted database can be found in the Google Drive folder for documentation.
+
+Steps for manual database reproduction can be found in `/postgres folder.`
+
 > [!WARNING]
-> In-app database connection under `localhost` (using `adb reverse` command) and `10.0.2.2` are unsupported and likely result in a very helpful exception: `Something unusual has occured to cause the driver to fail. Please report this exception.`
+> In-app database connection under `localhost` (using `adb reverse` command) and `10.0.2.2` have not been tested.

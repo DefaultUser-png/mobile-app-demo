@@ -1,5 +1,8 @@
 package com.example.doordashtwo.navmenu
 
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -54,10 +57,14 @@ import com.example.doordashtwo.ui.icons.ic_search
 import com.example.doordashtwo.ui.icons.ic_star_fill
 import com.example.doordashtwo.ui.icons.ic_tune
 import com.example.doordashtwo.ui.theme.AppTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
+import org.jetbrains.annotations.Async
 import org.json.JSONArray
 import org.json.JSONObject
 import java.lang.Math.ceilDiv
 import java.net.URL
+import java.util.concurrent.Executors
 import kotlin.Int
 import kotlin.String
 
@@ -92,6 +99,11 @@ class PageSearch: MenuPage (
         return output.substring(0, len-digits) + "." + output.substring(len-digits, len)
     }
 
+
+
+    private val myExecutor = Executors.newSingleThreadExecutor()
+    private val myHandler = Handler(Looper.getMainLooper())
+
     data class MatchItem (
         val id: Int,
         val name: String,
@@ -123,51 +135,58 @@ class PageSearch: MenuPage (
 
     }
 
-    fun getResults(list: SnapshotStateList<MatchPlace>) {
-        list.clear()
-        val json: String
-        if (DbPostgres.isValid()) {
-            json = DbPostgres.fetchSearch("Pepper")
-        } else {
-            val url: URL = javaClass.getResource("/example_search.json") ?: URL("")
-            json = url.readText()
-        }
-        val placesArr = JSONArray(json)
-        (0 until placesArr.length()).forEach { x ->
-            val placeStr: JSONObject = placesArr.getJSONObject(x)
 
-            // Figure out how to resize it
-            val items: MutableList<MatchItem> = mutableListOf()
-            val itemsArr = placeStr.getJSONArray("items")
-            (0 until itemsArr.length()).forEach { y ->
-                val itemStr: JSONObject = itemsArr.getJSONObject(y)
-                items.add(
-                    MatchItem(
-                        id = itemStr.getInt("id"),
-                        name = itemStr.getString("name"),
-                        price = itemStr.getInt("price"),
-                        discount = itemStr.optInt("discount", 0).toByte(),
-                        tagId = itemStr.getInt("tag_id").toByte(),
-                        imageLink = itemStr.getString("image")
-                    )
-                )
+    fun getResults(list: SnapshotStateList<MatchPlace>) {
+        myExecutor.execute {
+            val json: String
+            if (!DbPostgres.isValid()) {
+                val url: URL = javaClass.getResource("/example_search.json") ?: URL("")
+                json = url.readText()
+            } else {
+                json = DbPostgres.fetchSearch("Pepper")
             }
 
-            list.add(
-                MatchPlace(
-                    id = placeStr.getInt("id"),
-                    name = placeStr.getString("name"),
-                    address = placeStr.getString("address"),
-                    imageLink = placeStr.getString("image"),
-                    currency = placeStr.getString("currency"),
-                    estCost = 399,
-                    estTimeMin = 30,
-                    estTimeMax = 50,
-                    estStars = 48,
-                    estRates = 8605,
-                    items = items
-                )
-            )
+
+            myHandler.post {
+                list.clear()
+                val placesArr = JSONArray(json)
+                (0 until placesArr.length()).forEach { x ->
+                    val placeStr: JSONObject = placesArr.getJSONObject(x)
+
+                    // Figure out how to resize it
+                    val items: MutableList<MatchItem> = mutableListOf()
+                    val itemsArr = placeStr.getJSONArray("items")
+                    (0 until itemsArr.length()).forEach { y ->
+                        val itemStr: JSONObject = itemsArr.getJSONObject(y)
+                        items.add(
+                            MatchItem(
+                                id = itemStr.getInt("id"),
+                                name = itemStr.getString("name"),
+                                price = itemStr.getInt("price"),
+                                discount = itemStr.optInt("discount", 0).toByte(),
+                                tagId = itemStr.getInt("tag_id").toByte(),
+                                imageLink = itemStr.getString("image")
+                            )
+                        )
+                    }
+
+                    list.add(
+                        MatchPlace(
+                            id = placeStr.getInt("id"),
+                            name = placeStr.getString("name"),
+                            address = placeStr.getString("address"),
+                            imageLink = placeStr.getString("image"),
+                            currency = placeStr.getString("currency"),
+                            estCost = 399,
+                            estTimeMin = 30,
+                            estTimeMax = 50,
+                            estStars = 48,
+                            estRates = 8605,
+                            items = items
+                        )
+                    )
+                }
+            }
         }
     }
 
@@ -205,6 +224,7 @@ class PageSearch: MenuPage (
     @Composable
     fun SearchScreen(modifier: Modifier = Modifier) {
         val places = remember { mutableStateListOf(placeholderPlace()) }
+        //val isRefreshing reme
 
         AppTheme() {
             Surface(modifier = modifier) {
