@@ -1,4 +1,4 @@
-package com.example.doordashtwo.db_postgres
+package com.example.doordashtwo.common
 
 import org.json.JSONObject
 import java.net.URL
@@ -12,11 +12,12 @@ import java.sql.ResultSet
     Running any of them on the main thread outside unit tests will CRASH
     the application!
  */
-object DbPostgres {
+object DbDriver {
     private var connection: Connection? = null
 
     fun connect() {
-        val url: URL = javaClass.getResource("/dbconfig2.json") ?: URL("")
+
+        val url: URL = javaClass.getResource("/dbconfig.json") ?: URL("")
         val dbConfig: JSONObject = JSONObject(url.readText())
 
         val host: String = dbConfig.optString("DB_HOST", "")

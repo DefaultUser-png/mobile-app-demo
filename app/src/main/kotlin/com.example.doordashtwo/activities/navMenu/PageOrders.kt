@@ -1,19 +1,11 @@
-package com.example.doordashtwo.navmenu
+package com.example.doordashtwo.activities.navMenu
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -28,19 +20,13 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.Bullet
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import com.example.doordashtwo.db_postgres.DbPostgres
-import com.example.doordashtwo.navmenu.PageSearch.MatchItem
-import com.example.doordashtwo.navmenu.PageSearch.MatchPlace
+import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
 import com.example.doordashtwo.ui.theme.AppTheme
@@ -83,8 +69,8 @@ class PageOrders: MenuPage(
     fun getOrders(list: SnapshotStateList<LogOrder>) {
         list.clear()
         val json: String
-        if (DbPostgres.isValid()) {
-            json = DbPostgres.fetchOrders(2)
+        if (DbDriver.isValid()) {
+            json = DbDriver.fetchOrders(2)
         } else {
             val url: URL = javaClass.getResource("/example_orders.json") ?: URL("")
             json = url.readText()

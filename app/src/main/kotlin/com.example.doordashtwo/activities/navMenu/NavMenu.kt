@@ -1,4 +1,4 @@
-package com.example.doordashtwo.navmenu
+package com.example.doordashtwo.activities.navMenu
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -18,13 +18,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.doordashtwo.ui.icons.ic_account_circle
-import com.example.doordashtwo.ui.icons.ic_account_circle_fill
-import com.example.doordashtwo.ui.icons.ic_home
-import com.example.doordashtwo.ui.icons.ic_home_fill
-import com.example.doordashtwo.ui.icons.ic_search
-import com.example.doordashtwo.ui.icons.ic_shopping_bag
-import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
 import com.example.doordashtwo.ui.theme.AppTheme
 
 

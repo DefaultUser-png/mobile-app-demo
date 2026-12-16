@@ -1,11 +1,11 @@
-package com.example.doordashtwo.db_postgres
+package com.example.doordashtwo.common
 
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
 
-private fun checkForInternet(context: Context): Boolean {
+fun isNetworkAvailable(context: Context): Boolean {
     val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

@@ -1,4 +1,4 @@
-package com.example.doordashtwo
+package com.example.doordashtwo.activities.login
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -16,6 +16,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.doordashtwo.ui.icons.ic_alternate_email
 import com.example.doordashtwo.ui.icons.ic_password
 import com.example.doordashtwo.ui.theme.AppTheme
+
+
+/*
+    23:47 // 16.12.2026
+
+    Don't think I'm finishing it but I don't feel like deleting it either
+*/
 
 class ActLogin : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
