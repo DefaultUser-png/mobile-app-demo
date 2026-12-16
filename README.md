@@ -15,25 +15,25 @@ A CRUD Android application prototype for food delivery. Features item searching,
 
 ## Project structure
 ```
-├── app/									-- Subproject directory
-│   ├── build.gradle.kts				-- Subproject-level build file
-│   └── src/								-- Subproject source files
+├── app/															-- Subproject directory
+│   ├── build.gradle.kts							-- Subproject-level build file
+│   └── src/													-- Subproject source files
 │       ├── main/
 │       │   ├── AndroidManifest.xml		-- Android application metadata
 │       │   ├── keepRules/
-│       │   ├── kotlin/					-- Kotlin source code
-│       │   ├── res/					-- Android resource files (.xml, .webp, ...)
-│       │   └── resources/ 				-- JSON config files (physically cannot put them in /res for some reason)
-│       └── test/ 						-- Unit tests
-├── build.gradle.kts					-- Root build file with dependecnies
-├── gradle/								-- Gradle executable and configs
-├── gradle.properties					-- Gradle execution configuration
-├── gradlew								-- Gradle wrapper (Windows)
-├── gradlew.bat							-- Gradle wrapper (linux, Mac)
-├── postgresql/							-- Sql scripts for database reproduction
+│       │   ├── kotlin/								-- Kotlin source code
+│       │   ├── res/									-- Android resource files (.xml, .webp, ...)
+│       │   └── resources/ 						-- JSON config files (physically cannot put them in /res for some reason)
+│       └── test/ 										-- Unit tests
+├── build.gradle.kts									-- Root build file with dependecnies
+├── gradle/														-- Gradle executable and configs
+├── gradle.properties									-- Gradle execution configuration
+├── gradlew														-- Gradle wrapper (Windows)
+├── gradlew.bat												-- Gradle wrapper (linux, Mac)
+├── postgresql/												-- Sql scripts for database reproduction
 ├── Preview.png
 ├── README.md
-└── settings.gradle.kts					-- Global build settings
+└── settings.gradle.kts								-- Global build settings
 ```
 Android Studio build structure documentation can be found [here](https://developer.android.com/build/android-build-structure)
 
