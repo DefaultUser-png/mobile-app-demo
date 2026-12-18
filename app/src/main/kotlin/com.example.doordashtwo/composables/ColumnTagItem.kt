@@ -1,0 +1,31 @@
+package com.example.doordashtwo.composables
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.doordashtwo.data.FoodLabel
+import com.example.doordashtwo.data.SearchItem
+
+@Preview(showBackground = true)
+@Composable
+fun ColumnTagItem(item: SearchItem = SearchItem()) {
+    Column(
+        modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (item.tagId > 0)
+            TagItem(
+                FoodLabel.entries[item.tagId.toInt()].text,
+                FoodLabel.entries[item.tagId.toInt()].color,
+                Color.DarkGray
+            )
+        if (item.discount != 0.toByte()) {
+            TagItem("-" + item.discount.toString() + "%", Color.Red)
+        }
+    }
+}

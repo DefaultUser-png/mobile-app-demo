@@ -17,14 +17,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.data.FoodLabel
 import com.example.doordashtwo.data.SearchItem
 import java.lang.Math.ceilDiv
 
+@Preview(showBackground = true)
 @Composable
-fun SearchItem(item: SearchItem, currency: String) {
+fun SearchItem(item: SearchItem = SearchItem(), currency: String = "Eur") {
     Column(
         modifier = Modifier
             .padding(bottom=24.dp, end=12.dp)
@@ -43,17 +46,7 @@ fun SearchItem(item: SearchItem, currency: String) {
                 Column(
                     modifier = Modifier.padding(start=4.dp, top=4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    if(item.tagId > 0)
-                        ItemTag(
-                            FoodLabel.entries[item.tagId.toInt()].text,
-                            FoodLabel.entries[item.tagId.toInt()].color,
-                            Color.DarkGray
-                        )
-                    if(item.discount != 0.toByte()) {
-                        ItemTag("-" + item.discount.toString() + "%", Color.Red)
-                    }
-                }
+                ) { ColumnTagItem(item) }
             }
         }
         Text(
@@ -80,7 +73,6 @@ fun SearchItem(item: SearchItem, currency: String) {
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-
             }
         } else {
             Text(

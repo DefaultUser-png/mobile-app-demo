@@ -13,6 +13,7 @@ import java.sql.ResultSet
     the application!
  */
 object DbDriver {
+    val enabled: Boolean = true
     private var connection: Connection? = null
 
     fun connect() {

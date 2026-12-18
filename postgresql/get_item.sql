@@ -8,6 +8,7 @@ BEGIN
 			'disclaimer', disclaimer,
 			'price', price,
 			'discount', discount,
+			'tag_id', tag_id,
 			'image', (
 				SELECT img_path FROM images
 				WHERE images.id_image = items.image_id
@@ -18,11 +19,16 @@ BEGIN
 					'discount', discount,
 					'required', required,
 					'multiple', multiple,
-					'item_ids', (
-						SELECT json_agg(item_id)
-						FROM bonus_entries
-						WHERE bonus_entries.for_menu_id = bonus_menus.id_menu
-					)
+					'items', (
+						SELECT json_agg(json_build_object(
+							'id', item_id,
+							'name', i_name,
+							'price', round(price * 100)
+						))
+						FROM bonus_entries be, items i
+						WHERE be.for_menu_id = bonus_menus.id_menu
+						AND be.item_id = i.id_item
+					),
 				))
 				FROM bonus_menus, bonuses
 				WHERE bonuses.menu_id = bonus_menus.id_menu

@@ -10,10 +10,8 @@ CREATE EXTENSION pg_trgm;
 
 
 
--- How do we save images?
 -- Resutarants shouln't be the ones to submit ratings
 -- What happens to the order history if the item is removed?
-
 
 CREATE TABLE images (
 	id_image int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

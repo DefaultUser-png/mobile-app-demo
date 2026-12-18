@@ -13,10 +13,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ItemTag(text: String, colorBg: Color, colorText: Color = Color.White) {
+fun TagItem(text: String, colorBg: Color, colorText: Color = Color.White, modifier: Modifier = Modifier) {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.background(colorBg, RoundedCornerShape(4.dp))
+        modifier = modifier.background(colorBg, RoundedCornerShape(4.dp))
     ) {
         Text(
             text = text,

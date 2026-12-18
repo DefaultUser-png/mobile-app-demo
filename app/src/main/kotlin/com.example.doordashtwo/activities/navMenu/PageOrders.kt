@@ -153,7 +153,7 @@ class PageOrders: MenuPage(
                         isRefreshing = false,
                         onRefresh = { getOrders(orders) }
                     ) {
-                        LazyColumn(modifier = Modifier.fillMaxSize(),) {
+                        LazyColumn(modifier = Modifier.fillMaxSize()) {
                            items(orders.size) { index -> CompOrder(orders[index]) }
                         }
                     }

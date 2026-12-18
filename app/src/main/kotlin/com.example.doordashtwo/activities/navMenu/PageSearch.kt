@@ -121,37 +121,10 @@ class PageSearch: MenuPage(
     }
 
 
-
-    fun placeholderPlace(): SearchPlace {
-        val item = SearchItem(
-            id = 1,
-            name = "Food",
-            price = 2075,
-            discount = 30,
-            tagId = FoodLabel.NEW.ordinal.toByte(),
-            imageLink = "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images"
-        )
-        return SearchPlace(
-            id = 1,
-            name = "Restaurant",
-            address = "Address",
-            imageLink ="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images",
-            currency = "Eur",
-            estCost = 399,
-            estTimeMin = 30,
-            estTimeMax = 50,
-            estStars = 48,
-            estRates = 8605,
-            items = listOf(item, item, item, item, item, item, item)
-        )
-    }
-
-
-
     @Preview(showBackground = true)
     @Composable
     fun SearchScreen(modifier: Modifier = Modifier) {
-        val places = remember { mutableStateListOf(placeholderPlace()) }
+        val places = remember { mutableStateListOf<SearchPlace>() }
         AppTheme() {
             Surface(modifier = modifier) {
                 Column(
@@ -205,7 +178,7 @@ class PageSearch: MenuPage(
 
     @Preview(showBackground = true)
     @Composable
-    fun CompPlace(place: SearchPlace = placeholderPlace()) {
+    fun CompPlace(place: SearchPlace = SearchPlace()) {
         Column() {
             Row(
                 modifier = Modifier.padding(bottom=8.dp),
