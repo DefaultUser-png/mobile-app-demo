@@ -1,4 +1,4 @@
-package com.example.doordashtwo.activities.login
+package com.example.doordashtwo.ui.screens.login
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

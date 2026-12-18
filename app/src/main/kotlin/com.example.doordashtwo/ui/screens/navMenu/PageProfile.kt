@@ -1,4 +1,4 @@
-package com.example.doordashtwo.activities.navMenu
+package com.example.doordashtwo.ui.screens.navMenu
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

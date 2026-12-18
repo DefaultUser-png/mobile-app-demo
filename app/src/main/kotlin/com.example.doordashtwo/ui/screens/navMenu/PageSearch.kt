@@ -1,4 +1,4 @@
-package com.example.doordashtwo.activities.navMenu
+package com.example.doordashtwo.ui.screens.navMenu
 
 import android.os.Handler
 import android.os.Looper
@@ -34,12 +34,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.example.doordashtwo.data.FoodLabel
 import com.example.doordashtwo.data.SearchItem
 import com.example.doordashtwo.data.SearchPlace
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.common.formatDec
-import com.example.doordashtwo.composables.SearchItem
+import com.example.doordashtwo.ui.components.SearchItem
 import com.example.doordashtwo.ui.icons.ic_moped_package
 import com.example.doordashtwo.ui.icons.ic_schedule
 import com.example.doordashtwo.ui.icons.ic_search
@@ -51,7 +50,9 @@ import org.json.JSONObject
 import java.net.URL
 import java.util.concurrent.Executors
 
-class PageSearch: MenuPage(
+class PageSearch (
+    val places: SnapshotStateList<SearchPlace> = mutableStateListOf()
+): MenuPage(
     "Search",
     ic_search,
     ic_search,
@@ -121,53 +122,50 @@ class PageSearch: MenuPage(
     }
 
 
-    @Preview(showBackground = true)
+    //@Preview(showBackground = true)
     @Composable
     fun SearchScreen(modifier: Modifier = Modifier) {
-        val places = remember { mutableStateListOf<SearchPlace>() }
-        AppTheme() {
-            Surface(modifier = modifier) {
-                Column(
+        Surface(modifier = modifier) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 18.dp, vertical = 12.dp)
+            ) {
+                TextField(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 18.dp, vertical = 12.dp)
-                ) {
-                    TextField(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 8.dp)
-                            .height(48.dp),
-                        contentPadding = PaddingValues(top = 10.dp),
-                        state = rememberTextFieldState(),
-                        leadingIcon = {
-                            Icon(imageVector = ic_search, contentDescription = null)
-                        },
-                        placeholder = { Text("Search") },
-                        trailingIcon = {
-                            IconButton(onClick = {}) {
-                                Icon(imageVector = ic_tune, contentDescription = null);
-                            }
-                        },
-                        shape = RoundedCornerShape(8.dp),
-                        colors = TextFieldDefaults.colors(
-                            focusedIndicatorColor = Color.Transparent,
-                            unfocusedIndicatorColor = Color.Transparent
-                        )
-                    )
-                    PullToRefreshBox(
-                        isRefreshing = false,
-                        onRefresh = { getResults(places) }
-                    ) {
-                        LazyColumn(modifier = Modifier.fillMaxSize()) {
-                            items(1) {
-                                Text(
-                                    modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
-                                    text = "${places.size} result" + (if(places.size>1) "s" else ""),
-                                    style = MaterialTheme.typography.headlineSmall
-                                )
-                            }
-                            items(places.size) { index -> CompPlace(places[index]) }
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp)
+                        .height(48.dp),
+                    contentPadding = PaddingValues(top = 10.dp),
+                    state = rememberTextFieldState(),
+                    leadingIcon = {
+                        Icon(imageVector = ic_search, contentDescription = null)
+                    },
+                    placeholder = { Text("Search") },
+                    trailingIcon = {
+                        IconButton(onClick = {}) {
+                            Icon(imageVector = ic_tune, contentDescription = null);
                         }
+                    },
+                    shape = RoundedCornerShape(8.dp),
+                    colors = TextFieldDefaults.colors(
+                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent
+                    )
+                )
+                PullToRefreshBox(
+                    isRefreshing = false,
+                    onRefresh = { getResults(places) }
+                ) {
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        items(1) {
+                            Text(
+                                modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
+                                text = "${places.size} result" + (if(places.size>1) "s" else ""),
+                                style = MaterialTheme.typography.headlineSmall
+                            )
+                        }
+                        items(places.size) { index -> CompPlace(places[index]) }
                     }
                 }
             }
@@ -176,7 +174,7 @@ class PageSearch: MenuPage(
 
 
 
-    @Preview(showBackground = true)
+    //@Preview(showBackground = true)
     @Composable
     fun CompPlace(place: SearchPlace = SearchPlace()) {
         Column() {

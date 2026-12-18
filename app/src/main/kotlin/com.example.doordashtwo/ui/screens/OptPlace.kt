@@ -1,4 +1,4 @@
-package com.example.doordashtwo.activities
+package com.example.doordashtwo.ui.screens
 
 
 class OptPlace {

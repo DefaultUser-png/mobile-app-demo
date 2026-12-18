@@ -1,4 +1,4 @@
-package com.example.doordashtwo.composables
+package com.example.doordashtwo.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

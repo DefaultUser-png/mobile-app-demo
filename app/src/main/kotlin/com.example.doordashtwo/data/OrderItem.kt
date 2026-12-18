@@ -1,9 +1,9 @@
 package com.example.doordashtwo.data
 
 data class OrderItem(
-    val name: String,
-    val price: String,
-    val discount: String,
-    val amount: Int,
-    val note: String
+    val name: String = "Cheeseburger",
+    val price: String = "1.50",
+    val discount: String = "",
+    val amount: Int = 2,
+    val note: String = "No cucumbers"
 )

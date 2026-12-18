@@ -1,4 +1,4 @@
-package com.example.doordashtwo.activities.navMenu
+package com.example.doordashtwo.ui.screens.navMenu
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,6 +27,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.data.Order
+import com.example.doordashtwo.data.OrderItem
+import com.example.doordashtwo.data.SearchPlace
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
 import com.example.doordashtwo.ui.theme.AppTheme
@@ -40,33 +43,16 @@ import java.sql.Date
     One more
 */
 
-class PageOrders: MenuPage(
+class PageOrders(
+    val orders: SnapshotStateList<Order> = mutableStateListOf()
+): MenuPage(
     "Orders",
     ic_shopping_bag,
     ic_shopping_bag_fill,
     1
 ) {
 
-    data class LogOrderItem(
-        val name: String,
-        val price: String,
-        val discount: String,
-        val amount: Int,
-        val note: String
-    )
-
-    data class LogOrder(
-        val orderId: Int,
-        val deliverId: Int,
-        val deliverName: String,
-        val deliverSurname: String,
-        val statusId: Byte,
-        val dateInit: Date,
-        val dateEnd: Date?,
-        val items: List<LogOrderItem>
-    )
-
-    fun getOrders(list: SnapshotStateList<LogOrder>) {
+    fun getOrders(list: SnapshotStateList<Order>) {
         list.clear()
         val json: String
         if (DbDriver.isValid()) {
@@ -79,12 +65,12 @@ class PageOrders: MenuPage(
         (0 until ordersArr.length()).forEach { x ->
             val orderStr: JSONObject = ordersArr.getJSONObject(x)
 
-            val items: MutableList<LogOrderItem> = mutableListOf()
+            val items: MutableList<OrderItem> = mutableListOf()
             val itemsArr = orderStr.getJSONArray("items")
             (0 until itemsArr.length()).forEach { y ->
                 val itemStr: JSONObject = itemsArr.getJSONObject(y)
                 items.add(
-                    LogOrderItem(
+                    OrderItem(
                         name = itemStr.getString("name"),
                         price = itemStr.getString("price"),
                         discount = itemStr.optString("discount", ""),
@@ -95,7 +81,7 @@ class PageOrders: MenuPage(
             }
 
             list.add(
-                LogOrder(
+                Order(
                     orderId = 1,
                     deliverId = orderStr.getInt("deliverer_id"),
                     deliverName = orderStr.getString("deliverer_name"),
@@ -109,53 +95,30 @@ class PageOrders: MenuPage(
         }
     }
 
-    fun placeholderOrder(): LogOrder {
-        val item = LogOrderItem(
-            name = "Cheeseburger",
-            price = "1.50",
-            discount = "",
-            amount = 2,
-            note = "No cucumbers"
-        )
-        return LogOrder(
-            orderId = 1,
-            deliverId = 2,
-            deliverName = "Name",
-            deliverSurname = "Surname",
-            statusId = 1,
-            dateInit = Date(2026, 12, 15),
-            dateEnd = null,
-            items = listOf(item)
-        )
-    }
 
     @Composable
     override fun PageContent(modifier: Modifier) { OrdersScreen(modifier) }
 
-    @Preview(showBackground = true)
+    //@Preview(showBackground = true)
     @Composable
     fun OrdersScreen(modifier: Modifier = Modifier) {
-        val orders = remember { mutableStateListOf(placeholderOrder()) }
-
-        AppTheme() {
-            Surface(modifier = modifier) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 20.dp, vertical = 12.dp)
+        Surface(modifier = modifier) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
+            ) {
+                Text(
+                    text = "Orders",
+                    style = MaterialTheme.typography.headlineSmall
+                )
+                ButtonGroup()
+                PullToRefreshBox(
+                    isRefreshing = false,
+                    onRefresh = { getOrders(orders) }
                 ) {
-                    Text(
-                        text = "Orders",
-                        style = MaterialTheme.typography.headlineSmall
-                    )
-                    ButtonGroup()
-                    PullToRefreshBox(
-                        isRefreshing = false,
-                        onRefresh = { getOrders(orders) }
-                    ) {
-                        LazyColumn(modifier = Modifier.fillMaxSize()) {
-                           items(orders.size) { index -> CompOrder(orders[index]) }
-                        }
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        items(orders.size) { index -> CompOrder(orders[index]) }
                     }
                 }
             }
@@ -191,9 +154,9 @@ class PageOrders: MenuPage(
         }
     }
 
-    @Preview(showBackground = true)
+    //@Preview(showBackground = true)
     @Composable
-    fun CompOrder(order: LogOrder = placeholderOrder()) {
+    fun CompOrder(order: Order = Order()) {
         Column() {
             Text(
                 text = "#${order.orderId}",
@@ -228,7 +191,7 @@ class PageOrders: MenuPage(
     }
 
     @Composable
-    fun CompItem(item: LogOrderItem, currency: String) {
+    fun CompItem(item: OrderItem, currency: String) {
         Column() {
             Row() {
                 val itemName: String = if(item.amount > 1) "${item.name} x${item.amount}" else item.name
