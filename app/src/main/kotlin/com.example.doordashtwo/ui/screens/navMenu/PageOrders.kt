@@ -51,6 +51,9 @@ class PageOrders(
     ic_shopping_bag_fill,
     1
 ) {
+    @Composable
+    override fun PageContent(modifier: Modifier) { OrdersScreen(modifier, orders, ::getOrders) }
+
 
     fun getOrders(list: SnapshotStateList<Order>) {
         list.clear()
@@ -94,120 +97,119 @@ class PageOrders(
             )
         }
     }
+}
 
-
-    @Composable
-    override fun PageContent(modifier: Modifier) { OrdersScreen(modifier) }
-
-    //@Preview(showBackground = true)
-    @Composable
-    fun OrdersScreen(modifier: Modifier = Modifier) {
-        Surface(modifier = modifier) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
-            ) {
-                Text(
-                    text = "Orders",
-                    style = MaterialTheme.typography.headlineSmall
-                )
-                ButtonGroup()
-                PullToRefreshBox(
-                    isRefreshing = false,
-                    onRefresh = { getOrders(orders) }
-                ) {
-                    LazyColumn(modifier = Modifier.fillMaxSize()) {
-                        items(orders.size) { index -> CompOrder(orders[index]) }
-                    }
-                }
-            }
-        }
-    }
-
-
-
-    @Composable
-    fun ButtonGroup() {
-        val options = listOf("All", "Active", "Closed")
-        var selectedIndex by remember { mutableIntStateOf(0) }
-
-        Row(
-            modifier = Modifier.padding(bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+@Preview(showBackground = true)
+@Composable
+private fun OrdersScreen(
+    modifier: Modifier = Modifier,
+    orders: SnapshotStateList<Order> = mutableStateListOf(Order(), Order()),
+    onRefresh: (list: SnapshotStateList<Order>) -> Unit = {}
+) {
+    Surface(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 20.dp, vertical = 12.dp)
         ) {
-            options.forEachIndexed { index, label ->
-                ToggleButton(
-                    checked = selectedIndex == index,
-                    onCheckedChange = { selectedIndex = index },
-                    shapes =
-                        when (index) {
-                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                            options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                        },
-                    modifier = Modifier.semantics { role = Role.RadioButton },
-                ) {
-                    Text(label)
-                }
-            }
-        }
-    }
-
-    //@Preview(showBackground = true)
-    @Composable
-    fun CompOrder(order: Order = Order()) {
-        Column() {
             Text(
-                text = "#${order.orderId}",
+                text = "Orders",
                 style = MaterialTheme.typography.headlineSmall
             )
-            Row() {
-                Column(modifier = Modifier.padding(end=40.dp)) {
-                    Text(
-                        text = "Hesburger",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Text(
-                        text = "Started: ${order.dateInit}",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Text(
-                        text = "Status: Pending",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-                Column() {
-                    order.items.indices.forEach { i -> CompItem(order.items[i], "Eur") }
+            ButtonGroup()
+            PullToRefreshBox(
+                isRefreshing = false,
+                onRefresh = { onRefresh(orders) }
+            ) {
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    items(orders.size) { index -> CompOrder(orders[index]) }
                 }
             }
-            HorizontalDivider(
-                modifier = Modifier.padding(top = 6.dp, bottom = 16.dp),
-                thickness = 2.dp
-            )
         }
-
-
     }
+}
 
-    @Composable
-    fun CompItem(item: OrderItem, currency: String) {
-        Column() {
-            Row() {
-                val itemName: String = if(item.amount > 1) "${item.name} x${item.amount}" else item.name
+
+@Composable
+private fun ButtonGroup() {
+    val options = listOf("All", "Active", "Closed")
+    var selectedIndex by remember { mutableIntStateOf(0) }
+
+    Row(
+        modifier = Modifier.padding(bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        options.forEachIndexed { index, label ->
+            ToggleButton(
+                checked = selectedIndex == index,
+                onCheckedChange = { selectedIndex = index },
+                shapes =
+                    when (index) {
+                        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                        options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                    },
+                modifier = Modifier.semantics { role = Role.RadioButton },
+            ) {
+                Text(label)
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CompOrder(order: Order = Order()) {
+    Column() {
+        Text(
+            text = "#${order.orderId}",
+            style = MaterialTheme.typography.headlineSmall
+        )
+        Row() {
+            Column(modifier = Modifier.padding(end=40.dp)) {
                 Text(
-                    modifier = Modifier.padding(end=8.dp),
-                    text = "\u2022  $itemName - ${item.price} $currency",
+                    text = "Hesburger",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Text(
+                    text = "Started: ${order.dateInit}",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Text(
+                    text = "Status: Pending",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
-            if(item.note.isNotEmpty()) {
-                Text(
-                    text = item.note,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            Column() {
+                order.items.indices.forEach { i -> CompItem(order.items[i], "Eur") }
             }
+        }
+        HorizontalDivider(
+            modifier = Modifier.padding(top = 6.dp, bottom = 16.dp),
+            thickness = 2.dp
+        )
+    }
+
+
+}
+
+@Composable
+private fun CompItem(item: OrderItem, currency: String) {
+    Column() {
+        Row() {
+            val itemName: String = if(item.amount > 1) "${item.name} x${item.amount}" else item.name
+            Text(
+                modifier = Modifier.padding(end=8.dp),
+                text = "\u2022  $itemName - ${item.price} $currency",
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+        if(item.note.isNotEmpty()) {
+            Text(
+                text = item.note,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

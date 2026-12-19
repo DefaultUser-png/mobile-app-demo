@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
@@ -35,8 +36,12 @@ open class MenuPage (
     }
 }
 
+@Preview(showBackground = true)
 @Composable
-fun NavMenu(searchPlaces: SnapshotStateList<SearchPlace>, orders: SnapshotStateList<Order>) {
+fun NavMenu(
+    searchPlaces: SnapshotStateList<SearchPlace> = mutableStateListOf(),
+    orders: SnapshotStateList<Order> = mutableStateListOf()
+) {
     val navItemList: List<MenuPage> = listOf(PageHome(), PageSearch(searchPlaces), PageOrders(orders), PageProfile())
     var selectedIndex by remember { mutableIntStateOf(1) }
     Scaffold(
