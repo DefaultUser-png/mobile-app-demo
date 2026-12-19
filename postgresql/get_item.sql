@@ -6,7 +6,12 @@ BEGIN
 			'name', i_name,
 			'desc', i_desc,
 			'disclaimer', disclaimer,
-			'price', price,
+			'currency', (
+				SELECT sym FROM currencies c, places p
+				WHERE p.id_place = items.place_id
+				AND p.currency_id = c.id_currency
+			),
+			'price', round(price * 100),
 			'discount', discount,
 			'tag_id', tag_id,
 			'image', (
@@ -28,7 +33,7 @@ BEGIN
 						FROM bonus_entries be, items i
 						WHERE be.for_menu_id = bonus_menus.id_menu
 						AND be.item_id = i.id_item
-					),
+					)
 				))
 				FROM bonus_menus, bonuses
 				WHERE bonuses.menu_id = bonus_menus.id_menu

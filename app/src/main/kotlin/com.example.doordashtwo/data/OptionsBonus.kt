@@ -1,12 +1,18 @@
 package com.example.doordashtwo.data
 
-data class OptionsBonus(
+class OptionsBonus(
+    desc: String = "Choose a drink",
+    discount: Byte = 0,
+    required: Boolean = true,
+    multiple: Boolean = false,
+    itmsName: List<String> = listOf("Drink", "Drink", "Drink", "Drink"),
+    itmsPrice: List<Int> = listOf(220, 220, 220, 220),
     val itmsId: List<Int> = listOf(1, 1, 1, 1)
 ): Options (
-    desc = "Choose a drink",
-    discount = 0,
-    required = true,
-    multiple = false,
-    itmsName = listOf("Drink", "Drink", "Drink", "Drink"),
-    itmsPrice = listOf(220, 220, 220, 220)
+    desc,
+    discount,
+    required,
+    multiple,
+    itmsName,
+    itmsPrice
 )

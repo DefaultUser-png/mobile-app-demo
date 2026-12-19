@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,12 +61,21 @@ fun CheckColumn(opts: Options = OptionsBonus(), currency: String = "Eur") {
                         modifier = Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.CenterStart
                     ) {
-                        var checked by remember { mutableStateOf(true) }
+                        var checked by remember { mutableStateOf(false) }
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Checkbox(
-                                checked = checked,
-                                onCheckedChange = { checked = it }
-                            )
+                            if(opts.multiple) {
+                                Checkbox(
+                                    checked = checked,
+                                    onCheckedChange = { checked = it }
+                                )
+                            } else {
+                                RadioButton(
+                                    selected = false,
+                                    onClick = { }
+                                )
+                            }
+
+
                             Text(
                                 text = opts.itmsName[i],
                                 style = MaterialTheme.typography.bodyLarge

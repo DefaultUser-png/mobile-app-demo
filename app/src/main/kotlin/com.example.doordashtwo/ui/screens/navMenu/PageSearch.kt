@@ -29,17 +29,23 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -48,7 +54,10 @@ import com.example.doordashtwo.data.SearchItem
 import com.example.doordashtwo.data.SearchPlace
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.common.formatDec
+import com.example.doordashtwo.data.Item
+import com.example.doordashtwo.ui.components.ItemSheet
 import com.example.doordashtwo.ui.components.SearchItem
+import com.example.doordashtwo.ui.components.showSheet
 import com.example.doordashtwo.ui.icons.ic_moped_package
 import com.example.doordashtwo.ui.icons.ic_schedule
 import com.example.doordashtwo.ui.icons.ic_search
@@ -62,6 +71,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URL
 import java.util.concurrent.Executors
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.jvm.javaClass
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -75,7 +85,12 @@ class PageSearch (
 ) {
     @Composable
     override fun PageContent(modifier: Modifier) {
-        SearchScreen(modifier, places, ::getResults, ::debounceResults)
+        SearchScreen(
+            modifier,
+            places,
+            ::getResults,
+            ::debounceResults
+        )
     }
 
 
@@ -83,6 +98,7 @@ class PageSearch (
     private val handler = Handler(Looper.getMainLooper())
 
     private var searchJob: Job? = null
+
 
     fun debounceResults(list: SnapshotStateList<SearchPlace>, keyword: String, scope: CoroutineScope) {
         searchJob?.cancel()
@@ -171,6 +187,8 @@ private fun SearchScreen(
                 .padding(horizontal = 18.dp, vertical = 12.dp)
         ) {
             val textState = rememberTextFieldState()
+            val keyboardController = LocalSoftwareKeyboardController.current
+            val focusManager = LocalFocusManager.current
             val scope = rememberCoroutineScope()
             TextField(
                 modifier = Modifier
@@ -193,8 +211,10 @@ private fun SearchScreen(
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent
                 ),
-                onKeyboardAction = { performDefaultAction ->
+                onKeyboardAction = {
                     onRefresh?.invoke(places, textState.text as String)
+                    keyboardController?.hide()
+                    focusManager.clearFocus()
                 },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 lineLimits = TextFieldLineLimits.SingleLine,
@@ -281,8 +301,13 @@ private fun CompPlace(place: SearchPlace = SearchPlace()) {
         }
         LazyRow() {
             items(place.items.size) { index ->
-                SearchItem(place.items[index], place.currency)
+                SearchItem(
+                    place.items[index],
+                    place.currency,
+                    {showSheet(place.items[index].id)}
+                )
             }
+
         }
     }
 }

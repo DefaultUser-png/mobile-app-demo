@@ -5,15 +5,21 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.data.Item
 import com.example.doordashtwo.data.Order
 import com.example.doordashtwo.data.SearchPlace
+import com.example.doordashtwo.ui.components.ItemSheet
+import com.example.doordashtwo.ui.components.getItemInfo
+import com.example.doordashtwo.ui.components.showSheet
 import com.example.doordashtwo.ui.screens.navMenu.NavMenu
 import com.example.doordashtwo.ui.theme.AppTheme
 import kotlinx.serialization.Serializable
@@ -39,6 +45,8 @@ class MainActivity : ComponentActivity() {
 
                 val searchPlaces = remember { mutableStateListOf<SearchPlace>() }
                 val orders = remember { mutableStateListOf<Order>() }
+
+
                 NavHost(
                     navController = navController,
                     startDestination = ScreenNavbar
@@ -54,10 +62,17 @@ class MainActivity : ComponentActivity() {
                         val args = it.toRoute<ScreenPlaceExtra>()
                     }
                 }
+
+                ItemSheet()
             }
         }
     }
 }
+
+
+
+
+
 
 
 /*
