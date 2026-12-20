@@ -5,7 +5,17 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.DefaultNavTransitions
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -13,8 +23,10 @@ import androidx.navigation.toRoute
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.ui.screens.ItemSheet
 import com.example.doordashtwo.ui.screens.NavMenu
+import com.example.doordashtwo.ui.screens.ScreenPlace
 import com.example.doordashtwo.ui.theme.AppTheme
 import com.example.doordashtwo.viewmodels.NavMenuViewModel
+import com.example.doordashtwo.viewmodels.PlaceViewModel
 import com.example.doordashtwo.viewmodels.SheetItemViewModel
 import com.example.doordashtwo.viewmodels.navPages.HomeViewModel
 import com.example.doordashtwo.viewmodels.navPages.NavPageViewModel
@@ -46,7 +58,10 @@ class MainActivity : ComponentActivity() {
                 val navItemList: List<NavPageViewModel> = listOf(
                     viewModel<HomeViewModel>(),
                     viewModel<SearchViewModel> {
-                        SearchViewModel(onItemClick = vmSheetItem::showSheet)
+                        SearchViewModel(
+                            onItemClick = vmSheetItem::showSheet,
+                            onPlaceClick = { id: Int -> navController.navigate(NavToPlace(id)) }
+                        )
                     },
                     viewModel<OrdersViewModel>(),
                     viewModel<ProfileViewModel>()
@@ -58,17 +73,30 @@ class MainActivity : ComponentActivity() {
 
                 NavHost(
                     navController = navController,
-                    startDestination = ScreenNavbar
+                    startDestination = NavToNavbar,
+                    enterTransition = {
+                        slideInHorizontally { it }
+                    },
+                    exitTransition = {
+                        slideOutHorizontally { -it }
+                    }
                 ) {
-                    composable<ScreenNavbar> {
+                    composable<NavToNavbar> {
                         NavMenu(vmNavMenu)
                     }
-                    composable<ScreenPlace> {
-                        val args = it.toRoute<ScreenPlace>()
-
+                    composable<NavToPlace> {
+                        val args = it.toRoute<NavToPlace>()
+                        val vmPlace: PlaceViewModel = viewModel {
+                            PlaceViewModel(
+                                placeId = args.placeId,
+                                onItemClick = vmSheetItem::showSheet,
+                                onBackClick = { navController.popBackStack() }
+                            )
+                        }
+                        ScreenPlace(vmPlace)
                     }
-                    composable<ScreenPlaceExtra> {
-                        val args = it.toRoute<ScreenPlaceExtra>()
+                    composable<NavToPlaceExtra> {
+                        val args = it.toRoute<NavToPlaceExtra>()
                     }
                 }
 
@@ -93,17 +121,17 @@ class MainActivity : ComponentActivity() {
  */
 
 @Serializable
-object ScreenLogin
+object NavToLogin
 
 @Serializable
-object ScreenNavbar
+object NavToNavbar
 
 @Serializable
-data class ScreenPlace(
+data class NavToPlace(
     val placeId: Int
 )
 
 @Serializable
-data class ScreenPlaceExtra(
+data class NavToPlaceExtra(
     val placeId: Int
 )

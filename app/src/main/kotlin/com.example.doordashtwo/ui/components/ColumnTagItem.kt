@@ -20,12 +20,15 @@ fun ColumnTagItem(item: SearchItem = SearchItem()) {
     ) {
         if (item.tagId > 0)
             TagItem(
-                FoodLabel.entries[item.tagId.toInt()].text,
-                FoodLabel.entries[item.tagId.toInt()].color,
-                Color.DarkGray
+                text = FoodLabel.entries[item.tagId.toInt()].text,
+                colorBg = FoodLabel.entries[item.tagId.toInt()].color,
+                colorText = Color.DarkGray
             )
         if (item.discount != 0.toByte()) {
-            TagItem("-" + item.discount.toString() + "%", Color.Red)
+            TagItem(
+                text = "-" + item.discount.toString() + "%",
+                colorBg = Color.Red
+            )
         }
     }
 }

@@ -45,13 +45,14 @@ fun CheckColumn(opts: Options = OptionsBonus(), currency: String = "Eur") {
                 ) {
                     Text(
                         text = opts.desc,
-                        style = MaterialTheme.typography.bodyLarge
+                        style = MaterialTheme.typography.titleMedium
                     )
                     if (opts.required)
                         TagItem(
-                            "Required",
-                            MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.align(Alignment.CenterEnd)
+                            modifier = Modifier.align(Alignment.CenterEnd),
+                            text = "Required",
+                            colorBg = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodyMedium
                         )
                 }
 
@@ -104,7 +105,7 @@ fun CheckColumn(opts: Options = OptionsBonus(), currency: String = "Eur") {
                             Text(
                                 modifier = Modifier.align(Alignment.CenterEnd),
                                 text = formatDec(opts.itmsPrice[i]) + currency,
-                                style = MaterialTheme.typography.labelMedium
+                                style = MaterialTheme.typography.bodyLarge
                             )
                         }
                     }

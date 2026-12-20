@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import coil.compose.AsyncImage
-import com.example.doordashtwo.ScreenPlace
+import com.example.doordashtwo.NavToPlace
 import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.data.SearchPlace
 import com.example.doordashtwo.ui.components.SearchItem
@@ -109,7 +109,13 @@ fun PageSearch(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel())
                             style = MaterialTheme.typography.headlineSmall
                         )
                     }
-                    items(vm.places.size) { index -> CompPlace(vm.places[index], vm.onItemClick) }
+                    items(vm.places.size) {
+                        index -> CompPlace(
+                            vm.places[index],
+                            vm.onItemClick,
+                            vm.onPlaceClick
+                        )
+                    }
                 }
             }
         }
@@ -118,12 +124,16 @@ fun PageSearch(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel())
 
 @Preview(showBackground = true)
 @Composable
-private fun CompPlace(place: SearchPlace = SearchPlace(), onItemClick: (Int) -> Unit = {}) {
+private fun CompPlace(
+    place: SearchPlace = SearchPlace(),
+    onItemClick: (Int) -> Unit = {},
+    onPlaceClick: (Int) -> Unit = {}
+) {
     val navController = rememberNavController()
     Column(
         modifier = Modifier.clickable(
             enabled = true,
-            onClick = { navController.navigate(ScreenPlace(place.id)) }
+            onClick = { onPlaceClick(place.id) }
         )
     ) {
         Row(

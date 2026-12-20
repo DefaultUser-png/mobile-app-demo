@@ -45,12 +45,12 @@ class OrdersViewModel(
             json = url.readText()
         }
         val ordersArr = JSONArray(json)
-        (0 until ordersArr.length()).forEach { x ->
+        for (x in 0..<ordersArr.length()) {
             val orderStr: JSONObject = ordersArr.getJSONObject(x)
 
             val items: MutableList<OrderItem> = mutableListOf()
             val itemsArr = orderStr.getJSONArray("items")
-            (0 until itemsArr.length()).forEach { y ->
+            for (y in 0..<itemsArr.length()) {
                 val itemStr: JSONObject = itemsArr.getJSONObject(y)
                 items.add(
                     OrderItem(

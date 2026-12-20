@@ -13,6 +13,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
@@ -24,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -40,7 +44,9 @@ import com.example.doordashtwo.data.Options
 import com.example.doordashtwo.data.OptionsBonus
 import com.example.doordashtwo.ui.components.CheckColumn
 import com.example.doordashtwo.ui.components.TagItem
+import com.example.doordashtwo.ui.icons.ic_close
 import com.example.doordashtwo.viewmodels.SheetItemViewModel
+import com.example.test.ic_arrow_back
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -64,8 +70,16 @@ fun ItemSheet(vm: SheetItemViewModel = viewModel()) {
             if(vm.itemState.value != null) {
                 Box() {
                     ItemSheetSurface(vm.itemState.value!!)
-                    Button(onClick = { vm.hideSheet(scope) }) {
-                        Text("Hide bottom sheet")
+                    IconButton(
+                        modifier = Modifier.align(
+                            alignment = Alignment.TopEnd
+                        ),
+                        onClick = { vm.hideSheet(scope) }
+                    ) {
+                        Icon(
+                            imageVector = ic_close,
+                            contentDescription = null
+                        )
                     }
 
                 }
@@ -85,7 +99,7 @@ private fun ItemSheetSurface(item: Item = Item()) {
             if (item.imageLink.isNotEmpty()) {
                 AsyncImage(
                     modifier = Modifier
-                        .height(166.dp),
+                        .height(256.dp),
                     //.clip(RoundedCornerShape(8.dp)),
                     model = item.imageLink,
                     contentDescription = null,
@@ -104,13 +118,15 @@ private fun ItemSheetSurface(item: Item = Item()) {
                 ) {
                     if (item.tagId > 0)
                         TagItem(
-                            FoodLabel.entries[item.tagId.toInt()].text,
-                            FoodLabel.entries[item.tagId.toInt()].color,
-                            Color.DarkGray
+                            text = FoodLabel.entries[item.tagId.toInt()].text,
+                            colorBg = FoodLabel.entries[item.tagId.toInt()].color,
+                            colorText = Color.DarkGray,
+                            style = MaterialTheme.typography.bodyMedium
                         )
                     Text(
+                        modifier = Modifier.padding(top=4.dp),
                         text = item.name,
-                        style = MaterialTheme.typography.bodyLarge
+                        style = MaterialTheme.typography.headlineSmall
                     )
 
                     if (item.discount > 0) {
@@ -118,12 +134,12 @@ private fun ItemSheetSurface(item: Item = Item()) {
                         Text(
                             modifier = Modifier.padding(end = 4.dp),
                             text = formatDec(ceilDiv(item.price * multiBy, 100)) + " " + item.currency,
-                            style = MaterialTheme.typography.labelMedium,
+                            style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.error
                         )
                         Text(
                             text = formatDec(item.price) + item.currency,
-                            style = MaterialTheme.typography.labelMedium.copy(
+                            style = MaterialTheme.typography.labelLarge.copy(
                                 textDecoration = TextDecoration.LineThrough
                             ),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -132,10 +148,13 @@ private fun ItemSheetSurface(item: Item = Item()) {
                         Text(
                             modifier = Modifier.padding(end = 4.dp),
                             text = formatDec(item.price) + " " + item.currency,
-                            style = MaterialTheme.typography.labelMedium
+                            style = MaterialTheme.typography.titleMedium
                         )
                     }
-
+                    HorizontalDivider(
+                        modifier = Modifier.padding(top = 6.dp, bottom = 16.dp),
+                        thickness = 2.dp
+                    )
                     if(item.desc.isNotEmpty() && item.desc != "null")
                         Text(
                             text = item.desc,
@@ -144,6 +163,7 @@ private fun ItemSheetSurface(item: Item = Item()) {
                     if(item.disclaimer.isNotEmpty() && item.disclaimer != "null")
                         Text(
                             text = item.disclaimer,
+                            color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodyLarge
                         )
 

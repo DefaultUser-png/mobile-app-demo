@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.example.doordashtwo.NavToPlace
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.data.SearchItem
 import com.example.doordashtwo.data.SearchPlace
@@ -28,7 +29,8 @@ class SearchViewModel(
     icon: ImageVector = ic_search,
     iconSelected: ImageVector = ic_search,
     notifs: Byte = 0,
-    val onItemClick: (Int) -> Unit = {}
+    val onItemClick: (Int) -> Unit = {},
+    val onPlaceClick: (Int) -> Unit = {}
 ): NavPageViewModel(
     label,
     icon,
@@ -71,13 +73,13 @@ class SearchViewModel(
             handler.post {
                 places.clear()
                 val placesArr = JSONArray(json)
-                (0 until placesArr.length()).forEach { x ->
+                for (x in 0..<placesArr.length()) {
                     val placeStr: JSONObject = placesArr.getJSONObject(x)
 
                     // Figure out how to resize it
                     val items: MutableList<SearchItem> = mutableListOf()
                     val itemsArr = placeStr.getJSONArray("items")
-                    (0 until itemsArr.length()).forEach { y ->
+                    for (y in 0..<itemsArr.length()) {
                         val itemStr: JSONObject = itemsArr.getJSONObject(y)
                         items.add(
                             SearchItem(

@@ -20,7 +20,7 @@ BEGIN
 				p.id_place,
 				p.i_name,
 				p.address,
-				p.image_id,
+				p.image_logo_id,
 				p.currency_id,
 				GREATEST(
 					SIMILARITY(p.i_name, _keyword),
@@ -36,7 +36,7 @@ BEGIN
 				p.id_place,
 				p.i_name,
 				p.address,
-				p.image_id,
+				p.image_logo_id,
 				p.currency_id
 			ORDER BY sim_score DESC
 		)
@@ -48,7 +48,7 @@ BEGIN
 			'address', address,
 			'image', (
 				SELECT img_path FROM images
-				WHERE images.id_image = _places_srtd.image_id
+				WHERE images.id_image = _places_srtd.image_logo_id
 			),
 			'currency', (
 				SELECT sym FROM currencies

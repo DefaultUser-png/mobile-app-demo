@@ -4,27 +4,41 @@ package com.example.doordashtwo.viewmodels
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.data.Category
 import com.example.doordashtwo.data.Place
 import com.example.doordashtwo.data.SearchItem
+import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URL
 import java.util.concurrent.Executors
 
-class PlaceViewModel(): ViewModel() {
-    var onItemClick: (Int) -> Unit = {}
-
-    private val placeState: MutableState<Place?> = mutableStateOf(null)
-
+class PlaceViewModel(
+    val placeId: Int = 1,
+    val onItemClick: (Int) -> Unit = {},
+    val onBackClick: () -> Unit = {},
+    val place: MutableState<Place?> = mutableStateOf(null)
+): ViewModel() {
     private val executor = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
 
-    fun getInfo(placeId: Int) {
-        placeState.value = null
+    init {
+        getInfo(placeId)
+    }
 
+    fun getItemsForCategory(category: Category): List<SearchItem> {
+        if(place.value == null) return listOf()
+        val list: MutableList<SearchItem> = mutableStateListOf()
+        for(itemId: Int in category.items) {
+            place.value!!.itemsMapped[itemId]?.let { list.add(it) }
+        }
+        return list
+    }
+
+    fun getInfo(placeId: Int) {
         executor.execute {
             val json: String
             if (DbDriver.isValid()) {
@@ -40,11 +54,11 @@ class PlaceViewModel(): ViewModel() {
 
                 val itemsArr = placeStr.getJSONArray("items")
                 val itemsMapped: MutableMap<Int, SearchItem> = mutableMapOf()
-                (0 until itemsArr.length()).forEach { x ->
+                for (x in 0..<itemsArr.length()) {
                     val itemStr: JSONObject = itemsArr.getJSONObject(x)
                     val itemId: Int = itemStr.getInt("id")
                     itemsMapped[itemId] = SearchItem(
-                        id = itemStr.getInt("id"),
+                        id = itemId,
                         name = itemStr.getString("name"),
                         price = itemStr.getInt("price"),
                         discount = itemStr.optInt("discount", 0).toByte(),
@@ -55,10 +69,9 @@ class PlaceViewModel(): ViewModel() {
 
                 val catsArr = placeStr.getJSONArray("categories")
                 val cats: MutableList<Category> = mutableListOf()
-                (0 until catsArr.length()).forEach { x ->
+                for (x in 0..<catsArr.length()) {
                     val catsStr: JSONObject = catsArr.getJSONObject(x)
-
-                    val itemIdArr = catsStr.getJSONArray("item_id")
+                    val itemIdArr: JSONArray = catsStr.optJSONArray("item_id") ?: continue
                     val itemIds: MutableList<Int> = mutableListOf()
                     (0 until itemIdArr.length()).forEach { y ->
                         itemIds.add(itemIdArr.getInt(y))
@@ -74,11 +87,11 @@ class PlaceViewModel(): ViewModel() {
 
                 val servicesArr = placeStr.getJSONArray("services")
                 val services: MutableList<Int> = mutableListOf()
-                (0 until servicesArr.length()).forEach { x ->
+                for (x in 0..<servicesArr.length()) {
                     services.add(servicesArr.getInt(x))
                 }
 
-                placeState.value = Place(
+                place.value = Place(
                     id = placeId,
                     name = placeStr.getString("name"),
                     legalName = placeStr.getString("legal_name"),
