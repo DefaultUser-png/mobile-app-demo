@@ -35,24 +35,15 @@ import com.example.doordashtwo.ui.icons.ic_language
 import com.example.doordashtwo.ui.icons.ic_location_on
 import com.example.doordashtwo.ui.icons.ic_notifications
 import com.example.doordashtwo.ui.theme.AppTheme
+import com.example.doordashtwo.viewmodels.navPages.ProfileViewModel
 import com.example.test.ic_chevron_right
 import com.example.test.ic_logout
 
 
-class PageProfile: MenuPage(
-    label = "Profile",
-    icon = ic_account_circle,
-    iconSelected = ic_account_circle_fill,
-    notifs = 0
-) {
-
-    @Composable
-    override fun PageContent(modifier: Modifier) { ProfileScreen(modifier) }
-}
 
 @Preview(showBackground = true)
 @Composable
-private fun ProfileScreen(modifier: Modifier = Modifier) {
+fun PageProfile(modifier: Modifier = Modifier, vmPage: ProfileViewModel = ProfileViewModel()) {
     AppTheme() {
         Surface(modifier = modifier) {
             Column(

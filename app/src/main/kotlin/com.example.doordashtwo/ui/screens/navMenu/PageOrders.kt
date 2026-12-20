@@ -26,13 +26,13 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.data.Order
 import com.example.doordashtwo.data.OrderItem
-import com.example.doordashtwo.data.SearchPlace
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
-import com.example.doordashtwo.ui.theme.AppTheme
+import com.example.doordashtwo.viewmodels.navPages.OrdersViewModel
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URL
@@ -43,69 +43,9 @@ import java.sql.Date
     One more
 */
 
-class PageOrders(
-    val orders: SnapshotStateList<Order> = mutableStateListOf()
-): MenuPage(
-    "Orders",
-    ic_shopping_bag,
-    ic_shopping_bag_fill,
-    1
-) {
-    @Composable
-    override fun PageContent(modifier: Modifier) { OrdersScreen(modifier, orders, ::getOrders) }
-
-
-    fun getOrders(list: SnapshotStateList<Order>) {
-        list.clear()
-        val json: String
-        if (DbDriver.isValid()) {
-            json = DbDriver.fetchOrders(2)
-        } else {
-            val url: URL = javaClass.getResource("/example_orders.json") ?: URL("")
-            json = url.readText()
-        }
-        val ordersArr = JSONArray(json)
-        (0 until ordersArr.length()).forEach { x ->
-            val orderStr: JSONObject = ordersArr.getJSONObject(x)
-
-            val items: MutableList<OrderItem> = mutableListOf()
-            val itemsArr = orderStr.getJSONArray("items")
-            (0 until itemsArr.length()).forEach { y ->
-                val itemStr: JSONObject = itemsArr.getJSONObject(y)
-                items.add(
-                    OrderItem(
-                        name = itemStr.getString("name"),
-                        price = itemStr.getString("price"),
-                        discount = itemStr.optString("discount", ""),
-                        amount = itemStr.getInt("amount"),
-                        note = itemStr.getString("note")
-                    )
-                )
-            }
-
-            list.add(
-                Order(
-                    orderId = 1,
-                    deliverId = orderStr.getInt("deliverer_id"),
-                    deliverName = orderStr.getString("deliverer_name"),
-                    deliverSurname = orderStr.getString("deliverer_surname"),
-                    statusId = orderStr.getInt("status_id").toByte(),
-                    dateInit = Date(2026, 12, 15),
-                    dateEnd = null,
-                    items = items
-                )
-            )
-        }
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
-private fun OrdersScreen(
-    modifier: Modifier = Modifier,
-    orders: SnapshotStateList<Order> = mutableStateListOf(Order(), Order()),
-    onRefresh: (list: SnapshotStateList<Order>) -> Unit = {}
-) {
+fun PageOrders(modifier: Modifier = Modifier, vm: OrdersViewModel = viewModel()) {
     Surface(modifier = modifier) {
         Column(
             modifier = Modifier
@@ -119,10 +59,10 @@ private fun OrdersScreen(
             ButtonGroup()
             PullToRefreshBox(
                 isRefreshing = false,
-                onRefresh = { onRefresh(orders) }
+                onRefresh = { vm.getOrders() }
             ) {
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    items(orders.size) { index -> CompOrder(orders[index]) }
+                    items(vm.orders.size) { index -> CompOrder(vm.orders[index]) }
                 }
             }
         }

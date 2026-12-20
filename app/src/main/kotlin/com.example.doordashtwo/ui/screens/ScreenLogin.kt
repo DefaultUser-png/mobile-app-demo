@@ -1,4 +1,4 @@
-package com.example.doordashtwo.ui.screens.login
+package com.example.doordashtwo.ui.screens
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -24,7 +24,7 @@ import com.example.doordashtwo.ui.theme.AppTheme
     Don't think I'm finishing it but I don't feel like deleting it either
 */
 
-class ActLogin : ComponentActivity() {
+class ScreenLogin : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

@@ -3,17 +3,15 @@ package com.example.doordashtwo.ui.screens.navMenu
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.example.doordashtwo.ui.icons.ic_home
-import com.example.doordashtwo.ui.icons.ic_home_fill
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.doordashtwo.viewmodels.navPages.HomeViewModel
+import com.example.doordashtwo.viewmodels.navPages.SearchViewModel
 
-class PageHome: MenuPage (
-    "Home",
-    ic_home,
-    ic_home_fill,
-    0
-) {
-    @Composable
-    override fun PageContent(modifier: Modifier) {
-        Text("Test")
-    }
+
+@Preview(showBackground = true)
+@Composable
+fun PageHome(modifier: Modifier = Modifier, vm: HomeViewModel = viewModel()) {
+    Text("Test")
 }
+

@@ -5,23 +5,22 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.doordashtwo.common.DbDriver
-import com.example.doordashtwo.data.Item
-import com.example.doordashtwo.data.Order
-import com.example.doordashtwo.data.SearchPlace
-import com.example.doordashtwo.ui.components.ItemSheet
-import com.example.doordashtwo.ui.components.getItemInfo
-import com.example.doordashtwo.ui.components.showSheet
-import com.example.doordashtwo.ui.screens.navMenu.NavMenu
+import com.example.doordashtwo.ui.screens.ItemSheet
+import com.example.doordashtwo.ui.screens.NavMenu
 import com.example.doordashtwo.ui.theme.AppTheme
+import com.example.doordashtwo.viewmodels.NavMenuViewModel
+import com.example.doordashtwo.viewmodels.SheetItemViewModel
+import com.example.doordashtwo.viewmodels.navPages.HomeViewModel
+import com.example.doordashtwo.viewmodels.navPages.NavPageViewModel
+import com.example.doordashtwo.viewmodels.navPages.OrdersViewModel
+import com.example.doordashtwo.viewmodels.navPages.ProfileViewModel
+import com.example.doordashtwo.viewmodels.navPages.SearchViewModel
 import kotlinx.serialization.Serializable
 import java.util.concurrent.Executors
 
@@ -43,8 +42,18 @@ class MainActivity : ComponentActivity() {
             AppTheme() {
                 val navController = rememberNavController()
 
-                val searchPlaces = remember { mutableStateListOf<SearchPlace>() }
-                val orders = remember { mutableStateListOf<Order>() }
+                val vmSheetItem: SheetItemViewModel = viewModel()
+                val navItemList: List<NavPageViewModel> = listOf(
+                    viewModel<HomeViewModel>(),
+                    viewModel<SearchViewModel> {
+                        SearchViewModel(onItemClick = vmSheetItem::showSheet)
+                    },
+                    viewModel<OrdersViewModel>(),
+                    viewModel<ProfileViewModel>()
+                )
+                val vmNavMenu: NavMenuViewModel = viewModel() {
+                    NavMenuViewModel(navItemList)
+                }
 
 
                 NavHost(
@@ -52,7 +61,7 @@ class MainActivity : ComponentActivity() {
                     startDestination = ScreenNavbar
                 ) {
                     composable<ScreenNavbar> {
-                        NavMenu(searchPlaces, orders)
+                        NavMenu(vmNavMenu)
                     }
                     composable<ScreenPlace> {
                         val args = it.toRoute<ScreenPlace>()
@@ -63,7 +72,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-                ItemSheet()
+                ItemSheet(vmSheetItem)
             }
         }
     }

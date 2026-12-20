@@ -12,11 +12,15 @@ BEGIN
 			'website', website,
 			'phone', phone,
 			'reg_code', reg_code,
-			'time_open', time_open,
-			'time_closed', time_closed,
-			'image', (
+			'time_open', round(time_open * 100),
+			'time_closed', round(time_closed * 100),
+			'image_logo', (
 				SELECT img_path FROM images
-				WHERE images.id_image = places.image_id
+				WHERE images.id_image = places.image_logo_id
+			),
+			'image_banner', (
+				SELECT img_path FROM images
+				WHERE images.id_image = places.image_banner_id
 			),
 			'currency', (
 				SELECT sym FROM currencies
