@@ -34,6 +34,7 @@ import androidx.lifecycle.ViewModel
 import coil.compose.AsyncImage
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.common.formatDec
+import com.example.doordashtwo.common.runOrLoad
 import com.example.doordashtwo.data.FoodLabel
 import com.example.doordashtwo.data.Item
 import com.example.doordashtwo.data.Options
@@ -47,9 +48,10 @@ import java.lang.Math.ceilDiv
 import java.net.URL
 import java.util.concurrent.Executors
 
-class SheetItemViewModel(): ViewModel() {
-    val isVisible = mutableStateOf(false)
+class SheetItemViewModel(
+    val isVisible: MutableState<Boolean> = mutableStateOf(false),
     val itemState: MutableState<Item?> = mutableStateOf(null)
+): ViewModel() {
 
     @OptIn(ExperimentalMaterial3Api::class)
     val sheetState: SheetState = SheetState(
@@ -58,6 +60,8 @@ class SheetItemViewModel(): ViewModel() {
         positionalThreshold = { 56f },
         velocityThreshold = { 125f }
     )
+    //val checkBoxes
+
 
     fun showSheet(itemId: Int) {
         getItemInfo(itemId)
@@ -77,14 +81,10 @@ class SheetItemViewModel(): ViewModel() {
         val handler = Handler(Looper.getMainLooper())
 
         executor.execute {
-            val json: String
-            if (DbDriver.isValid()) {
-                json = DbDriver.fetchItem(itemId)
-            } else {
-                //if(isNetworkAvailable(context)) DbPostgres.connect()
-                val url: URL = javaClass.getResource("/example_item.json") ?: URL("")
-                json = url.readText()
-            }
+            val json: String = runOrLoad(
+                { DbDriver.fetchItem(itemId) },
+                "example_item"
+            ) ?: return@execute
 
             handler.post {
                 val item = JSONObject(json)

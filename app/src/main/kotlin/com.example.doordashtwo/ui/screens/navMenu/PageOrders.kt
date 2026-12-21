@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -30,6 +31,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.data.Order
 import com.example.doordashtwo.data.OrderItem
+import com.example.doordashtwo.dbAvailable
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
 import com.example.doordashtwo.viewmodels.navPages.OrdersViewModel
@@ -38,14 +40,12 @@ import org.json.JSONObject
 import java.net.URL
 import java.sql.Date
 
-/*
-    04:53 // 15.12.2026
-    One more
-*/
-
 @Preview(showBackground = true)
 @Composable
 fun PageOrders(modifier: Modifier = Modifier, vm: OrdersViewModel = viewModel()) {
+    LaunchedEffect(dbAvailable.value) {
+        vm.getOrders()
+    }
     Surface(modifier = modifier) {
         Column(
             modifier = Modifier
@@ -133,6 +133,7 @@ private fun CompOrder(order: Order = Order()) {
 
 }
 
+// Todo
 @Composable
 private fun CompItem(item: OrderItem, currency: String) {
     Column() {

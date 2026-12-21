@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.common.runOrLoad
 import com.example.doordashtwo.data.Category
 import com.example.doordashtwo.data.Place
 import com.example.doordashtwo.data.SearchItem
@@ -40,14 +41,10 @@ class PlaceViewModel(
 
     fun getInfo(placeId: Int) {
         executor.execute {
-            val json: String
-            if (DbDriver.isValid()) {
-                json = DbDriver.fetchPlace(placeId)
-            } else {
-                //if(isNetworkAvailable(context)) DbPostgres.connect()
-                val url: URL = javaClass.getResource("/example_place.json") ?: URL("")
-                json = url.readText()
-            }
+            val json: String = runOrLoad(
+                { DbDriver.fetchPlace(placeId) },
+                "example_place"
+            ) ?: return@execute
 
             handler.post {
                 val placeStr = JSONObject(json)

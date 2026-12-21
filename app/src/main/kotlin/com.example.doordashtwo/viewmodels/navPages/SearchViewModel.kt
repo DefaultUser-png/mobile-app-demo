@@ -2,6 +2,9 @@ package com.example.doordashtwo.viewmodels.navPages
 
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.insert
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
@@ -9,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.doordashtwo.NavToPlace
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.common.runOrLoad
+import com.example.doordashtwo.data.ItemType
 import com.example.doordashtwo.data.SearchItem
 import com.example.doordashtwo.data.SearchPlace
 import com.example.doordashtwo.ui.icons.ic_search
@@ -29,6 +34,8 @@ class SearchViewModel(
     icon: ImageVector = ic_search,
     iconSelected: ImageVector = ic_search,
     notifs: Byte = 0,
+    val places: SnapshotStateList<SearchPlace> = mutableStateListOf(),
+    val itemTypes: SnapshotStateList<ItemType> = mutableStateListOf(),
     val onItemClick: (Int) -> Unit = {},
     val onPlaceClick: (Int) -> Unit = {}
 ): NavPageViewModel(
@@ -38,13 +45,12 @@ class SearchViewModel(
     notifs
 ) {
 
-    val places: SnapshotStateList<SearchPlace> = mutableStateListOf()
+    val textState: TextFieldState = TextFieldState()
 
     private val executor = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
 
     private var searchJob: Job? = null
-
 
     fun debounceResults(keyword: String, scope: CoroutineScope) {
         searchJob?.cancel()
@@ -60,15 +66,10 @@ class SearchViewModel(
             return
         }
         executor.execute {
-            val json: String
-            if (DbDriver.isValid()) {
-                json = DbDriver.fetchSearch(keyword)
-            } else {
-                //if(isNetworkAvailable(context)) DbPostgres.connect()
-                val url: URL = javaClass.getResource("/example_search.json") ?: URL("")
-                json = url.readText()
-            }
-
+            val json: String = runOrLoad(
+                { DbDriver.fetchSearch(keyword) },
+                "example_search"
+            ) ?: return@execute
 
             handler.post {
                 places.clear()
@@ -110,6 +111,45 @@ class SearchViewModel(
                     )
                 }
             }
+        }
+    }
+
+
+    fun getItemTypes() {
+        executor.execute {
+            val json: String = runOrLoad(
+                { DbDriver.fetchItemTypes() },
+                ""
+            ) ?: return@execute
+
+            handler.post {
+                itemTypes.clear()
+                val typesArr = JSONArray(json)
+                for (x in 0..<typesArr.length()) {
+                    val typeStr: JSONObject = typesArr.getJSONObject(x)
+                    itemTypes.add(
+                        ItemType(
+                            name = typeStr.getString("name"),
+                            imageLink = typeStr.optString("image", "")
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    fun onTypeClick(name: String) {
+        textState.edit {
+            insert(0, name)
+        }
+        getResults(name)
+    }
+
+    fun onRefresh() {
+        if(textState.text.isEmpty()) {
+            getItemTypes()
+        } else {
+            getResults(textState.text as String)
         }
     }
 }

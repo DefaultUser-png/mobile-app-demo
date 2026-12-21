@@ -5,6 +5,7 @@ import android.os.Looper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,9 +17,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden
@@ -68,20 +71,9 @@ fun ItemSheet(vm: SheetItemViewModel = viewModel()) {
             properties = ModalBottomSheetProperties()
         ) {
             if(vm.itemState.value != null) {
-                Box() {
+                Box(modifier = Modifier.fillMaxSize()) {
                     ItemSheetSurface(vm.itemState.value!!)
-                    IconButton(
-                        modifier = Modifier.align(
-                            alignment = Alignment.TopEnd
-                        ),
-                        onClick = { vm.hideSheet(scope) }
-                    ) {
-                        Icon(
-                            imageVector = ic_close,
-                            contentDescription = null
-                        )
-                    }
-
+                    CancelButton({ vm.hideSheet(scope) })
                 }
             }
 
@@ -89,7 +81,18 @@ fun ItemSheet(vm: SheetItemViewModel = viewModel()) {
     }
 }
 
-
+@Preview(showBackground = true)
+@Composable
+private fun CancelButton(onClick: () -> Unit = {}) {
+    OutlinedIconButton(
+        onClick = onClick
+    ) {
+        Icon(
+            imageVector = ic_close,
+            contentDescription = null
+        )
+    }
+}
 
 @Preview(showBackground = true)
 @Composable
@@ -98,8 +101,7 @@ private fun ItemSheetSurface(item: Item = Item()) {
         item {
             if (item.imageLink.isNotEmpty()) {
                 AsyncImage(
-                    modifier = Modifier
-                        .height(256.dp),
+                    modifier = Modifier.height(256.dp),
                     //.clip(RoundedCornerShape(8.dp)),
                     model = item.imageLink,
                     contentDescription = null,

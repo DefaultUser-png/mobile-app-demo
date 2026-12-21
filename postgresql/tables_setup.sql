@@ -64,9 +64,10 @@ CREATE TABLE service_types (
 	i_name text NOT NULL
 );
 
-CREATE TABLE food_tags (
+CREATE TABLE tags_type (
 	id_tag int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-	i_name text NOT NULL
+	i_name text NOT NULL,
+	image_id int REFERENCES images (id_image)
 );
 
 CREATE TABLE places (
@@ -99,12 +100,12 @@ CREATE TABLE place_services (
 CREATE TABLE place_tags (
 	id_entry int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	place_id int REFERENCES places (id_place) NOT NULL,
-	tag_id int REFERENCES food_tags (id_tag) NOT NULL
+	tag_id int REFERENCES tags_type (id_tag) NOT NULL
 );
 
 
 -- (NULL, New, Popular, Limited)
-CREATE TABLE item_tags (
+CREATE TABLE tags_special (
 	id_tag int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	i_name text
 );
@@ -115,7 +116,7 @@ CREATE TABLE items (
 	i_name text NOT NULL,
 	i_desc text,
 	disclaimer text,
-	tag_id int REFERENCES item_tags (id_tag) NOT NULL,
+	tag_id int REFERENCES tags_special (id_tag) NOT NULL,
 	image_id int REFERENCES images (id_image) NOT NULL,
 	price decimal(19, 2) NOT NULL,
 	discount int,

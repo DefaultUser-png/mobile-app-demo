@@ -10,7 +10,7 @@ A CRUD Android application prototype for food delivery. Features item searching,
 - [ ] PKV (minor tweaks)
 - [ ] TST (nothing)
 - [x] SDK
-- [ ] Prototype (missing 2-3 screens and some minor improvements)
+- [ ] Prototype (navigation done, missing basket option)
 ---
 
 ## Project structure

@@ -1,5 +1,9 @@
 package com.example.doordashtwo
 
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -13,6 +17,13 @@ import androidx.compose.animation.slideIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCompositionContext
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.DefaultNavTransitions
@@ -33,25 +44,76 @@ import com.example.doordashtwo.viewmodels.navPages.NavPageViewModel
 import com.example.doordashtwo.viewmodels.navPages.OrdersViewModel
 import com.example.doordashtwo.viewmodels.navPages.ProfileViewModel
 import com.example.doordashtwo.viewmodels.navPages.SearchViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import java.util.concurrent.Executors
+import kotlin.time.Duration.Companion.milliseconds
 
-private val myExecutor = Executors.newSingleThreadExecutor()
+val dbAvailable: MutableState<Boolean> = mutableStateOf(false)
 
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        myExecutor.execute {
-            try {
-                DbDriver.connect()
-            } catch (e: Exception) {
-                e.message?.let { Log.e("DbPostgres", it) }
+    private val executor = Executors.newSingleThreadExecutor()
+    private val snackbarHostState: SnackbarHostState = SnackbarHostState()
+
+    private val networkRequest = NetworkRequest.Builder()
+        .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        .addTransportType(NetworkCapabilities.TRANSPORT_ETHERNET)
+        .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+        .addTransportType(NetworkCapabilities.TRANSPORT_CELLULAR)
+        .build()
+
+    private val networkCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            executor.execute {
+                try {
+                    DbDriver.connect()
+                    dbAvailable.value = true
+                } catch (e: Exception) {
+                    e.message?.let { Log.e("DbPostgres", it) }
+                }
             }
         }
+
+        override fun onCapabilitiesChanged(
+            network: Network,
+            networkCapabilities: NetworkCapabilities
+        ) {
+            val unmetered =
+                networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+            if (!unmetered) {
+                // Reduce data usage, or delay it until the network is unmetered.
+            }
+        }
+
+        override fun onLost(network: Network) {
+            dbAvailable.value = false
+        }
+    }
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+
+        val connectivityManager = getSystemService(ConnectivityManager::class.java)
+        connectivityManager.registerNetworkCallback(networkRequest, networkCallback)
+
 
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             AppTheme() {
+                val scope = rememberCoroutineScope()
+                LaunchedEffect(dbAvailable.value) {
+                    if(!dbAvailable.value) {
+                        scope.launch {
+                            delay(2000.milliseconds)
+                            if(!dbAvailable.value)
+                                snackbarHostState.showSnackbar("Network connection lost")
+                        }
+                    }
+                }
+
                 val navController = rememberNavController()
 
                 val vmSheetItem: SheetItemViewModel = viewModel()
@@ -67,7 +129,10 @@ class MainActivity : ComponentActivity() {
                     viewModel<ProfileViewModel>()
                 )
                 val vmNavMenu: NavMenuViewModel = viewModel() {
-                    NavMenuViewModel(navItemList)
+                    NavMenuViewModel(
+                        navItemList = navItemList,
+                        snackbarHostState = snackbarHostState
+                    )
                 }
 
 
@@ -104,8 +169,19 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
-}
 
+
+    override fun onStart() {
+        super.onStart()
+        val connectivityManager = getSystemService(ConnectivityManager::class.java)
+        connectivityManager.registerNetworkCallback(networkRequest, networkCallback)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(networkCallback)
+    }
+}
 
 
 

@@ -56,6 +56,10 @@ object DbDriver {
         return execFunc("get_item($id)")
     }
 
+    fun fetchItemTypes(): String {
+        return execFunc("get_item_types()")
+    }
+
     fun fetchPlace(id: Int): String {
         return execFunc("get_place($id)")
     }

@@ -27,7 +27,7 @@ BEGIN
 					MAX(SIMILARITY(f.i_name, _keyword)),
 					MAX(SIMILARITY(i.i_name, _keyword))
 				) AS sim_score
-			FROM places p, place_tags t, food_tags f, _items_srtd i
+			FROM places p, place_tags t, tags_type f, _items_srtd i
 			WHERE
 				p.id_place = t.place_id AND
 				t.tag_id = f.id_tag AND

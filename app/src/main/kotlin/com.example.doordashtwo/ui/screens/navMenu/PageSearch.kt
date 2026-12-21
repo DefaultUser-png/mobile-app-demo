@@ -16,6 +16,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +26,12 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,8 +47,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import coil.compose.AsyncImage
 import com.example.doordashtwo.NavToPlace
+import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.common.formatDec
+import com.example.doordashtwo.data.ItemType
 import com.example.doordashtwo.data.SearchPlace
+import com.example.doordashtwo.dbAvailable
 import com.example.doordashtwo.ui.components.SearchItem
 import com.example.doordashtwo.ui.icons.ic_moped_package
 import com.example.doordashtwo.ui.icons.ic_schedule
@@ -49,28 +59,37 @@ import com.example.doordashtwo.ui.icons.ic_search
 import com.example.doordashtwo.ui.icons.ic_star_fill
 import com.example.doordashtwo.ui.icons.ic_tune
 import com.example.doordashtwo.viewmodels.navPages.SearchViewModel
+import com.example.test.ic_chevron_right
+import kotlinx.coroutines.launch
 
 
 @Preview(showBackground = true)
 @Composable
-fun PageSearch(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel()) {
+fun PageSearch(
+    modifier: Modifier = Modifier,
+    vm: SearchViewModel = viewModel{
+        SearchViewModel(itemTypes = mutableStateListOf(ItemType(), ItemType()))
+    }
+) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(dbAvailable.value) {
+        vm.onRefresh()
+    }
     Surface(modifier = modifier) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 18.dp, vertical = 12.dp)
         ) {
-            val textState = rememberTextFieldState()
-            val keyboardController = LocalSoftwareKeyboardController.current
-            val focusManager = LocalFocusManager.current
-            val scope = rememberCoroutineScope()
             TextField(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 8.dp)
                     .height(48.dp),
                 contentPadding = PaddingValues(top = 10.dp),
-                state = textState,
+                state = vm.textState,
                 leadingIcon = {
                     Icon(imageVector = ic_search, contentDescription = null)
                 },
@@ -86,7 +105,7 @@ fun PageSearch(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel())
                     unfocusedIndicatorColor = Color.Transparent
                 ),
                 onKeyboardAction = {
-                    vm.getResults(textState.text as String)
+                    vm.getResults(vm.textState.text as String)
                     keyboardController?.hide()
                     focusManager.clearFocus()
                 },
@@ -94,27 +113,43 @@ fun PageSearch(modifier: Modifier = Modifier, vm: SearchViewModel = viewModel())
                 lineLimits = TextFieldLineLimits.SingleLine,
                 //inputTransformation = InputTransformation.maxLengthReject(100)
                 inputTransformation = InputTransformation {
-                    vm.debounceResults(textState.text as String, scope)
+                    vm.debounceResults(vm.textState.text as String, scope)
                 }
             )
             PullToRefreshBox(
                 isRefreshing = false,
-                onRefresh = { vm.getResults(textState.text as String) }
+                onRefresh = vm::onRefresh
             ) {
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    items(1) {
-                        Text(
-                            modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
-                            text = "${vm.places.size} result" + (if(vm.places.size>1) "s" else ""),
-                            style = MaterialTheme.typography.headlineSmall
-                        )
-                    }
-                    items(vm.places.size) {
-                        index -> CompPlace(
-                            vm.places[index],
-                            vm.onItemClick,
-                            vm.onPlaceClick
-                        )
+                    if(vm.textState.text.isEmpty()) {
+                        items(1) {
+                            Text(
+                                modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
+                                text = "Find some inspiration",
+                                style = MaterialTheme.typography.headlineSmall
+                            )
+                        }
+                        items(vm.itemTypes.size) {
+                            index -> CompItemType(
+                                vm.itemTypes[index],
+                                vm::onTypeClick
+                            )
+                        }
+                    } else {
+                        items(1) {
+                            Text(
+                                modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
+                                text = "${vm.places.size} result" + (if(vm.places.size>1) "s" else ""),
+                                style = MaterialTheme.typography.headlineSmall
+                            )
+                        }
+                        items(vm.places.size) {
+                            index -> CompPlace(
+                                vm.places[index],
+                                vm.onItemClick,
+                                vm.onPlaceClick
+                            )
+                        }
                     }
                 }
             }
@@ -137,7 +172,9 @@ private fun CompPlace(
         )
     ) {
         Row(
-            modifier = Modifier.padding(bottom=8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom=8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (place.imageLink.isNotEmpty()) {
@@ -201,3 +238,35 @@ private fun CompPlace(
     }
 }
 
+
+
+
+@Preview(showBackground = true)
+@Composable
+private fun CompItemType(
+    type: ItemType = ItemType(),
+    onTypeClick: (String) -> Unit = {}
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(
+                onClick = { onTypeClick(type.name) }
+            ),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            modifier = Modifier.padding(start=4.dp, end=8.dp, top=10.dp, bottom=10.dp),
+            text = type.name,
+            style = MaterialTheme.typography.titleMedium
+        )
+        Icon(
+            imageVector = ic_chevron_right,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+    HorizontalDivider(
+        thickness = 2.dp
+    )
+}

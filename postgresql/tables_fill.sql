@@ -53,15 +53,15 @@ INSERT INTO service_types VALUES
 (DEFAULT, 'Scheduled delivery'),
 (DEFAULT, 'Scheduled pickup');
 
-INSERT INTO food_tags VALUES
-(DEFAULT, 'Fast-food'),
-(DEFAULT, 'Pizza'),
-(DEFAULT, 'Burgers'),
-(DEFAULT, 'Kebab'),
-(DEFAULT, 'Dessert');
+INSERT INTO tags_type VALUES
+(DEFAULT, 'Fast-food', NULL),
+(DEFAULT, 'Pizza', NULL),
+(DEFAULT, 'Burgers', NULL),
+(DEFAULT, 'Kebab', NULL),
+(DEFAULT, 'Dessert', NULL);
 
 
-INSERT INTO item_tags VALUES
+INSERT INTO tags_special VALUES
 (DEFAULT, NULL),
 (DEFAULT, 'Popular'),
 (DEFAULT, 'New'),

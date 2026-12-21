@@ -11,5 +11,4 @@ open class NavPageViewModel (
     val icon: ImageVector,
     val iconSelected: ImageVector,
     val notifs: Byte = 0
-    //val content: @Composable (Modifier) -> Unit
 ): ViewModel()

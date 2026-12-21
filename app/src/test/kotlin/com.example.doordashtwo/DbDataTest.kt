@@ -4,7 +4,7 @@ import com.example.doordashtwo.common.DbDriver
 import org.json.JSONArray
 import org.junit.Test
 
-class DbUnitTest {
+class DbDataTest {
     fun getFirstItemName(keyword: String) {
         println("Keyword: $keyword")
         val result: String = DbDriver.fetchSearch(keyword)
@@ -19,8 +19,7 @@ class DbUnitTest {
     }
 
     @Test
-    fun test_connection() {
-        // This test does actually connect to the database, unlike the app
+    fun test() {
         DbDriver.connect()
         assert(DbDriver.isValid())
         assert(DbDriver.fetchSearch("Burger").isNotEmpty())
