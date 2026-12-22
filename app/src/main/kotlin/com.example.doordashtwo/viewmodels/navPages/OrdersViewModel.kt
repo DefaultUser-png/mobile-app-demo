@@ -2,22 +2,18 @@ package com.example.doordashtwo.viewmodels.navPages
 
 import android.os.Handler
 import android.os.Looper
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.common.runOrLoad
 import com.example.doordashtwo.data.Order
 import com.example.doordashtwo.data.OrderItem
-import com.example.doordashtwo.data.SearchPlace
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
-import com.example.doordashtwo.ui.screens.navMenu.PageOrders
 import org.json.JSONArray
 import org.json.JSONObject
-import java.net.URL
 import java.sql.Date
 import java.util.concurrent.Executors
 
@@ -44,7 +40,7 @@ class OrdersViewModel(
     fun getOrders() {
         executor.execute {
             val json: String = runOrLoad(
-                { DbDriver.fetchOrders(2) },
+                { DbDriver.getOrders(1) },
                 "example_orders"
             ) ?: return@execute
 
@@ -61,7 +57,7 @@ class OrdersViewModel(
                         items.add(
                             OrderItem(
                                 name = itemStr.getString("name"),
-                                price = itemStr.getString("price"),
+                                price = formatDec(itemStr.getInt("price")),
                                 discount = itemStr.optString("discount", ""),
                                 amount = itemStr.getInt("amount"),
                                 note = itemStr.getString("note")

@@ -145,7 +145,7 @@ private fun CompItem(item: OrderItem, currency: String) {
                 style = MaterialTheme.typography.bodyMedium
             )
         }
-        if(item.note.isNotEmpty()) {
+        if(item.note.isNotEmpty() && item.note != "null") {
             Text(
                 text = item.note,
                 style = MaterialTheme.typography.bodySmall,

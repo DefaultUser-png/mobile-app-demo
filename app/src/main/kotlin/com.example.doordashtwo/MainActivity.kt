@@ -120,7 +120,8 @@ class MainActivity : ComponentActivity() {
 
                 val vmBasket: BasketViewModel = viewModel {
                     BasketViewModel(
-                        onBackClick = { navController.popBackStack() }
+                        onBackClick = { navController.popBackStack() },
+                        onProceedSuccess = { navController.popBackStack() }
                     )
                 }
                 val vmSheetItem: SheetItemViewModel = viewModel {

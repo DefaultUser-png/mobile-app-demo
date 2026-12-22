@@ -2,31 +2,24 @@ package com.example.doordashtwo.viewmodels.navPages
 
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.insert
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.example.doordashtwo.NavToPlace
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.common.runOrLoad
 import com.example.doordashtwo.data.ItemType
 import com.example.doordashtwo.data.SearchItem
 import com.example.doordashtwo.data.SearchPlace
 import com.example.doordashtwo.ui.icons.ic_search
-import com.example.doordashtwo.ui.screens.navMenu.PageSearch
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
-import java.net.URL
 import java.util.concurrent.Executors
-import kotlin.reflect.KFunction
 import kotlin.time.Duration.Companion.milliseconds
 
 class SearchViewModel(
@@ -67,7 +60,7 @@ class SearchViewModel(
         }
         executor.execute {
             val json: String = runOrLoad(
-                { DbDriver.fetchSearch(keyword) },
+                { DbDriver.getSearch(keyword) },
                 "example_search"
             ) ?: return@execute
 
@@ -118,7 +111,7 @@ class SearchViewModel(
     fun getItemTypes() {
         executor.execute {
             val json: String = runOrLoad(
-                { DbDriver.fetchItemTypes() },
+                { DbDriver.getItemTypes() },
                 ""
             ) ?: return@execute
 

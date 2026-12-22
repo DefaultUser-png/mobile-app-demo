@@ -7,7 +7,7 @@ import org.junit.Test
 class DbDataTest {
     fun getFirstItemName(keyword: String) {
         println("Keyword: $keyword")
-        val result: String = DbDriver.fetchSearch(keyword)
+        val result: String = DbDriver.getSearch(keyword)
         println("Result: $result")
         val json = JSONArray(result)
         val itemName: String = json
@@ -22,16 +22,16 @@ class DbDataTest {
     fun test() {
         DbDriver.connect()
         assert(DbDriver.isValid())
-        assert(DbDriver.fetchSearch("Burger").isNotEmpty())
+        assert(DbDriver.getSearch("Burger").isNotEmpty())
         getFirstItemName("Piza")
         getFirstItemName("Cheze")
         getFirstItemName("Gavric")
 
-        println(DbDriver.fetchItem(2) + "\n")
-        println(DbDriver.fetchItem(5) + "\n")
+        println(DbDriver.getItem(2) + "\n")
+        println(DbDriver.getItem(5) + "\n")
 
-        println(DbDriver.fetchPlace(1) + "\n")
+        println(DbDriver.getPlace(1) + "\n")
 
-        println(DbDriver.fetchOrders(2) + "\n")
+        println(DbDriver.getOrders(2) + "\n")
     }
 }

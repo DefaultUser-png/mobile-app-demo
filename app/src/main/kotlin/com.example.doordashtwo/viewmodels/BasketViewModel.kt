@@ -48,6 +48,11 @@ import com.example.doordashtwo.ui.components.CheckColumn
 import com.example.doordashtwo.ui.components.TagItem
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonArrayBuilder
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.putJsonObject
 import org.json.JSONObject
 import java.lang.Math.ceilDiv
 import java.net.URL
@@ -55,11 +60,16 @@ import java.util.concurrent.Executors
 
 class BasketViewModel(
     val items: SnapshotStateList<BasketItem> = mutableStateListOf(),
-    val onBackClick: () -> Unit = {}
+    val onBackClick: () -> Unit = {},
+    val onProceedSuccess: () -> Unit = {}
 ): ViewModel() {
     val sum: MutableState<Int> = mutableIntStateOf(0)
+    // TODO
+    val currency_id: MutableState<Int> = mutableIntStateOf(1)
     val currency: MutableState<String> = mutableStateOf("Eur")
+    private val executor = Executors.newSingleThreadExecutor()
 
+    // TODO
     fun clear() {
         items.clear()
         sum.value = 0
@@ -80,7 +90,29 @@ class BasketViewModel(
     }
 
     fun proceed() {
-
+        val json: String = buildJsonObject {
+            put("client_id", 1)
+            put("deliverer_id", 1)
+            put("currency_id", 1)
+            putJsonArray("items") {
+                for(item: BasketItem in items) {
+                    add(
+                        buildJsonObject {
+                            put("name", item.name)
+                            put("price", formatDec(item.price))
+                            put("discount", item.discount)
+                            put("amount", 2)
+                            put("note", item.note)
+                        }
+                    )
+                }
+            }
+        }.toString()
+        executor.execute {
+            DbDriver.postOrder(json)
+        }
+        items.clear()
+        //onProceedSuccess()
     }
 }
 

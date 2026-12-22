@@ -14,7 +14,6 @@ import com.example.doordashtwo.data.Place
 import com.example.doordashtwo.data.SearchItem
 import org.json.JSONArray
 import org.json.JSONObject
-import java.net.URL
 import java.util.concurrent.Executors
 
 class PlaceViewModel(
@@ -42,7 +41,7 @@ class PlaceViewModel(
     fun getInfo(placeId: Int) {
         executor.execute {
             val json: String = runOrLoad(
-                { DbDriver.fetchPlace(placeId) },
+                { DbDriver.getPlace(placeId) },
                 "example_place"
             ) ?: return@execute
 

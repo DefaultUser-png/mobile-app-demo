@@ -8,10 +8,10 @@ class DbValidTest {
     fun test() {
         DbDriver.connect()
         assert(DbDriver.isValid())
-        assert(DbDriver.fetchSearch("Burger").isNotEmpty())
-        assert(DbDriver.fetchItem(1).isNotEmpty())
-        assert(DbDriver.fetchPlace(1).isNotEmpty())
+        assert(DbDriver.getSearch("Burger").isNotEmpty())
+        assert(DbDriver.getItem(1).isNotEmpty())
+        assert(DbDriver.getPlace(1).isNotEmpty())
         //assert(DbDriver.fetchOrders(1).isNotEmpty())
-        assert(DbDriver.fetchItemTypes().isNotEmpty())
+        assert(DbDriver.getItemTypes().isNotEmpty())
     }
 }

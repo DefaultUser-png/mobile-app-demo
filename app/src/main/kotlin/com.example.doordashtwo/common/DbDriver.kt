@@ -2,10 +2,12 @@ package com.example.doordashtwo.common
 
 import org.json.JSONObject
 import java.net.URL
+import java.sql.CallableStatement
 import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.PreparedStatement
 import java.sql.ResultSet
+
 
 /*
     ALL functions defined in this class BLOCK their thread!!!
@@ -48,23 +50,36 @@ object DbDriver {
         return result.getString(1) ?: ""
     }
 
-    fun fetchSearch(keyword: String): String {
+    private fun execProc(procedure: String, args: List<String>) {
+        if(connection == null) return
+        val statement: CallableStatement = connection!!.prepareCall("CALL $procedure")
+        for(id: Int in 1..args.size) {
+            statement.setString(id, args[id-1])
+        }
+        statement.execute()
+    }
+
+    fun getSearch(keyword: String): String {
         return execFunc("get_search('$keyword')")
     }
 
-    fun fetchItem(id: Int): String {
+    fun getItem(id: Int): String {
         return execFunc("get_item($id)")
     }
 
-    fun fetchItemTypes(): String {
+    fun getItemTypes(): String {
         return execFunc("get_item_types()")
     }
 
-    fun fetchPlace(id: Int): String {
+    fun getPlace(id: Int): String {
         return execFunc("get_place($id)")
     }
 
-    fun fetchOrders(userId: Int): String {
+    fun getOrders(userId: Int): String {
         return execFunc("get_orders($userId)")
+    }
+
+    fun postOrder(order: String) {
+        execProc("post_order(?)", listOf(order))
     }
 }
