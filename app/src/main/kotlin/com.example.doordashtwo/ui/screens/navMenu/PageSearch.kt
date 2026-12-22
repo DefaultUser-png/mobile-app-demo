@@ -164,7 +164,6 @@ private fun CompPlace(
     onItemClick: (Int) -> Unit = {},
     onPlaceClick: (Int) -> Unit = {}
 ) {
-    val navController = rememberNavController()
     Column(
         modifier = Modifier.clickable(
             enabled = true,

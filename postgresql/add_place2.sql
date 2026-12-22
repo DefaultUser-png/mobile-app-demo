@@ -154,7 +154,6 @@ BEGIN
 		orders_len+1,
 		'Cheeseburger large meal',
 		4.20,
-		10,
 		2,
 		'Sprite 500 ml'
 	);
@@ -175,7 +174,6 @@ BEGIN
 		orders_len+2,
 		'Cheeseburger',
 		1.50,
-		NULL,
 		2,
 		'No cucumbers'
 	);

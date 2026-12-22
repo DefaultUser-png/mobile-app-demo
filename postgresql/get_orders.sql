@@ -3,6 +3,7 @@ LANGUAGE plpgsql AS $$
 BEGIN
 	RETURN (
 		SELECT json_agg(json_build_object(
+			'order_id', id_order,
 			'deliverer_id', deliverer_id,
 			'deliverer_name', (
 				SELECT i_name FROM users
@@ -23,7 +24,6 @@ BEGIN
 				SELECT json_agg(json_build_object(
 					'name', i_name,
 					'price', round(price*100),
-					'discount', discount,
 					'amount', amount,
 					'note', note
 				))

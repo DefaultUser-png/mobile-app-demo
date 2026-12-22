@@ -1,5 +1,11 @@
 package com.example.doordashtwo.common
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import java.lang.Math.ceilDiv
+
 /*
     02:23 // 14.12.2026
 
@@ -20,4 +26,8 @@ fun formatDec(integer: Int, digits: Int = 2): String {
     val output: String = integer.toString().padStart(digits + 1, '0')
     val len: Int = output.length
     return output.substring(0, len-digits) + "." + output.substring(len-digits, len)
+}
+
+fun applyDiscount(price: Int, discount: Byte): Int {
+    return ceilDiv(price * (100-discount), 100)
 }

@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.ViewModel
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.common.applyDiscount
 import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.common.runOrLoad
 import com.example.doordashtwo.data.BasketItem
@@ -60,18 +61,21 @@ class SheetItemViewModel(
 
     // I just wanna finish the demo at this point
     fun calcItemPrice() {
-        curItemPriceState.value = itemState.value!!.price
+        val item: Item = itemState.value!!
+        curItemPriceState.value = item.price
         for(menuId: Int in traitsSelected.indices) {
+            val menu: Options = item.traits[menuId]
             for(traitId: Int in traitsSelected[menuId]) {
-                curItemPriceState.value += itemState.value!!.traits[menuId].itmsPrice[traitId]
+                curItemPriceState.value += applyDiscount(menu.itmsPrice[traitId], menu.discount)
             }
         }
         curItemPriceState.value *= amountState.value
 
-        totalPriceState.value = curItemPriceState.value
+        totalPriceState.value = applyDiscount(curItemPriceState.value, item.discount)
         for(menuId: Int in bonusesSelected.indices) {
+            val menu: OptionsBonus = item.bonuses[menuId]
             for(bonusId: Int in bonusesSelected[menuId]) {
-                totalPriceState.value += itemState.value!!.bonuses[menuId].itmsPrice[bonusId]
+                totalPriceState.value += applyDiscount(menu.itmsPrice[bonusId], menu.discount)
             }
         }
     }
@@ -223,8 +227,12 @@ class SheetItemViewModel(
                     bonuses = bonuses,
                     traits = traits
                 )
-                curItemPriceState.value = itemState.value!!.price
-                totalPriceState.value = itemState.value!!.price
+                val price: Int = applyDiscount(
+                    itemState.value!!.price,
+                    itemState.value!!.discount
+                )
+                curItemPriceState.value = price
+                totalPriceState.value = price
                 proceedState.value = canProceed()
             }
         }

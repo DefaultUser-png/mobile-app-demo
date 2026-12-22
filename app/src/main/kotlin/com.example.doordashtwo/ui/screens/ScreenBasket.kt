@@ -34,10 +34,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.common.applyDiscount
 import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.data.BasketItem
 import com.example.doordashtwo.data.Order
@@ -95,7 +97,10 @@ fun ScreenBasket(
 
                 TextButton(
                     modifier = Modifier.align(Alignment.CenterEnd),
-                    onClick = { vm.clear() },
+                    onClick = {
+                        vm.clear()
+                        vm.onBackClick()
+                    },
                     content = {
                         Text(
                             text = "Clear all",
@@ -175,11 +180,33 @@ private fun CompItem(
                 modifier = Modifier.align(Alignment.CenterEnd),
                 verticalAlignment = Alignment.CenterVertically
             ){
-                Text(
-                    modifier = Modifier.padding(end=8.dp),
-                    text = "${formatDec(item.price)} $currency",
-                    style = MaterialTheme.typography.bodyLarge
-                )
+                if(item.discount > 0) {
+                    Column {
+                        Text(
+                            modifier = Modifier.padding(end=8.dp),
+                            text = "${formatDec(item.price)} $currency",
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                textDecoration = TextDecoration.LineThrough
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        val newPrice: String = formatDec(
+                            applyDiscount(item.price, item.discount)
+                        )
+                        Text(
+                            modifier = Modifier.padding(end=8.dp),
+                            text = "$newPrice $currency",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                } else {
+                    Text(
+                        modifier = Modifier.padding(end=8.dp),
+                        text = "${formatDec(item.price)} $currency",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
                 TextButton(
                     onClick = onRemoveClick,
                     content = {

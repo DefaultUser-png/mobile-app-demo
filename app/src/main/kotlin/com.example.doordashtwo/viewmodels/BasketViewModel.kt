@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import coil.compose.AsyncImage
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.common.applyDiscount
 import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.common.runOrLoad
 import com.example.doordashtwo.data.BasketItem
@@ -73,11 +74,10 @@ class BasketViewModel(
     fun clear() {
         items.clear()
         sum.value = 0
-        onBackClick()
     }
 
     fun removeItem(at: Int) {
-        sum.value -= items[at].price
+        sum.value -= applyDiscount(items[at].price, items[at].discount)
         items.removeAt(at)
         if(items.isEmpty()) onBackClick()
     }
@@ -85,7 +85,7 @@ class BasketViewModel(
     fun addItems(list: List<BasketItem>) {
         items.addAll(list)
         for(item: BasketItem in list) {
-            sum.value += item.price
+            sum.value += applyDiscount(item.price, item.discount)
         }
     }
 
@@ -99,9 +99,9 @@ class BasketViewModel(
                     add(
                         buildJsonObject {
                             put("name", item.name)
-                            put("price", formatDec(item.price))
+                            put("price", formatDec(applyDiscount(item.price, item.discount)))
                             put("discount", item.discount)
-                            put("amount", 2)
+                            put("amount", item.amount)
                             put("note", item.note)
                         }
                     )
@@ -111,8 +111,8 @@ class BasketViewModel(
         executor.execute {
             DbDriver.postOrder(json)
         }
-        items.clear()
-        //onProceedSuccess()
+        clear()
+        onProceedSuccess()
     }
 }
 

@@ -171,7 +171,6 @@ BEGIN
 		orders_len+1,
 		'Pepperoni Pizza XL',
 		20.75,
-		30,
 		1,
 		NULL
 	);
@@ -181,7 +180,6 @@ BEGIN
 		orders_len+1,
 		'Garlic Dip',
 		0.60,
-		NULL,
 		1,
 		NULL
 	);
@@ -191,7 +189,6 @@ BEGIN
 		orders_len+1,
 		'Coca cola 330 ml',
 		2.20,
-		NULL,
 		1,
 		NULL
 	);

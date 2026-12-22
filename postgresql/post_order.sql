@@ -39,7 +39,6 @@ BEGIN
 		order_id,
 		i_name,
 		price,
-		discount,
 		amount,
 		note
 	)
@@ -47,13 +46,11 @@ BEGIN
 		p_order_id,
 		i.name,
 		i.price,
-		i.discount,
 		i.amount,
 		i.note
 	FROM jsonb_to_recordset(data->'items') AS i(
 		name text,
 		price decimal(19, 2),
-		discount int,
 		amount int,
 		note text
 	);
@@ -68,7 +65,6 @@ CALL post_order($json$
 		{
 			"name": "Cheeseburger large meal",
 			"price": "4.20",
-			"discount": 10,
 			"amount": 2,
 			"note": "Sprite 500 ml"
 		}

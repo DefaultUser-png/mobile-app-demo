@@ -58,7 +58,6 @@ class OrdersViewModel(
                             OrderItem(
                                 name = itemStr.getString("name"),
                                 price = formatDec(itemStr.getInt("price")),
-                                discount = itemStr.optString("discount", ""),
                                 amount = itemStr.getInt("amount"),
                                 note = itemStr.getString("note")
                             )
@@ -67,7 +66,7 @@ class OrdersViewModel(
 
                     orders.add(
                         Order(
-                            orderId = 1,
+                            orderId = orderStr.getInt("order_id"),
                             deliverId = orderStr.getInt("deliverer_id"),
                             deliverName = orderStr.getString("deliverer_name"),
                             deliverSurname = orderStr.getString("deliverer_surname"),

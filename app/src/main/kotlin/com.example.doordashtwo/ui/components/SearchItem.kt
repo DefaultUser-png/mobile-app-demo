@@ -20,6 +20,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.doordashtwo.common.applyDiscount
 import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.data.SearchItem
 import java.lang.Math.ceilDiv
@@ -62,10 +63,11 @@ fun SearchItem(item: SearchItem = SearchItem(), currency: String = "Eur", onClic
         )
         if(item.discount != 0.toByte()) {
             Row() {
-                val multiBy: Int = 100-item.discount
                 Text(
                     modifier = Modifier.padding(end=4.dp),
-                    text = formatDec(ceilDiv(item.price * multiBy, 100)) + " " + currency,
+                    text = formatDec(
+                        applyDiscount(item.price, item.discount)
+                    ) + " " + currency,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.error
                 )

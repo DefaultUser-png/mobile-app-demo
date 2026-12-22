@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.common.applyDiscount
 import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.data.FoodLabel
 import com.example.doordashtwo.data.Item
@@ -130,10 +131,11 @@ private fun ItemSheetSurface(
                         )
 
                         if (item.discount > 0) {
-                            val multiBy: Int = 100 - item.discount
                             Text(
                                 modifier = Modifier.padding(end = 4.dp),
-                                text = formatDec(ceilDiv(item.price * multiBy, 100)) + " " + item.currency,
+                                text = formatDec(
+                                    applyDiscount(item.price, item.discount)
+                                ) + " " + item.currency,
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.error
                             )

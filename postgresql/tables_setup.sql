@@ -210,7 +210,6 @@ CREATE TABLE order_entries (
 	order_id int REFERENCES orders (id_order) NOT NULL,
 	i_name text NOT NULL,
 	price decimal(19, 2) NOT NULL,
-	discount int,
 	amount int,
 	note text -- Traits are added to user notes
 );
