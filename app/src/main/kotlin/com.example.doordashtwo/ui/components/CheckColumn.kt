@@ -2,6 +2,7 @@ package com.example.doordashtwo.ui.components
 
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -63,40 +64,52 @@ fun CheckColumn(
                             modifier = Modifier.align(Alignment.CenterEnd),
                             text = "Required",
                             colorBg = MaterialTheme.colorScheme.primary,
+                            colorText = MaterialTheme.colorScheme.onPrimary,
                             style = MaterialTheme.typography.bodyMedium
                         )
                 }
 
+                /*
+                    00:10 // 22:12:2026
 
+                    I don't care if this could be made better,
+                    I'm leaving it at this
+                */
                 opts.itmsName.indices.forEach { i ->
+                    val onClick: () -> Unit
+                    if(opts.multiple) {
+                        onClick = {
+                            if(i !in selected) selected.add(i)
+                            else selected.remove(i)
+                            onItemClick()
+                        }
+                    } else {
+                        onClick = {
+                            selected.clear()
+                            selected.add(i)
+                            onItemClick()
+                        }
+                    }
                     Box(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(
+                                onClick = onClick
+                            ),
                         contentAlignment = Alignment.CenterStart
                     ) {
-                        /*
-                            00:10 // 22:12:2026
-
-                            I don't care if this could be made better,
-                            I'm leaving it at this
-                         */
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if(opts.multiple) {
                                 Checkbox(
+                                    modifier = Modifier.padding(start=8.dp, top=16.dp, end=16.dp, bottom=16.dp),
                                     checked = i in selected,
-                                    onCheckedChange = {
-                                        if(it) selected.add(i)
-                                        else selected.remove(i)
-                                        onItemClick()
-                                    }
+                                    onCheckedChange = null
                                 )
                             } else {
                                 RadioButton(
+                                    modifier = Modifier.padding(start=8.dp, top=16.dp, end=12.dp, bottom=16.dp),
                                     selected = i in selected,
-                                    onClick = {
-                                        selected.clear()
-                                        selected.add(i)
-                                        onItemClick()
-                                    }
+                                    onClick = null
                                 )
                             }
 
@@ -135,7 +148,7 @@ fun CheckColumn(
 
                     if (i < opts.itmsName.size-1)
                         HorizontalDivider(
-                            modifier = Modifier.padding(top = 6.dp, bottom = 16.dp),
+                            modifier = Modifier.padding(vertical = 2.dp),
                             thickness = 2.dp
                         )
                 }

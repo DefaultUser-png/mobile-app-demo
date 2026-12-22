@@ -4,6 +4,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -74,7 +76,7 @@ fun ItemSheet(vm: SheetItemViewModel = viewModel()) {
             properties = ModalBottomSheetProperties()
         ) {
             if(vm.itemState.value != null)
-                ItemSheetSurface(vm)
+                ItemSheetSurface(vm, scope)
         }
     }
 }
@@ -87,10 +89,11 @@ private fun ItemSheetSurface(
             isVisible = mutableStateOf(true),
             itemState = mutableStateOf(Item())
         )
-    }
+    },
+    scope: CoroutineScope = rememberCoroutineScope()
 ) {
     val item: Item = vm.itemState.value!!
-    val scope: CoroutineScope = rememberCoroutineScope()
+    //val scope: CoroutineScope = rememberCoroutineScope()
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(modifier = Modifier.fillMaxSize()) {
@@ -163,17 +166,20 @@ private fun ItemSheetSurface(
                                 color = MaterialTheme.colorScheme.error,
                                 style = MaterialTheme.typography.bodyLarge
                             )
-
                     }
                 }
-
+            }
+            // Inconsistency final boss
+            val onItemClick: () -> Unit = {
+                vm.calcItemPrice()
+                vm.proceedState.value = vm.canProceed()
             }
             items(item.bonuses.size) {
                     i -> CheckColumn(
                 opts = item.bonuses[i],
                 currency = item.currency,
                 selected = vm.bonusesSelected[i],
-                onItemClick = { vm.calcItemPrice() }
+                onItemClick = onItemClick
             )
             }
             items(item.traits.size) {
@@ -181,16 +187,27 @@ private fun ItemSheetSurface(
                 opts = item.traits[i],
                 currency = item.currency,
                 selected = vm.traitsSelected[i],
-                onItemClick = { vm.calcItemPrice() }
+                onItemClick = onItemClick
             )
             }
             item {
                 Row (
+                    modifier = Modifier
+                        .padding(vertical=12.dp)
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row (verticalAlignment = Alignment.CenterVertically) {
+                        val colors = ButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                         TextButton(
                             enabled = (vm.amountState.value > 1),
+                            colors = colors,
                             onClick = {
                                 vm.amountState.value--
                                 vm.calcItemPrice()
@@ -198,17 +215,16 @@ private fun ItemSheetSurface(
                         ) {
                             Text(
                                 text = "-",
-                                style = MaterialTheme.typography.headlineMedium,
-                                //color = MaterialTheme.colorScheme.onPrimary
+                                style = MaterialTheme.typography.headlineSmall,
                             )
                         }
                         Text(
-                            modifier = Modifier.padding(horizontal=6.dp, vertical = 6.dp),
+                            modifier = Modifier.padding(horizontal=12.dp, vertical = 6.dp),
                             text = vm.amountState.value.toString(),
-                            style = MaterialTheme.typography.headlineMedium,
-                            //color = MaterialTheme.colorScheme.onPrimary
+                            style = MaterialTheme.typography.headlineSmall
                         )
                         TextButton(
+                            colors = colors,
                             onClick = {
                                 vm.amountState.value++
                                 vm.calcItemPrice()
@@ -216,19 +232,28 @@ private fun ItemSheetSurface(
                         ) {
                             Text(
                                 text = "+",
-                                style = MaterialTheme.typography.headlineMedium,
-                                //color = MaterialTheme.colorScheme.onPrimary
+                                style = MaterialTheme.typography.headlineSmall
                             )
                         }
                     }
+                    if(vm.proceedState.value)
                     TextButton(
-                        modifier = Modifier.padding(end=8.dp),
-                        onClick = { },
+                        modifier = Modifier.padding(start=16.dp, end=8.dp),
+                        onClick = {
+                            vm.onAdd(vm.getAsBasketList())
+                            vm.hideSheet(scope)
+                        },
+                        colors = ButtonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                            disabledContainerColor = MaterialTheme.colorScheme.primary,
+                            disabledContentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
                         content = {
                             val price: String = formatDec(vm.totalPriceState.value)
                             Text(
                                 text = "Add ($price ${item.currency})",
-                                style = MaterialTheme.typography.headlineMedium
+                                style = MaterialTheme.typography.headlineSmall
                             )
                         }
                     )
@@ -243,8 +268,7 @@ private fun ItemSheetSurface(
 
 @Composable
 private fun CancelButton(
-    onClick: () -> Unit = {},
-    onAdd: () -> Unit = {}
+    onClick: () -> Unit = {}
 ) {
     OutlinedIconButton(
         onClick = onClick

@@ -118,7 +118,16 @@ class MainActivity : ComponentActivity() {
 
                 val navController = rememberNavController()
 
-                val vmSheetItem: SheetItemViewModel = viewModel()
+                val vmBasket: BasketViewModel = viewModel {
+                    BasketViewModel(
+                        onBackClick = { navController.popBackStack() }
+                    )
+                }
+                val vmSheetItem: SheetItemViewModel = viewModel {
+                    SheetItemViewModel(
+                        onAdd = vmBasket::addItems
+                    )
+                }
                 val navItemList: List<NavPageViewModel> = listOf(
                     viewModel<HomeViewModel>(),
                     viewModel<SearchViewModel> {
@@ -130,15 +139,11 @@ class MainActivity : ComponentActivity() {
                     viewModel<OrdersViewModel>(),
                     viewModel<ProfileViewModel>()
                 )
-                val vmBasket: BasketViewModel = viewModel {
-                    BasketViewModel(
-                        onBackClick = { navController.popBackStack() }
-                    )
-                }
                 val vmNavMenu: NavMenuViewModel = viewModel {
                     NavMenuViewModel(
                         navItemList = navItemList,
-                        snackbarHostState = snackbarHostState
+                        snackbarHostState = snackbarHostState,
+                        onBasketClick = { navController.navigate(NavToBasket) }
                     )
                 }
 

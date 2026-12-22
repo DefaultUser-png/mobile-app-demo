@@ -121,7 +121,7 @@ private fun CompOrder(order: Order = Order()) {
                 )
             }
             Column() {
-                order.items.indices.forEach { i -> CompItem(order.items[i], "Eur") }
+                order.items.indices.forEach { i -> CompItem(order.items[i], order.currency) }
             }
         }
         HorizontalDivider(

@@ -205,7 +205,7 @@ fun ScreenPlace(vm: PlaceViewModel = viewModel{ PlaceViewModel(place = mutableSt
                                     }
 
                                     Row(
-                                        modifier = Modifier.padding(horizontal = 42.dp),
+                                        modifier = Modifier.padding(horizontal = 46.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Icon(
@@ -262,10 +262,12 @@ private fun CompCategory(category: Category = Category(), vm: PlaceViewModel) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 16.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Box(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .padding(bottom = 8.dp)
+                .fillMaxWidth(),
             contentAlignment = Alignment.CenterStart
         ) {
             Text(

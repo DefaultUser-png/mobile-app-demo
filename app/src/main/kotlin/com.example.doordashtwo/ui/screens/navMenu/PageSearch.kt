@@ -256,7 +256,7 @@ private fun CompItemType(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            modifier = Modifier.padding(start=4.dp, end=8.dp, top=10.dp, bottom=10.dp),
+            modifier = Modifier.padding(start=4.dp, end=8.dp, top=12.dp, bottom=12.dp),
             text = type.name,
             style = MaterialTheme.typography.titleMedium
         )

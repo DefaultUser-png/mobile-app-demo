@@ -144,6 +144,7 @@ BEGIN
 		2,
 		1,
 		1,
+		1,
 		'2026-12-09',
 		NULL
 	);
@@ -162,6 +163,7 @@ BEGIN
 	INSERT INTO orders VALUES (
 		DEFAULT,
 		2,
+		1,
 		1,
 		1,
 		'2026-12-10',

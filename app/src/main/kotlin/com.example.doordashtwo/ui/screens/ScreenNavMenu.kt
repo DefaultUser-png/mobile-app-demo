@@ -115,7 +115,7 @@ fun NavMenu(
                 ) {
                     IconButton(
                         modifier = Modifier.size(60.dp),
-                        onClick = {}
+                        onClick = vm.onBasketClick
                     ) {
                         Icon(
                             modifier = Modifier.size(36.dp),

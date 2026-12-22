@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -68,12 +69,12 @@ fun ScreenBasket(
         Column(
             modifier = Modifier.padding(innerPadding)
                 .fillMaxSize()
-                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .padding(vertical = 12.dp)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom=16.dp),
+                    .padding(start=8.dp, end=8.dp, bottom=16.dp),
                 contentAlignment = Alignment.CenterStart
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -105,9 +106,17 @@ fun ScreenBasket(
 
             }
 
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 20.dp)
+            ) {
                 items(vm.items.size) {
-                    index -> CompItem(vm.items[index], vm.currency.value)
+                    i -> CompItem(
+                        item = vm.items[i],
+                        currency = vm.currency.value,
+                        onRemoveClick = { vm.removeItem(i) }
+                    )
                 }
                 item {
                     Row(
@@ -115,8 +124,15 @@ fun ScreenBasket(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         TextButton(
-                            modifier = Modifier.padding(end=8.dp),
+                            modifier = Modifier.padding(end=12.dp),
+                            enabled = ( vm.items.isNotEmpty() ),
                             onClick = { vm.proceed() },
+                            colors = ButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary,
+                                disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
                             content = {
                                 Text(
                                     text = "Proceed",
@@ -124,8 +140,9 @@ fun ScreenBasket(
                                 )
                             }
                         )
+                        val price: String = formatDec(vm.sum.value)
                         Text(
-                            text = "Total cost: ${vm.sum.value} ${vm.currency.value}",
+                            text = "Total cost: $price ${vm.currency.value}",
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }
@@ -141,7 +158,7 @@ fun ScreenBasket(
 private fun CompItem(
     item: BasketItem = BasketItem(),
     currency: String = "Eur",
-    onRemove: (Int) -> Unit = {}
+    onRemoveClick: () -> Unit = {}
 ) {
     Column() {
         Box(
@@ -164,7 +181,7 @@ private fun CompItem(
                     style = MaterialTheme.typography.bodyLarge
                 )
                 TextButton(
-                    onClick = { onRemove(1) },
+                    onClick = onRemoveClick,
                     content = {
                         Text(
                             text = "x",

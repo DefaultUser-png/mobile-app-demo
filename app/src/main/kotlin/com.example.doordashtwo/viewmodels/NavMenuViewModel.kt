@@ -15,5 +15,6 @@ import com.example.doordashtwo.viewmodels.navPages.SearchViewModel
 class NavMenuViewModel (
     val navItemList: List<NavPageViewModel>,
     val snackbarHostState: SnackbarHostState = SnackbarHostState(),
-    val selectedIndex: MutableIntState = mutableIntStateOf(1)
+    val selectedIndex: MutableIntState = mutableIntStateOf(1),
+    val onBasketClick: () -> Unit = {}
 ): ViewModel()

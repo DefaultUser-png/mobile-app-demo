@@ -55,11 +55,13 @@ import kotlin.collections.forEach
 
 class SheetItemViewModel(
     val isVisible: MutableState<Boolean> = mutableStateOf(false),
-    val itemState: MutableState<Item?> = mutableStateOf(null)
+    val itemState: MutableState<Item?> = mutableStateOf(null),
+    val onAdd: (List<BasketItem>) -> Unit = {}
 ): ViewModel() {
     val amountState: MutableState<Int> = mutableIntStateOf(1)
     val curItemPriceState: MutableState<Int> = mutableIntStateOf(1)
     val totalPriceState: MutableState<Int> = mutableIntStateOf(1)
+    val proceedState: MutableState<Boolean> = mutableStateOf(false)
     val bonusesSelected: SnapshotStateList<SnapshotStateList<Int>> = mutableStateListOf()
     val traitsSelected: SnapshotStateList<SnapshotStateList<Int>> = mutableStateListOf()
 
@@ -102,6 +104,18 @@ class SheetItemViewModel(
         }
     }
 
+    fun canProceed(): Boolean {
+        for(menuId: Int in traitsSelected.indices) {
+            val opt: Options = itemState.value!!.traits[menuId]
+            if(opt.required && traitsSelected[menuId].isEmpty()) return false
+        }
+        for(menuId: Int in bonusesSelected.indices) {
+            val opt: OptionsBonus = itemState.value!!.bonuses[menuId]
+            if(opt.required && bonusesSelected[menuId].isEmpty()) return false
+        }
+        return true
+    }
+
 
     fun getAsBasketList(): List<BasketItem> {
         if(itemState.value == null) return listOf()
@@ -124,7 +138,7 @@ class SheetItemViewModel(
                 price = curItemPriceState.value,
                 discount = itemState.value!!.discount,
                 amount = amountState.value,
-                note = note
+                note = note.dropLast(1)
             )
         )
 
@@ -137,7 +151,7 @@ class SheetItemViewModel(
                         name = option.itmsName[bonusId],
                         price = option.itmsPrice[bonusId],
                         discount = option.discount,
-                        amount = 1,
+                        amount = amountState.value,
                         note = ""
                     )
                 )
@@ -239,6 +253,7 @@ class SheetItemViewModel(
                 )
                 curItemPriceState.value = itemState.value!!.price
                 totalPriceState.value = itemState.value!!.price
+                proceedState.value = canProceed()
             }
         }
     }

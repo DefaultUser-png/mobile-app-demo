@@ -198,6 +198,7 @@ CREATE TABLE orders (
 	id_order int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	client_id int REFERENCES users (id_user) NOT NULL,
 	deliverer_id int REFERENCES users (id_user) NOT NULL,
+	currency_id int REFERENCES currencies (id_currency) NOT NULL,
 	status_id int REFERENCES order_status (id_status) NOT NULL,
 	date_init date NOT NULL,
 	date_end date

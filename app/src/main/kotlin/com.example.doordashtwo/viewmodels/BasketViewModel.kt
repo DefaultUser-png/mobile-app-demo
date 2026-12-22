@@ -63,6 +63,13 @@ class BasketViewModel(
     fun clear() {
         items.clear()
         sum.value = 0
+        onBackClick()
+    }
+
+    fun removeItem(at: Int) {
+        sum.value -= items[at].price
+        items.removeAt(at)
+        if(items.isEmpty()) onBackClick()
     }
 
     fun addItems(list: List<BasketItem>) {
