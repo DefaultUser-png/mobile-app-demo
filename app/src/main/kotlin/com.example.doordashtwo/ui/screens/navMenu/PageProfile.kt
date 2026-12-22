@@ -43,7 +43,7 @@ import com.example.test.ic_logout
 
 @Preview(showBackground = true)
 @Composable
-fun PageProfile(modifier: Modifier = Modifier, vmPage: ProfileViewModel = ProfileViewModel()) {
+fun PageProfile(modifier: Modifier = Modifier, vm: ProfileViewModel = ProfileViewModel()) {
     AppTheme() {
         Surface(modifier = modifier) {
             Column(

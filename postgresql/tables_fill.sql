@@ -34,7 +34,7 @@ substr(md5(random()::text), 1, 32) AS pass_hash,
 FROM generate_series(1, 6);
 
 INSERT INTO currencies VALUES
-(DEFAULT, 'Eur'),
+(DEFAULT, '€'),
 (DEFAULT, '$');
 
 INSERT INTO countries VALUES

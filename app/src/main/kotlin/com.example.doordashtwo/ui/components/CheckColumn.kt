@@ -1,11 +1,13 @@
 package com.example.doordashtwo.ui.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
@@ -15,9 +17,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextDecoration
@@ -30,14 +34,21 @@ import java.lang.Math.ceilDiv
 
 @Preview(showBackground = true)
 @Composable
-fun CheckColumn(opts: Options = OptionsBonus(), currency: String = "Eur") {
+fun CheckColumn(
+    opts: Options = OptionsBonus(),
+    currency: String = "Eur",
+    selected: SnapshotStateList<Int> = mutableStateListOf(),
+    onItemClick: () -> Unit = {}
+) {
     Surface(modifier = Modifier.padding(top = 8.dp)) {
         Box(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.surfaceDim, RoundedCornerShape(8.dp))
         ) {
             Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp)
+                modifier = Modifier
+                    .padding(horizontal = 16.dp, vertical = 16.dp)
+                    .selectableGroup()
             ) {
                 Box(
                     modifier = Modifier.fillMaxWidth(),
@@ -62,20 +73,32 @@ fun CheckColumn(opts: Options = OptionsBonus(), currency: String = "Eur") {
                         modifier = Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.CenterStart
                     ) {
-                        var checked by remember { mutableStateOf(false) }
+                        /*
+                            00:10 // 22:12:2026
+
+                            I don't care if this could be made better,
+                            I'm leaving it at this
+                         */
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if(opts.multiple) {
                                 Checkbox(
-                                    checked = checked,
-                                    onCheckedChange = { checked = it }
+                                    checked = i in selected,
+                                    onCheckedChange = {
+                                        if(it) selected.add(i)
+                                        else selected.remove(i)
+                                        onItemClick()
+                                    }
                                 )
                             } else {
                                 RadioButton(
-                                    selected = false,
-                                    onClick = { }
+                                    selected = i in selected,
+                                    onClick = {
+                                        selected.clear()
+                                        selected.add(i)
+                                        onItemClick()
+                                    }
                                 )
                             }
-
 
                             Text(
                                 text = opts.itmsName[i],
@@ -94,7 +117,7 @@ fun CheckColumn(opts: Options = OptionsBonus(), currency: String = "Eur") {
                                     color = MaterialTheme.colorScheme.error
                                 )
                                 Text(
-                                    text = formatDec(opts.itmsPrice[i]) + currency,
+                                    text = formatDec(opts.itmsPrice[i]) + " $currency",
                                     style = MaterialTheme.typography.labelMedium.copy(
                                         textDecoration = TextDecoration.LineThrough
                                     ),
@@ -104,7 +127,7 @@ fun CheckColumn(opts: Options = OptionsBonus(), currency: String = "Eur") {
                         } else {
                             Text(
                                 modifier = Modifier.align(Alignment.CenterEnd),
-                                text = formatDec(opts.itmsPrice[i]) + currency,
+                                text = formatDec(opts.itmsPrice[i]) + " $currency",
                                 style = MaterialTheme.typography.bodyLarge
                             )
                         }

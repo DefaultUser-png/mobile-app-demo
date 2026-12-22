@@ -34,8 +34,10 @@ import androidx.navigation.toRoute
 import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.ui.screens.ItemSheet
 import com.example.doordashtwo.ui.screens.NavMenu
+import com.example.doordashtwo.ui.screens.ScreenBasket
 import com.example.doordashtwo.ui.screens.ScreenPlace
 import com.example.doordashtwo.ui.theme.AppTheme
+import com.example.doordashtwo.viewmodels.BasketViewModel
 import com.example.doordashtwo.viewmodels.NavMenuViewModel
 import com.example.doordashtwo.viewmodels.PlaceViewModel
 import com.example.doordashtwo.viewmodels.SheetItemViewModel
@@ -128,13 +130,17 @@ class MainActivity : ComponentActivity() {
                     viewModel<OrdersViewModel>(),
                     viewModel<ProfileViewModel>()
                 )
-                val vmNavMenu: NavMenuViewModel = viewModel() {
+                val vmBasket: BasketViewModel = viewModel {
+                    BasketViewModel(
+                        onBackClick = { navController.popBackStack() }
+                    )
+                }
+                val vmNavMenu: NavMenuViewModel = viewModel {
                     NavMenuViewModel(
                         navItemList = navItemList,
                         snackbarHostState = snackbarHostState
                     )
                 }
-
 
                 NavHost(
                     navController = navController,
@@ -147,7 +153,7 @@ class MainActivity : ComponentActivity() {
                     }
                 ) {
                     composable<NavToNavbar> {
-                        NavMenu(vmNavMenu)
+                        NavMenu(vmNavMenu, vmBasket.items.size)
                     }
                     composable<NavToPlace> {
                         val args = it.toRoute<NavToPlace>()
@@ -162,6 +168,10 @@ class MainActivity : ComponentActivity() {
                     }
                     composable<NavToPlaceExtra> {
                         val args = it.toRoute<NavToPlaceExtra>()
+                    }
+                    composable<NavToBasket> {
+                        //val args = it.toRoute<NavToBasket>()
+                        ScreenBasket(vmBasket)
                     }
                 }
 
@@ -211,3 +221,6 @@ data class NavToPlace(
 data class NavToPlaceExtra(
     val placeId: Int
 )
+
+@Serializable
+object NavToBasket
