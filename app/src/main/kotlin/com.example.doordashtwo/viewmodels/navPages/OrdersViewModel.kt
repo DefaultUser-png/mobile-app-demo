@@ -75,6 +75,7 @@ class OrdersViewModel(
                             deliverId = orderStr.getInt("deliverer_id"),
                             deliverName = orderStr.getString("deliverer_name"),
                             deliverSurname = orderStr.getString("deliverer_surname"),
+                            currency = orderStr.getString("currency"),
                             statusId = orderStr.getInt("status_id").toByte(),
                             dateInit = Date(2026, 12, 15),
                             dateEnd = null,

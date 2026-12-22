@@ -12,6 +12,10 @@ BEGIN
 				SELECT surname FROM users
 				WHERE users.id_user = orders.deliverer_id
 			),
+			'currency', (
+				SELECT sym FROM currencies
+				WHERE currencies.id_currency = orders.currency_id
+			),
 			'status_id', status_id,
 			'date_init', date_init,
 			'date_end', date_end,
