@@ -1,6 +1,5 @@
 package com.example.doordashtwo.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,53 +7,27 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.doordashtwo.common.DbDriver
 import com.example.doordashtwo.common.applyDiscount
 import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.data.BasketItem
-import com.example.doordashtwo.data.Order
-import com.example.doordashtwo.data.OrderItem
-import com.example.doordashtwo.dbAvailable
-import com.example.doordashtwo.ui.icons.ic_shopping_bag
-import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
 import com.example.doordashtwo.viewmodels.BasketViewModel
-import com.example.doordashtwo.viewmodels.navPages.OrdersViewModel
 import com.example.test.ic_arrow_back
-import org.json.JSONArray
-import org.json.JSONObject
-import java.net.URL
-import java.sql.Date
-import java.util.Currency
 
 @Preview(showBackground = true)
 @Composable

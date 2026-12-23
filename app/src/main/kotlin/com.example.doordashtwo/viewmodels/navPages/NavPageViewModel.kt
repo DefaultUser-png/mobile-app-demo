@@ -1,7 +1,5 @@
 package com.example.doordashtwo.viewmodels.navPages
 
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.ViewModel
 

@@ -1,10 +1,5 @@
 package com.example.doordashtwo.data
 
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.runtime.snapshots.SnapshotStateMap
-
 data class Place (
     val id: Int = 1,
     val name: String = "Place",

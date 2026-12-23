@@ -6,19 +6,15 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.doordashtwo.common.DbDriver
-import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.common.runOrLoad
 import com.example.doordashtwo.data.Order
 import com.example.doordashtwo.data.OrderItem
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
-import kotlinx.datetime.LocalDateTime
 import org.json.JSONArray
 import org.json.JSONObject
-import java.sql.Date
 import java.sql.Timestamp
 import java.text.SimpleDateFormat
-import java.time.format.DateTimeFormatter
 import java.util.concurrent.Executors
 
 /*

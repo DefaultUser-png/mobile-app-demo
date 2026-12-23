@@ -23,7 +23,6 @@ import coil.compose.AsyncImage
 import com.example.doordashtwo.common.applyDiscount
 import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.data.SearchItem
-import java.lang.Math.ceilDiv
 
 @Preview(showBackground = true)
 @Composable

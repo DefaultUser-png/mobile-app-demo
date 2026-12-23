@@ -18,14 +18,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -146,9 +143,7 @@ fun ScreenPlace(vm: PlaceViewModel = viewModel{ PlaceViewModel(place = mutableSt
                                     .padding(horizontal = 16.dp, vertical = 16.dp)
                             ) {
                                 Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                    //.padding(horizontal = 18.dp, vertical = 12.dp),
+                                    modifier = Modifier.fillMaxWidth()
                                 ) {
                                     if (place!!.imageLogoLink.isNotEmpty()) {
                                         AsyncImage(
@@ -176,7 +171,8 @@ fun ScreenPlace(vm: PlaceViewModel = viewModel{ PlaceViewModel(place = mutableSt
                                         )
                                         Text(
                                             text = "More info >",
-                                            style = MaterialTheme.typography.bodyMedium
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
                                 }

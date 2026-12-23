@@ -1,7 +1,6 @@
 package com.example.doordashtwo.common
 
 import java.net.URL
-import kotlin.jvm.javaClass
 
 fun runOrLoad(runQuery: () -> String, fallbackJson: String): String? {
     if (DbDriver.enabled) {

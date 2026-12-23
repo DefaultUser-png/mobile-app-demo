@@ -25,8 +25,6 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.doordashtwo.ui.icons.ic_account_circle
-import com.example.doordashtwo.ui.icons.ic_account_circle_fill
 import com.example.doordashtwo.ui.icons.ic_credit_card
 import com.example.doordashtwo.ui.icons.ic_edit
 import com.example.doordashtwo.ui.icons.ic_favorite
@@ -38,7 +36,6 @@ import com.example.doordashtwo.ui.theme.AppTheme
 import com.example.doordashtwo.viewmodels.navPages.ProfileViewModel
 import com.example.test.ic_chevron_right
 import com.example.test.ic_logout
-
 
 
 @Preview(showBackground = true)
@@ -56,7 +53,7 @@ fun PageProfile(modifier: Modifier = Modifier, vm: ProfileViewModel = ProfileVie
                         modifier = Modifier.align(Alignment.CenterStart),
                         text = "My Profile",
                         style = MaterialTheme.typography.headlineSmall
-                    );
+                    )
                     IconButton(
                         modifier = Modifier.align(Alignment.CenterEnd),
                         onClick = {}
@@ -66,8 +63,8 @@ fun PageProfile(modifier: Modifier = Modifier, vm: ProfileViewModel = ProfileVie
                             contentDescription = null
                         )
                     }
-                };
-                AccountBadge();
+                }
+                AccountBadge()
                 Text(
                     modifier = Modifier.padding(bottom=4.dp),
                     text = "Account",

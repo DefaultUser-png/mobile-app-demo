@@ -1,6 +1,5 @@
 package com.example.doordashtwo.data
 
-import java.sql.Date
 import java.sql.Timestamp
 
 data class Order(
