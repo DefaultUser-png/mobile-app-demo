@@ -10,7 +10,7 @@ A CRUD Android application prototype for food delivery. Features item searching,
 - [x] PKV
 - [ ] TST
 - [x] SDK
-- [ ] Prototype (missing order placement)
+- [x] Prototype
 ---
 
 ## Project structure
@@ -46,7 +46,7 @@ Recommended setup:
 * Gradle build system (comes with Android Studio)
 
 ## PostgreSQL database
-The application connects to the Postgres database using a config file from: `app/src/main/resources/dbconfig.json`. A config must be made manually using the following template:
+The prototype connects directly to the Postgres database (unsafe!!!) using a config file from: `app/src/main/resources/dbconfig.json`. A config must be made manually using the following template:
 ```
 {
   "DB_HOST": "<host address>",
@@ -56,14 +56,6 @@ The application connects to the Postgres database using a config file from: `app
   "USR_PASS": "<user password>"
 }
 ```
-PostgreSQL connection can be tested using a unit test found at `app/src/test/kotlin/com.example.doordashtwo`.
-
-> [!NOTE]
-> If connection fails, the application uses placeholder data instead. Edit `example_*.json` files at `app/src/main/resources/` to change placeholder items.
-
 ## A complete config file to the hosted database can be found in the Google Drive folder for documentation.
 
 Steps for manual database reproduction can be found in `/postgres folder.`
-
-> [!WARNING]
-> In-app database connection under `localhost` (using `adb reverse` command) and `10.0.2.2` have not been tested.
