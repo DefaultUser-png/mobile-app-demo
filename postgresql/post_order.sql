@@ -26,7 +26,7 @@ BEGIN
 		o.deliverer_id,
 		o.currency_id,
 		1 as status_id,
-		current_date as date_init,
+		current_timestamp as date_init,
 		null as date_end
 	FROM jsonb_to_record(data) AS o(
 		client_id int,

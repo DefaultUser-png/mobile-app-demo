@@ -1,6 +1,7 @@
 package com.example.doordashtwo.data
 
 import java.sql.Date
+import java.sql.Timestamp
 
 data class Order(
     val orderId: Int = 1,
@@ -9,7 +10,7 @@ data class Order(
     val deliverSurname: String = "Surname",
     val currency: String = "Eur",
     val statusId: Byte = 1,
-    val dateInit: Date = Date(2026, 12, 15),
-    val dateEnd: Date? = null,
+    val timestampInit: Timestamp = Timestamp(0, 0, 0, 0, 0, 0, 0),
+    val timestampEnd: Timestamp? = null,
     val items: List<OrderItem> = listOf(OrderItem(), OrderItem())
 )

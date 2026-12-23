@@ -162,7 +162,7 @@ BEGIN
 		1,
 		1,
 		1,
-		'2026-12-09',
+		current_timestamp,
 		NULL
 	);
 

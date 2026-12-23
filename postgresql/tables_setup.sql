@@ -200,8 +200,8 @@ CREATE TABLE orders (
 	deliverer_id int REFERENCES users (id_user) NOT NULL,
 	currency_id int REFERENCES currencies (id_currency) NOT NULL,
 	status_id int REFERENCES order_status (id_status) NOT NULL,
-	date_init date NOT NULL,
-	date_end date
+	date_init timestamp NOT NULL,
+	date_end timestamp
 );
 
 -- Bonus items are treated just like normal items

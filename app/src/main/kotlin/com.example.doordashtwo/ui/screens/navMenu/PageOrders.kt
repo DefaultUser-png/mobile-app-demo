@@ -1,16 +1,21 @@
 package com.example.doordashtwo.ui.screens.navMenu
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -21,17 +26,23 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.doordashtwo.common.DbDriver
+import com.example.doordashtwo.common.applyDiscount
+import com.example.doordashtwo.common.formatDec
 import com.example.doordashtwo.data.Order
 import com.example.doordashtwo.data.OrderItem
 import com.example.doordashtwo.dbAvailable
+import com.example.doordashtwo.ui.icons.ic_help
+import com.example.doordashtwo.ui.icons.ic_schedule
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
 import com.example.doordashtwo.viewmodels.navPages.OrdersViewModel
@@ -39,6 +50,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URL
 import java.sql.Date
+import java.text.SimpleDateFormat
 
 @Preview(showBackground = true)
 @Composable
@@ -62,7 +74,7 @@ fun PageOrders(modifier: Modifier = Modifier, vm: OrdersViewModel = viewModel())
                 onRefresh = { vm.getOrders() }
             ) {
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    items(vm.orders.size) { index -> CompOrder(vm.orders[index]) }
+                    items(vm.orders.size) { index -> CompOrder(vm.orders[index], vm.sdf) }
                 }
             }
         }
@@ -99,30 +111,65 @@ private fun ButtonGroup() {
 
 @Preview(showBackground = true)
 @Composable
-private fun CompOrder(order: Order = Order()) {
+private fun CompOrder(order: Order = Order(), sdf: SimpleDateFormat = SimpleDateFormat()) {
     Column() {
-        Text(
-            text = "#${order.orderId}",
-            style = MaterialTheme.typography.headlineSmall
-        )
-        Row() {
-            Column(modifier = Modifier.padding(end=40.dp)) {
+        Box(
+            modifier = Modifier
+                .padding(bottom = 12.dp)
+                .fillMaxWidth(),
+            contentAlignment = Alignment.CenterStart
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
-                    text = "Hesburger",
-                    style = MaterialTheme.typography.bodyMedium
+                    modifier = Modifier.padding(end=10.dp),
+                    text = "#${order.orderId}",
+                    style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
-                    text = "Started: ${order.dateInit}",
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Text(
-                    text = "Status: Pending",
-                    style = MaterialTheme.typography.bodyMedium
+                    text = "${sdf.format(order.timestampInit)}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Column() {
-                order.items.indices.forEach { i -> CompItem(order.items[i], order.currency) }
+
+            Row (
+                modifier = Modifier.align(Alignment.CenterEnd),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    modifier = Modifier.padding(end=4.dp),
+                    text = "Pending",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Icon(
+                    modifier = Modifier.size(22.dp),
+                    imageVector = ic_schedule,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
+        }
+        var total: Int = 0
+        order.items.indices.forEach {
+            i ->
+            CompItem(order.items[i], order.currency)
+            total += order.items[i].price
+        }
+        Box(
+            modifier = Modifier
+                .padding(top = 12.dp)
+                .fillMaxWidth(),
+            contentAlignment = Alignment.CenterEnd
+        ) {
+            val price: String = formatDec(total)
+            Text(
+                modifier = Modifier.padding(end=8.dp),
+                text = "Total: $price ${order.currency}",
+                style = MaterialTheme.typography.bodyLarge
+            )
         }
         HorizontalDivider(
             modifier = Modifier.padding(top = 6.dp, bottom = 16.dp),
@@ -136,14 +183,29 @@ private fun CompOrder(order: Order = Order()) {
 // Todo
 @Composable
 private fun CompItem(item: OrderItem, currency: String) {
-    Column() {
-        Row() {
+    Column(modifier = Modifier.padding(vertical = 6.dp)) {
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.CenterStart
+        ) {
             val itemName: String = if(item.amount > 1) "${item.name} x${item.amount}" else item.name
             Text(
                 modifier = Modifier.padding(end=8.dp),
-                text = "\u2022  $itemName - ${item.price} $currency",
-                style = MaterialTheme.typography.bodyMedium
+                text = "\u2022  $itemName",
+                style = MaterialTheme.typography.bodyLarge
             )
+            Row (
+                modifier = Modifier.align(Alignment.CenterEnd),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val price: String = formatDec(item.price)
+                Text(
+                    modifier = Modifier.padding(end=8.dp),
+                    text = "$price $currency",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
         if(item.note.isNotEmpty() && item.note != "null") {
             Text(

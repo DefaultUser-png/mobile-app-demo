@@ -12,9 +12,13 @@ import com.example.doordashtwo.data.Order
 import com.example.doordashtwo.data.OrderItem
 import com.example.doordashtwo.ui.icons.ic_shopping_bag
 import com.example.doordashtwo.ui.icons.ic_shopping_bag_fill
+import kotlinx.datetime.LocalDateTime
 import org.json.JSONArray
 import org.json.JSONObject
 import java.sql.Date
+import java.sql.Timestamp
+import java.text.SimpleDateFormat
+import java.time.format.DateTimeFormatter
 import java.util.concurrent.Executors
 
 /*
@@ -35,6 +39,7 @@ class OrdersViewModel(
 ) {
     private val executor = Executors.newSingleThreadExecutor()
     private val handler = Handler(Looper.getMainLooper())
+    val sdf: SimpleDateFormat = SimpleDateFormat()
     val orders: SnapshotStateList<Order> = mutableStateListOf()
 
     fun getOrders() {
@@ -57,13 +62,14 @@ class OrdersViewModel(
                         items.add(
                             OrderItem(
                                 name = itemStr.getString("name"),
-                                price = formatDec(itemStr.getInt("price")),
+                                price = itemStr.getInt("price"),
                                 amount = itemStr.getInt("amount"),
                                 note = itemStr.getString("note")
                             )
                         )
                     }
 
+                    val time: String = orderStr.getString("date_init").replaceFirst('T', ' ')
                     orders.add(
                         Order(
                             orderId = orderStr.getInt("order_id"),
@@ -72,8 +78,8 @@ class OrdersViewModel(
                             deliverSurname = orderStr.getString("deliverer_surname"),
                             currency = orderStr.getString("currency"),
                             statusId = orderStr.getInt("status_id").toByte(),
-                            dateInit = Date(2026, 12, 15),
-                            dateEnd = null,
+                            timestampInit = Timestamp.valueOf(time),
+                            timestampEnd = null,
                             items = items
                         )
                     )

@@ -217,8 +217,6 @@ private fun CompItem(
                     }
                 )
             }
-
-
         }
         if(item.note.isNotEmpty()) {
             Text(
