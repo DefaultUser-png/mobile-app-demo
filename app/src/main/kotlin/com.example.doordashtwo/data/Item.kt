@@ -5,7 +5,7 @@ data class Item (
     val name: String = "Placeholder",
     val desc: String = "Words words",
     val disclaimer: String = "Contains something something allergic",
-    val currency: String = "Eur",
+    val currency: String = "€",
     val price: Int = 2075,
     val discount: Byte = 30,
     val tagId: Byte = FoodLabel.NEW.ordinal.toByte(),

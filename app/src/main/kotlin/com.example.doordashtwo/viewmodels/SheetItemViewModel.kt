@@ -219,6 +219,7 @@ class SheetItemViewModel(
                     name = item.getString("name"),
                     desc = item.getString("desc"),
                     disclaimer = item.getString("disclaimer"),
+                    currency = item.getString("currency"),
                     price = item.getInt("price"),
                     discount = item.optInt("discount", 0).toByte(),
                     tagId = item.optInt("tag_id", 0).toByte(),

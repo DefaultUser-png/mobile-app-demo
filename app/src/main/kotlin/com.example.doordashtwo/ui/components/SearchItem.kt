@@ -55,14 +55,12 @@ fun SearchItem(item: SearchItem = SearchItem(), currency: String = "Eur", onClic
             Row(modifier = Modifier.padding(top=4.dp)) {
                 Text(
                     modifier = Modifier.padding(end=4.dp),
-                    text = formatDec(
-                        applyDiscount(item.price, item.discount)
-                    ) + " " + currency,
+                    text = "${formatDec(applyDiscount(item.price, item.discount))} $currency",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.error
                 )
                 Text(
-                    text = formatDec(item.price) + currency,
+                    text = "${formatDec(item.price)} $currency",
                     style = MaterialTheme.typography.labelMedium.copy(
                         textDecoration = TextDecoration.LineThrough
                     ),
@@ -72,7 +70,7 @@ fun SearchItem(item: SearchItem = SearchItem(), currency: String = "Eur", onClic
         } else {
             Text(
                 modifier = Modifier.padding(top=4.dp),
-                text = formatDec(item.price) + currency,
+                text = "${formatDec(item.price)} $currency",
                 style = MaterialTheme.typography.labelMedium
             )
         }

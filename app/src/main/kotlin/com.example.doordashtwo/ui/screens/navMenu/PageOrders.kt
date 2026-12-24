@@ -148,19 +148,19 @@ private fun CompOrder(order: Order = Order(), sdf: SimpleDateFormat = SimpleDate
             total += order.items[i].price
         }
         if(order.items.size > 1)
-        Box(
-            modifier = Modifier
-                .padding(top = 12.dp)
-                .fillMaxWidth(),
-            contentAlignment = Alignment.CenterEnd
-        ) {
-            val price: String = formatDec(total)
-            Text(
-                modifier = Modifier.padding(end=8.dp),
-                text = "Total: $price ${order.currency}",
-                style = MaterialTheme.typography.bodyLarge
-            )
-        }
+            Box(
+                modifier = Modifier
+                    .padding(top = 12.dp)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.CenterEnd
+            ) {
+                val price: String = formatDec(total)
+                Text(
+                    modifier = Modifier.padding(end=8.dp),
+                    text = "Total: $price ${order.currency}",
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
         HorizontalDivider(
             modifier = Modifier.padding(top = 8.dp, bottom = 18.dp),
             thickness = 2.dp
