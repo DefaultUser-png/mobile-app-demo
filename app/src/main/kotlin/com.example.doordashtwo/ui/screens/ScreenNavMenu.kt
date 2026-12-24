@@ -8,6 +8,8 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -95,15 +97,24 @@ fun NavMenu(
                         .padding(bottom = 12.dp, end = 12.dp),
                     badge = {
                         Badge(
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(22.dp)
                         ) {
-                            Text(basketSize.toString())
+                            val text: String
+                            if(basketSize > 9) text = "9+"
+                            else text = basketSize.toString()
+                            Text(text)
                         }
                     }
                 ) {
                     IconButton(
                         modifier = Modifier.size(60.dp),
-                        onClick = vm.onBasketClick
+                        onClick = vm.onBasketClick,
+                        colors = IconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            disabledContainerColor = MaterialTheme.colorScheme.surface,
+                            disabledContentColor = MaterialTheme.colorScheme.onSurface
+                        )
                     ) {
                         Icon(
                             modifier = Modifier.size(36.dp),

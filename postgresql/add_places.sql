@@ -178,7 +178,7 @@ INSERT INTO _riga_food
     (code, slot, category, title, price, discount, popular, description, disclaimer, photo)
 VALUES
     -- Hesburger (Origo)
-    ('hes', 1, 'Large meals', 'Large cheeseburger meal', 4.80, NULL, TRUE,
+    ('hes', 1, 'Large meals', 'Large cheeseburger meal', 4.80, 10, TRUE,
      'Beef cheeseburger with large fries and a 500 ml drink.', NULL,
      'https://imageproxy.wolt.com/assets/6a0463da5311d3f37cb359f4?w=640'),
     ('hes', 2, 'Large meals', 'Large double cheeseburger meal', 8.75, NULL, TRUE,
@@ -216,10 +216,10 @@ VALUES
      'https://imageproxy.wolt.com/assets/683973a12c97c6c5c80ccf32?w=640'),
 
     -- Domino's Pizza (Valdemāra)
-    ('dom', 1, 'Pizza deals', 'Medium pizza and drink', 11.55, NULL, TRUE,
+    ('dom', 1, 'Pizza deals', 'Medium pizza and drink', 11.55, 25, TRUE,
      'One medium pizza with a choice of 330 ml soft drink.', 'Includes €0.40 for packaging.',
      'https://imageproxy.wolt.com/assets/6a883612ce8f9e033b6bdc57?w=640'),
-    ('dom', 2, 'Pizza deals', 'Large pizza and two drinks', 14.55, NULL, TRUE,
+    ('dom', 2, 'Pizza deals', 'Large pizza and two drinks', 14.55, 10, TRUE,
      'Choose a large pizza, its crust and two 330 ml drinks.', 'Includes €0.40 for packaging.',
      'https://imageproxy.wolt.com/assets/6a883622ce8f9e033b6bdc5b?w=640'),
     ('dom', 3, 'Pizza deals', 'Classic Duo Combo', 27.12, NULL, FALSE,
@@ -254,7 +254,7 @@ VALUES
      'https://imageproxy.wolt.com/assets/6a8d5a2b75cd8ef390191bdc?w=640'),
 
     -- KFC (Krasta)
-    ('kfc', 1, 'Large meals', 'Fillet Burger meal', 8.40, NULL, TRUE,
+    ('kfc', 1, 'Large meals', 'Fillet Burger meal', 8.40, 10, TRUE,
      'Original Recipe chicken burger with large fries and a bottled drink.', 'Bottle deposit of €0.10 excluded.',
      'https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e61a4718-28a9-11ef-8616-2681b63bfc51_fillet_20burger_20meal.jpg?w=640'),
     ('kfc', 2, 'Large meals', 'Kentucky Gold Grander meal', 10.95, NULL, TRUE,
@@ -266,7 +266,7 @@ VALUES
     ('kfc', 4, 'Chicken burgers', 'Fillet Burger', 4.40, NULL, TRUE,
      'Breaded chicken fillet in a sesame bun with lettuce and sauce.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/5b0bbd177b1c0f000ba47c51/9081aa9a-86fe-11ef-8326-3655c4fe01ee_fillet_20burger.jpg?w=640'),
-    ('kfc', 5, 'Chicken burgers', 'Kentucky Gold Grander', 6.95, NULL, FALSE,
+    ('kfc', 5, 'Chicken burgers', 'Kentucky Gold Grander', 6.95, 15, FALSE,
      'Chicken fillet, bacon, cheddar, cucumber and lettuce with Kentucky Gold sauce.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/5fb3c9dd08221d8730bfd13c/e6b24e00-28a9-11ef-8616-2681b63bfc51_kg_20grander.png?w=640'),
     ('kfc', 6, 'Chicken', 'Hot Wings (5 pcs)', 6.55, NULL, FALSE,
@@ -304,7 +304,7 @@ VALUES
     ('lido', 4, 'Main dishes', 'Cabbage roll with sauce', 3.10, NULL, TRUE,
      'Cabbage wrapped around pork and rice, served with a creamy tomato sauce.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/5fb76debc349a1ccda6a9742/fa4d1340-3ed8-11f1-bdfa-a23a23305009_k_c4_81postu_20t_c4_abtenis.jpg?w=640'),
-    ('lido', 5, 'Main dishes', 'Pork shashlik', 5.00, NULL, TRUE,
+    ('lido', 5, 'Main dishes', 'Pork shashlik', 5.00, 25, TRUE,
      'One portion of marinated grilled pork.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/5da70af5d866c7d815d1584f/e849e54c-3ee2-11f1-ab34-deaa9e199d79_c_c5_abkga_c4_bcas_20_c5_a1a_c5_a1liks.jpg?w=640'),
     ('lido', 6, 'Main dishes', 'Chicken pilaf', 4.25, NULL, TRUE,
@@ -330,7 +330,7 @@ VALUES
      'https://imageproxy.wolt.com/menu/menu-images/659d03376bf919e6baa2999b/b1d2739a-3ee1-11f1-bed7-227f09dbe766_dz_c4_93rve_c5_86u_20dz_c4_93riens.jpg?w=640'),
 
     -- Big Bad Bagels (Vecrīga)
-    ('bagel', 1, 'Breakfast bagels', 'Bacon in Mexico', 9.50, NULL, TRUE,
+    ('bagel', 1, 'Breakfast bagels', 'Bacon in Mexico', 9.50, 10, TRUE,
      'Fried egg and bacon with cream cheese and spicy guacamole.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/64db384b3e53a6199d5d9853/ae38fb62-06af-11ef-a575-ee68fe942042_bekons_meksika_.jpg?w=640'),
     ('bagel', 2, 'Breakfast bagels', 'Breakfast bacon bagel', 9.00, NULL, TRUE,
@@ -371,10 +371,10 @@ VALUES
     ('aus', 1, 'Kebab meals', 'Small beef wrap meal', 8.90, NULL, FALSE,
      'Small beef kebab in lavash, medium fries, a dip and a drink.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/59fa130efce415000bf2b450/2317ef06-715c-11f1-9413-a6ad068fd645_lav.kompl.m.jpg?w=640'),
-    ('aus', 2, 'Kebab meals', 'Large beef wrap meal', 11.80, NULL, FALSE,
+    ('aus', 2, 'Kebab meals', 'Large beef wrap meal', 11.80, 15, FALSE,
      'Large beef kebab in lavash with large fries, a dip and a drink.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/59fa130efce415000bf2b450/23168544-715c-11f1-9413-a6ad068fd645_lav.kompl.l.jpg?w=640'),
-    ('aus', 3, 'Kebab meals', 'Large beef kebab bun meal', 11.80, NULL, FALSE,
+    ('aus', 3, 'Kebab meals', 'Large beef kebab bun meal', 11.80, 15, FALSE,
      'Beef kebab in a bun with large fries, a dip and a drink.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/59fa130efce415000bf2b450/23193212-715c-11f1-9413-a6ad068fd645_maize.jpg?w=640'),
     ('aus', 4, 'Lavash wraps', 'Beef kebab wrap (M)', 8.00, NULL, FALSE,
@@ -406,7 +406,7 @@ VALUES
      'https://imageproxy.wolt.com/menu/menu-images/59fa130efce415000bf2b450/11474f78-2894-11ef-a5a1-aa8d1020278e_sirs_20skeivs.jpg?w=640'),
 
     -- Street Food Points
-    ('street', 1, 'Combo meals', 'Kebab City Combo', 16.00, NULL, TRUE,
+    ('street', 1, 'Combo meals', 'Kebab City Combo', 16.00, 20, TRUE,
      'Large mixed-meat kebab, fries and a drink. Choose the bread and sauce.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/5e78843f5576e445199f4a81/a9095658-2298-11f1-be93-064df22abd25_74610d49_d337_4b7e_9d36_8bf10273cb61.jpg?w=640'),
     ('street', 2, 'Combo meals', 'Japan Bowl Yoshino Combo', 12.20, NULL, TRUE,
@@ -415,7 +415,7 @@ VALUES
     ('street', 3, 'Combo meals', 'Pizza Italia Combo', 14.50, NULL, FALSE,
      'One 32 cm pizza with a soft drink.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/5e78843f5576e445199f4a81/a90e299e-2298-11f1-be93-064df22abd25_cb3526c9_8102_4acc_884b_82bbc0356bb7.jpg?w=640'),
-    ('street', 4, 'Combo meals', 'Panino XXL Combo', 16.50, NULL, TRUE,
+    ('street', 4, 'Combo meals', 'Panino XXL Combo', 16.50, 20, TRUE,
      'An oversized cheeseburger or kebab panino with fries and a drink.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/5e78843f5576e445199f4a81/a90f54cc-2298-11f1-be93-064df22abd25_8fd4d855_ebc8_4969_b632_e771048836d8.jpg?w=640'),
     ('street', 5, 'Combo meals', 'Wrap Combo', 15.50, NULL, FALSE,
@@ -482,7 +482,7 @@ VALUES
      'https://imageproxy.wolt.com/assets/6944e446d07ddbce97c78b11?w=640'),
 
     -- Sakura Sushi & Grill
-    ('sakura', 1, 'Sushi sets', 'Classic set (24 pcs)', 20.54, NULL, TRUE,
+    ('sakura', 1, 'Sushi sets', 'Classic set (24 pcs)', 20.54, 10, TRUE,
      'Eight pieces each of Philadelphia Classic, California and Black Samurai.', NULL,
      'https://imageproxy.wolt.com/assets/6b225ef73a575000d8ebfa5b?w=640'),
     ('sakura', 2, 'Sushi sets', 'Easy Mix set (24 pcs)', 19.58, NULL, FALSE,
@@ -523,7 +523,7 @@ VALUES
     ('arbooz', 1, 'Bento cakes', 'White Velvet bento cake', 24.00, NULL, TRUE,
      'A small cake for two with raspberries and cream cheese frosting.', 'Decoration colours may vary.',
      'https://imageproxy.wolt.com/assets/68b5ac533c27c30f791b39b1?w=640'),
-    ('arbooz', 2, 'Bento cakes', 'Chocolate bento cake', 24.00, NULL, TRUE,
+    ('arbooz', 2, 'Bento cakes', 'Chocolate bento cake', 24.00, 15, TRUE,
      'A two-person chocolate cake filled with chocolate mousse.', NULL,
      'https://imageproxy.wolt.com/menu/menu-images/5c05521f40b520000a99a426/151f6296-3019-11ec-96af-b257c9e10b9d_53726b4a_c9a2_45be_ab4a_a6d646bb3ddb.jpeg?w=640'),
     ('arbooz', 3, 'Bento cakes', 'Lemon bento cake', 24.00, NULL, TRUE,

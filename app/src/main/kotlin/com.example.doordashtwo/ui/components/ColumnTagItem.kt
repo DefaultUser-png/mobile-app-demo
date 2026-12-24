@@ -16,14 +16,16 @@ import com.example.doordashtwo.data.SearchItem
 fun ColumnTagItem(item: SearchItem = SearchItem()) {
     Column(
         modifier = Modifier.padding(start = 4.dp, top = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalAlignment = Alignment.Start,
     ) {
-        if (item.tagId > 0)
+        if (item.tagId > 1) {
+            val id: Int = item.tagId.toInt() - 2
             TagItem(
-                text = FoodLabel.entries[item.tagId.toInt()].text,
-                colorBg = FoodLabel.entries[item.tagId.toInt()].color,
+                text = FoodLabel.entries[id].text,
+                colorBg = FoodLabel.entries[id].color,
                 colorText = Color.DarkGray
             )
+        }
         if (item.discount != 0.toByte()) {
             TagItem(
                 text = "-" + item.discount.toString() + "%",

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.HorizontalDivider
@@ -145,9 +146,12 @@ private fun CompItem(
         ) {
             val itemName: String = if(item.amount > 1) "${item.name} x${item.amount}" else item.name
             Text(
-                modifier = Modifier.padding(end=8.dp),
+                modifier = Modifier
+                    .padding(end=8.dp)
+                    .width(220.dp),
                 text = "\u2022  $itemName",
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
+                softWrap = true
             )
             Row (
                 modifier = Modifier.align(Alignment.CenterEnd),
@@ -193,10 +197,13 @@ private fun CompItem(
         }
         if(item.note.isNotEmpty()) {
             Text(
-                modifier = Modifier.padding(bottom=8.dp),
+                modifier = Modifier
+                    .padding(bottom=8.dp)
+                    .width(220.dp),
                 text = item.note,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                softWrap = true
             )
         }
     }

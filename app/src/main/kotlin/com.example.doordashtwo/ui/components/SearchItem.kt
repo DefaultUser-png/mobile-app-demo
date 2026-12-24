@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,8 +28,8 @@ import com.example.doordashtwo.data.SearchItem
 fun SearchItem(item: SearchItem = SearchItem(), currency: String = "Eur", onClick: () -> Unit = {}) {
     Column(
         modifier = Modifier
-            .padding(bottom=24.dp, end=12.dp)
-            .width(136.dp)
+            .padding(bottom=12.dp, end=12.dp)
+            .size(136.dp, 200.dp)
             .clickable(
                 enabled = true,
                 onClick = onClick
@@ -52,16 +51,8 @@ fun SearchItem(item: SearchItem = SearchItem(), currency: String = "Eur", onClic
                 ) { ColumnTagItem(item) }
             }
         }
-        Text(
-            modifier = Modifier.padding(top=4.dp),
-            text = item.name,
-            style = MaterialTheme.typography.labelLarge,
-            softWrap = true,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
         if(item.discount != 0.toByte()) {
-            Row() {
+            Row(modifier = Modifier.padding(top=4.dp)) {
                 Text(
                     modifier = Modifier.padding(end=4.dp),
                     text = formatDec(
@@ -80,10 +71,17 @@ fun SearchItem(item: SearchItem = SearchItem(), currency: String = "Eur", onClic
             }
         } else {
             Text(
+                modifier = Modifier.padding(top=4.dp),
                 text = formatDec(item.price) + currency,
                 style = MaterialTheme.typography.labelMedium
             )
         }
-
+        Text(
+            text = item.name,
+            style = MaterialTheme.typography.labelLarge,
+            softWrap = true,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }

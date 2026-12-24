@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -143,9 +144,10 @@ private fun CompOrder(order: Order = Order(), sdf: SimpleDateFormat = SimpleDate
         var total: Int = 0
         order.items.indices.forEach {
             i ->
-            CompItem(order.items[i], order.currency)
+            CompItem(order.items[i], order.currency, order.items.size == 1)
             total += order.items[i].price
         }
+        if(order.items.size > 1)
         Box(
             modifier = Modifier
                 .padding(top = 12.dp)
@@ -170,7 +172,7 @@ private fun CompOrder(order: Order = Order(), sdf: SimpleDateFormat = SimpleDate
 
 // Todo
 @Composable
-private fun CompItem(item: OrderItem, currency: String) {
+private fun CompItem(item: OrderItem, currency: String, onlyItem: Boolean) {
     Column(modifier = Modifier.padding(vertical = 6.dp)) {
         Box(
             modifier = Modifier.fillMaxWidth(),
@@ -178,9 +180,12 @@ private fun CompItem(item: OrderItem, currency: String) {
         ) {
             val itemName: String = if(item.amount > 1) "${item.name} x${item.amount}" else item.name
             Text(
-                modifier = Modifier.padding(end=8.dp),
+                modifier = Modifier
+                    .padding(end=8.dp)
+                    .width(280.dp),
                 text = "\u2022  $itemName",
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
+                softWrap = true
             )
             Row (
                 modifier = Modifier.align(Alignment.CenterEnd),
@@ -191,15 +196,22 @@ private fun CompItem(item: OrderItem, currency: String) {
                     modifier = Modifier.padding(end=8.dp),
                     text = "$price $currency",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color =
+                        if(onlyItem) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
                 )
             }
         }
         if(item.note.isNotEmpty() && item.note != "null") {
             Text(
+                modifier = Modifier.width(280.dp),
                 text = item.note,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                softWrap = true
             )
         }
     }

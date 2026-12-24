@@ -55,13 +55,22 @@ fun CheckColumn(
                         style = MaterialTheme.typography.titleMedium
                     )
                     if (opts.required)
-                        TagItem(
-                            modifier = Modifier.align(Alignment.CenterEnd),
-                            text = "Required",
-                            colorBg = MaterialTheme.colorScheme.primary,
-                            colorText = MaterialTheme.colorScheme.onPrimary,
-                            style = MaterialTheme.typography.bodyMedium
-                        )
+                        if (selected.isEmpty())
+                            TagItem(
+                                modifier = Modifier.align(Alignment.CenterEnd),
+                                text = "Required",
+                                colorBg = MaterialTheme.colorScheme.error,
+                                colorText = MaterialTheme.colorScheme.onError,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        else
+                            TagItem(
+                                modifier = Modifier.align(Alignment.CenterEnd),
+                                text = "Required",
+                                colorBg = MaterialTheme.colorScheme.primary,
+                                colorText = MaterialTheme.colorScheme.onPrimary,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
                 }
 
                 /*

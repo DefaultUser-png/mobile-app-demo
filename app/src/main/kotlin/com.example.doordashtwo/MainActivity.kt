@@ -161,11 +161,7 @@ class MainActivity : ComponentActivity() {
                         }
                         ScreenPlace(vmPlace)
                     }
-                    composable<NavToPlaceExtra> {
-                        val args = it.toRoute<NavToPlaceExtra>()
-                    }
                     composable<NavToBasket> {
-                        //val args = it.toRoute<NavToBasket>()
                         ScreenBasket(vmBasket)
                     }
                 }
@@ -202,18 +198,10 @@ class MainActivity : ComponentActivity() {
  */
 
 @Serializable
-object NavToLogin
-
-@Serializable
 object NavToNavbar
 
 @Serializable
 data class NavToPlace(
-    val placeId: Int
-)
-
-@Serializable
-data class NavToPlaceExtra(
     val placeId: Int
 )
 
