@@ -33,41 +33,41 @@ substr(md5(random()::text), 1, 32) AS pass_hash,
 3 AS role_id
 FROM generate_series(1, 6);
 
-INSERT INTO currencies VALUES
-(DEFAULT, '€'),
-(DEFAULT, '$');
+INSERT INTO currencies (sym) VALUES
+('€'),
+('$');
 
-INSERT INTO countries VALUES
-(DEFAULT, 'Latvia'),
-(DEFAULT, 'Lithuania'),
-(DEFAULT, 'Estonia');
+INSERT INTO countries (i_name) VALUES
+('Latvia'),
+('Lithuania'),
+('Estonia');
 
-INSERT INTO cities VALUES
-(DEFAULT, 'Rīga'),
-(DEFAULT, 'Vilņus'),
-(DEFAULT, 'Tallin');
+INSERT INTO cities (i_name) VALUES
+('Rīga'),
+('Vilņus'),
+('Tallin');
 
-INSERT INTO service_types VALUES
-(DEFAULT, 'Delivery'),
-(DEFAULT, 'Pickup'),
-(DEFAULT, 'Scheduled delivery'),
-(DEFAULT, 'Scheduled pickup');
+INSERT INTO service_types (i_name) VALUES
+('Delivery'),
+('Pickup'),
+('Scheduled delivery'),
+('Scheduled pickup');
 
-INSERT INTO tags_type VALUES
-(DEFAULT, 'Fast-food', NULL),
-(DEFAULT, 'Pizza', NULL),
-(DEFAULT, 'Burgers', NULL),
-(DEFAULT, 'Kebab', NULL),
-(DEFAULT, 'Dessert', NULL);
+INSERT INTO tags_type (i_name, image_id) VALUES
+('Fast-food', NULL),
+('Pizza', NULL),
+('Burgers', NULL),
+('Kebab', NULL),
+('Dessert', NULL);
 
 
-INSERT INTO tags_special VALUES
-(DEFAULT, NULL),
-(DEFAULT, 'Popular'),
-(DEFAULT, 'New'),
-(DEFAULT, 'Limited');
+INSERT INTO tags_special (i_name) VALUES
+(NULL),
+('Popular'),
+('New'),
+('Limited');
 
-INSERT INTO order_status VALUES
-(DEFAULT, 'Pending'),
-(DEFAULT, 'Delivered'),
-(DEFAULT, 'Cancelled');
+INSERT INTO order_status (i_name) VALUES
+('Pending'),
+('Delivered'),
+('Cancelled');

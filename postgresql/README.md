@@ -4,8 +4,7 @@ Running these commands in PSQL terminal is the quickest way to set up the databa
 \cd <full/path/to/this/folder>
 \i tables_setup.sql
 \i tables_fill.sql
-\i add_place1.sql
-\i add_place2.sql
+\i add_places.sql
 \i get_search.sql
 \i get_place.sql
 \i get_item.sql

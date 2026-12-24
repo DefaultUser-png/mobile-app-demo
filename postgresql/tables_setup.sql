@@ -10,9 +10,6 @@ CREATE EXTENSION pg_trgm;
 
 
 
--- Resutarants shouln't be the ones to submit ratings
--- What happens to the order history if the item is removed?
-
 CREATE TABLE images (
 	id_image int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	img_path text
@@ -33,13 +30,6 @@ CREATE TABLE users (
 	role_id int REFERENCES roles (id_role)
 );
 
-
-/*
-* DELIVERER_STATS
-*
-* ID_Deliverer int
-* ??
-*/
 
 
 
@@ -104,7 +94,6 @@ CREATE TABLE place_tags (
 );
 
 
--- (NULL, New, Popular, Limited)
 CREATE TABLE tags_special (
 	id_tag int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	i_name text
@@ -185,6 +174,7 @@ CREATE TABLE traits (
 	for_item_id int REFERENCES items (id_item) NOT NULL,
 	menu_id int REFERENCES trait_menus (id_menu) NOT NULL
 );
+
 
 
 

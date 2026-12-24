@@ -66,6 +66,7 @@ class SearchViewModel(
 
             handler.post {
                 places.clear()
+                if(json.isEmpty()) return@post
                 val placesArr = JSONArray(json)
                 for (x in 0..<placesArr.length()) {
                     val placeStr: JSONObject = placesArr.getJSONObject(x)

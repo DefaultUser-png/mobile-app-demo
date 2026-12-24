@@ -9,9 +9,9 @@ DECLARE
 	orders_len int := (SELECT COALESCE(max(id_order), 0) FROM orders);
 
 BEGIN
-	INSERT INTO images VALUES
+	INSERT INTO images (img_path) VALUES
 	(
-		DEFAULT, 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flazamia.com%2Fwp-content%2Fuploads%2F2023%2F01%2FHesburger-logo-768x768.png&f=1&nofb=1&ipt=10d13a8ee708dcab8ea8a2dbc4752b0a3a55e9edac78b5831c79ec5215dd35a9&ipo=images'
+		'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flazamia.com%2Fwp-content%2Fuploads%2F2023%2F01%2FHesburger-logo-768x768.png&f=1&nofb=1&ipt=10d13a8ee708dcab8ea8a2dbc4752b0a3a55e9edac78b5831c79ec5215dd35a9&ipo=images'
 	);
 
 
@@ -36,26 +36,27 @@ BEGIN
 		2
 	);
 	places_len := places_len + 1;
-	INSERT INTO place_services VALUES (DEFAULT, places_len,	1);
+	INSERT INTO place_services (place_id, service_id) VALUES
+	(places_len, 1);
 
-	INSERT INTO place_tags VALUES
-	(DEFAULT, places_len, 1),
-	(DEFAULT, places_len, 3);
+	INSERT INTO place_tags (place_id, tag_id) VALUES
+	(places_len, 1),
+	(places_len, 3);
 
-	INSERT INTO categories VALUES
-	(DEFAULT, places_len, 'Most popular'),
-	(DEFAULT, places_len, 'Special Monthly Offer'),
-	(DEFAULT, places_len, 'Breakfast'),
-	(DEFAULT, places_len, 'Burgers'),
-	(DEFAULT, places_len, 'Burger meal'),
-	(DEFAULT, places_len, 'Tortillas'),
-	(DEFAULT, places_len, 'Tortilla meals'),
-	(DEFAULT, places_len, 'Salads'),
-	(DEFAULT, places_len, 'French fries and snacks'),
-	(DEFAULT, places_len, 'Sauces and dips'),
-	(DEFAULT, places_len, 'Desserts'),
-	(DEFAULT, places_len, 'Hot drinks'),
-	(DEFAULT, places_len, 'Drinks');
+	INSERT INTO categories (place_id, i_name) VALUES
+	(places_len, 'Most popular'),
+	(places_len, 'Special Monthly Offer'),
+	(places_len, 'Breakfast'),
+	(places_len, 'Burgers'),
+	(places_len, 'Burger meal'),
+	(places_len, 'Tortillas'),
+	(places_len, 'Tortilla meals'),
+	(places_len, 'Salads'),
+	(places_len, 'French fries and snacks'),
+	(places_len, 'Sauces and dips'),
+	(places_len, 'Desserts'),
+	(places_len, 'Hot drinks'),
+	(places_len, 'Drinks');
 
 
 	-- Cheeseburger
@@ -72,9 +73,9 @@ BEGIN
 		false
 	);
 
-	INSERT INTO category_entries VALUES
-	(DEFAULT, categories_len+1, items_len+1),
-	(DEFAULT, categories_len+4, items_len+1);
+	INSERT INTO category_entries (category_id, item_id) VALUES
+	(categories_len+1, items_len+1),
+	(categories_len+4, items_len+1);
 
 
 	-- Cheeseburger large meal
@@ -91,9 +92,9 @@ BEGIN
 		false
 	);
 
-	INSERT INTO category_entries VALUES
-	(DEFAULT, categories_len+1, items_len+2),
-	(DEFAULT, categories_len+5, items_len+2);
+	INSERT INTO category_entries (category_id, item_id) VALUES
+	(categories_len+1, items_len+2),
+	(categories_len+5, items_len+2);
 
 
 	-- Trait menu for large meals
@@ -132,8 +133,8 @@ BEGIN
 
 
 	-- Add traits to Cheeseburger large meal
-	INSERT INTO traits VALUES
-	(DEFAULT, items_len+2, trait_menu_len+1);
+	INSERT INTO traits (for_item_id, menu_id) VALUES
+	(items_len+2, trait_menu_len+1);
 
 
 

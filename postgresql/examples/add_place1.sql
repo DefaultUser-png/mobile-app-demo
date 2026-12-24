@@ -8,9 +8,9 @@ DECLARE
 	orders_len int := (SELECT COALESCE(max(id_order), 0) FROM orders);
 
 BEGIN
-	INSERT INTO images VALUES
+	INSERT INTO images (img_path) VALUES
 	(
-		DEFAULT, 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images'
+		'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fcache.dominos.com%2Folo%2F6_165_0%2Fassets%2Fbuild%2Fimages%2Fpromo%2Fdominos_social_logo.jpg&f=1&nofb=1&ipt=4451c90dda20d81702f3c4423b36a0da2b1d90f7f354f73e883d1884feafc7b6&ipo=images'
 	);
 
 
@@ -35,29 +35,29 @@ BEGIN
 		2
 	);
 	places_len := places_len + 1;
-	INSERT INTO place_services VALUES
-	(DEFAULT, places_len, 1),
-	(DEFAULT, places_len, 2);
+	INSERT INTO place_services (place_id, service_id) VALUES
+	(places_len, 1),
+	(places_len, 2);
 
-	INSERT INTO place_tags VALUES
-	(DEFAULT, places_len, 1),
-	(DEFAULT, places_len, 2);
+	INSERT INTO place_tags (place_id, tag_id) VALUES
+	(places_len, 1),
+	(places_len, 2);
 
-	INSERT INTO categories VALUES
-	(DEFAULT, places_len, 'Most popular'),
-	(DEFAULT, places_len, '⭐PIZZAS OF THE MONTH'),
-	(DEFAULT, places_len, 'NEW!'),
-	(DEFAULT, places_len, 'Limited time offer'),
-	(DEFAULT, places_len, 'Special combos'),
-	(DEFAULT, places_len, '⭐ YOUR SEASONAL PICKS!'),
-	(DEFAULT, places_len, '⭐NEW! COMBO'),
-	(DEFAULT, places_len, 'Pizzas S'),
-	(DEFAULT, places_len, 'Pizzas M'),
-	(DEFAULT, places_len, 'Pizzas L'),
-	(DEFAULT, places_len, 'Pizzas XL'),
-	(DEFAULT, places_len, 'Sides and desserts'),
-	(DEFAULT, places_len, 'Sauces'),
-	(DEFAULT, places_len, 'Drinks');
+	INSERT INTO categories (place_id, i_name) VALUES
+	(places_len, 'Most popular'),
+	(places_len, '⭐PIZZAS OF THE MONTH'),
+	(places_len, 'NEW!'),
+	(places_len, 'Limited time offer'),
+	(places_len, 'Special combos'),
+	(places_len, '⭐ YOUR SEASONAL PICKS!'),
+	(places_len, '⭐NEW! COMBO'),
+	(places_len, 'Pizzas S'),
+	(places_len, 'Pizzas M'),
+	(places_len, 'Pizzas L'),
+	(places_len, 'Pizzas XL'),
+	(places_len, 'Sides and desserts'),
+	(places_len, 'Sauces'),
+	(places_len, 'Drinks');
 
 
 	-- Garlic
@@ -74,7 +74,8 @@ BEGIN
 		false
 	);
 
-	INSERT INTO category_entries VALUES (DEFAULT, categories_len+13, items_len+1);
+	INSERT INTO category_entries (category_id, item_id) VALUES
+	(categories_len+13, items_len+1);
 
 
 	-- CocaCola
@@ -91,7 +92,8 @@ BEGIN
 		false
 	);
 
-	INSERT INTO category_entries VALUES (DEFAULT, categories_len+14, items_len+2);
+	INSERT INTO category_entries (category_id, item_id) VALUES
+	(categories_len+14, items_len+2);
 
 
 	-- Pizza
@@ -108,10 +110,10 @@ BEGIN
 		false
 	);
 
-	INSERT INTO category_entries VALUES
-	(DEFAULT, categories_len+1, items_len+3),
-	(DEFAULT, categories_len+2, items_len+3),
-	(DEFAULT, categories_len+11, items_len+3);
+	INSERT INTO category_entries (category_id, item_id) VALUES
+	(categories_len+1, items_len+3),
+	(categories_len+2, items_len+3),
+	(categories_len+11, items_len+3);
 
 
 
@@ -125,11 +127,8 @@ BEGIN
 		true
 	);
 
-	INSERT INTO bonus_entries VALUES (
-		DEFAULT,
-		items_len+1,
-		bonus_menu_len+1
-	);
+	INSERT INTO bonus_entries (item_id, for_menu_id) VALUES
+	(items_len+1, bonus_menu_len+1);
 
 
 	-- Bonus menu for drinks
@@ -141,17 +140,14 @@ BEGIN
 		true
 	);
 
-	INSERT INTO bonus_entries VALUES (
-		DEFAULT,
-		items_len+2,
-		bonus_menu_len+2
-	);
+	INSERT INTO bonus_entries (item_id, for_menu_id) VALUES
+	(items_len+2, bonus_menu_len+2);
 
 
 	-- Add menus to pizza
-	INSERT INTO bonuses VALUES
-	(DEFAULT, items_len+3, bonus_menu_len+1),
-	(DEFAULT, items_len+3, bonus_menu_len+2);
+	INSERT INTO bonuses (for_item_id, menu_id) VALUES
+	(items_len+3, bonus_menu_len+1),
+	(items_len+3, bonus_menu_len+2);
 
 
 
