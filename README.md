@@ -28,15 +28,14 @@ A CRUD Android application prototype for food delivery. Features item searching,
 Android Studio build structure documentation can be found [here](https://developer.android.com/build/android-build-structure)
 
 ## Building
-Minimal setup (in theory):
-* Gradle build system
-
 Recommended setup:
 * Android Studio IDE
 * Gradle build system (comes with Android Studio)
 
+Import the project into Android Studio. Synchronize Gradle scripts to automatically setup all dependencies. Export an APK file or run the application right away.
+
 ## PostgreSQL database
-The prototype connects directly to the Postgres database (unsafe!!!) using a config file from: `app/src/main/resources/dbconfig.json`. A config must be made manually using the following template:
+The prototype connects directly to the Postgres database (db connection secrets aren't safe!!!) using a config file from: `app/src/main/resources/dbconfig.json`. A config must be made manually using the following template:
 ```
 {
   "DB_HOST": "<host address>",
@@ -46,6 +45,6 @@ The prototype connects directly to the Postgres database (unsafe!!!) using a con
   "USR_PASS": "<user password>"
 }
 ```
-## A complete config file to the hosted database can be found in the Google Drive folder for documentation.
+## A complete config file for the hosted database can be found in the Google Drive folder for documentation.
 
-Steps for manual database reproduction can be found in `/postgres folder.`
+Alternatively, a database can be setup manually using scripts in the `postgres/` folder.
